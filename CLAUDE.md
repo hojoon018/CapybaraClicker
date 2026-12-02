@@ -2,56 +2,92 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## 프로젝트 개요
+## 게임
 
-CapybaraClicker는 Unity 6(`6000.3.22f1`), URP 2D 기반의 클리커 게임입니다. 아직 초기 단계라 씬은 `Assets/00_Scene/GameScene.unity` 하나뿐이고 게임 스크립트도 아직 없습니다.
+세로 화면(1080×2400) 2D 클리커다. 카피바라를 눌러 골드를 벌고, 골드로 업그레이드를 산다. Unity 6000.3.22f1과 URP 2D Renderer를 기준으로 하며, 씬은 `Assets/00_Scene/GameScene.unity` 하나다.
 
-## 폴더 규칙
+## 범위
 
-`Assets/` 아래 폴더는 번호 접두사로 정렬합니다: `00_Scene`, `01_Script`, `02_Prefab`, `03_Sprite`, `04_Animation`, `05_Audio`, `06_Font`.
+- 만드는 것: 카피바라 클릭, 오리 자동 공격, 골드와 젬, 손맛 연출과 대미지 플로터, 업그레이드 5종, 이메일 로그인과 회원가입, 출석체크 7칸, 게임 서버 저장
+- 만들지 않는 것: 피버, 동료 3종과 동료 탭, 상점·결제·광고, 룰렛·퀘스트, 랭킹·공지·펀챗, 소셜 로그인, 보너스 카피바라, 오브젝트 풀링, 통계 화면
+- 요청에 없는 기능은 추가하지 않는다.
 
-- 게임 C# 코드는 반드시 `Assets/01_Script/` 아래에 둡니다. 코드 스타일 검사는 이 경로만 대상으로 합니다.
-- 폴더나 에셋 이름을 바꾸거나 옮길 때는 `.meta` 파일도 같이 옮겨야 GUID 참조가 유지됩니다. 가능하면 Unity 에디터에서 처리합니다.
-- 루트의 `*.csproj`, `*.sln`은 Unity가 생성하는 파일이고 git에서 무시됩니다. 커밋되는 csproj는 `Tools/Lint/Lint.csproj` 하나뿐입니다.
+## 용어
 
-## 개발 환경 설정
+| 기획의 말 | 코드 이름 |
+| --- | --- |
+| 카피바라 | `Capybara` |
+| 오리의 자동 공격 | `AutoClicker` |
+| 골드·젬 | `CurrencyType.Gold`, `CurrencyType.Gem` |
+| 재화 | `Currency` |
+| 클릭 파워·자동 파워 | `ClickPower`, `AutoPower` |
+| 업그레이드 | `UpgradeType`, `UpgradeSpec` |
+| 계정 | `Account`, `PlayerId` |
+| 출석 | `AttendanceManager` |
 
-```sh
-dotnet tool restore        # Husky.Net 설치 (dotnet-tools.json)
-dotnet husky install       # git core.hooksPath를 .husky로 설정
-```
+## 파일 자리
+
+- 새 에셋은 `Assets` 아래의 기존 번호 폴더(`00_Scene` ~ `07_Data`)에 둔다. 스크립트는 `Assets/01_Script`, 기획 값은 `Assets/07_Data`에 둔다.
+- 프리팹은 `Assets/02_Prefab`의 `Ingame`(Stage, Capybara, Duck, DamageFloater)과 `UI`(HUD, UI_UpgradeItem, UI_Login, UI_AttendancePopup)로 나눈다.
+- `Assets/04_Animation`의 클립과 Animator Controller는 요청 없이 고치지 않는다.
+- GameScene의 Hierarchy는 `--- Manager ---`, `--- Click ---`, `--- Game ---`, `--- Sound ---`, `--- UI ---` 다섯 묶음이다. 새 오브젝트도 맞는 묶음 아래에 둔다.
+  - Main Camera와 Global Light 2D는 묶음 밖에 있다.
+  - BGM은 `--- Sound ---` 아래에 있다.
+  - Stage, Capybara, Duck 프리팹은 `--- Game ---` 아래에, HUD는 `--- UI ---` 아래에 있다.
+  - EventSystem은 별도 오브젝트가 아니다. `--- UI ---` 오브젝트에 EventSystem과 InputSystemUIInputModule 컴포넌트가 붙어 있다.
+- Capybara 프리팹은 루트에 Box Collider 2D가 있고, 자식 `Visual`에 Sprite Renderer와 Animator가 있다.
+- Unity가 생성한 파일과 폴더(`*.csproj`, `*.sln`, `Library`, `Temp`, `Logs`, `UserSettings`)는 손으로 고치지 않는다. git에 커밋되는 csproj는 `Tools/Lint/Lint.csproj` 하나뿐이다.
+- 씬·프리팹 수정과 에셋 이동은 Unity Editor에서 하고, `.meta` 파일은 에셋과 함께 관리한다.
+
+## UI
+
+- 제공된 UI 프리팹과 그 자식 이름을 그대로 사용한다. 코드로 UI를 새로 만들지 않는다.
+- uGUI와 TextMeshPro를 사용한다. UI 프리팹의 Canvas Scaler는 기준 해상도 1080×2400이다.
+- 기본 TMP 글꼴 대신 `Assets/06_Font`의 `LilitaOne SDF`와 `ONE-Mobile-POP SDF` 에셋을 쓰고, 세로 화면에서 배치를 확인한다.
+
+## 입력
+
+- 신형 Input System만 쓴다(Player Settings의 Active Input Handling이 Input System 전용이다). 누름은 `Pointer.current`로 받고 `Input.GetMouseButtonDown`은 쓰지 않는다.
+- 액션 파일은 `Assets/Settings/InputSystem_Actions.inputactions`다. uGUI 입력은 InputSystemUIInputModule로 받는다.
+
+## 코드 규칙
+
+Microsoft .NET 코딩 컨벤션을 따른다. 표에서 *로 표시한 규칙은 `.editorconfig`에 정의되어 있어 커밋할 때 자동으로 검사된다. 검사 대상은 `Assets/01_Script/**.cs`뿐이다.
+
+| 대상 | 규칙 | 예 |
+| --- | --- | --- |
+| 클래스·메서드·프로퍼티·이벤트 | PascalCase | `Capybara`, `Hit`, `ClickPower` |
+| private 필드* | `_camelCase` | `_clickPower` |
+| 매개변수·지역 변수 | camelCase | `damage` |
+| const·static readonly* | PascalCase | `MaxLevel` |
+| 인터페이스 | I + PascalCase | `IFeedback` |
+| 접근 제한자* | 인터페이스 멤버를 빼고 항상 적는다. `Awake`, `Update` 같은 Unity 메서드에도 `private`을 적는다 | |
+| 들여쓰기* | 공백 4칸 | |
+| 중괄호* | 새 줄에서 연다 | |
+
+- 인스펙터로 내보낼 필드는 `[SerializeField] private _camelCase`로 쓴다. public 필드는 쓰지 않는다.
+- 코드에 한국어 주석을 단다. 클래스 위에는 무엇을 하는 클래스인지 한 줄, 메서드 안에는 단계마다 한 줄을 적는다.
+- 함수를 나눌 때 과도하게 추상화하지 않는다. 재사용하지 않는 코드는 호출 깊이 1~2단계까지만 분리한다. 예: `Update` → `HandleClick`
 
 ## 커밋 검사 (Husky.Net)
 
-**pre-commit**: 코드 스타일을 검사합니다.
+**pre-commit**: 아래 명령으로 코드 스타일을 검사한다. 위반하면 커밋이 막힌다.
 
 ```sh
-dotnet format Tools/Lint/Lint.csproj --verify-no-changes --severity warn   # 검사만
-dotnet format Tools/Lint/Lint.csproj --severity warn                       # 자동 수정
+dotnet format Tools/Lint/Lint.csproj --verify-no-changes --severity warn
 ```
 
-- `Tools/Lint/Lint.csproj`는 검사 전용 프로젝트입니다(빌드에 쓰지 않음). `../../Assets/01_Script/**/*.cs`를 Compile 항목으로 포함하고, Unity 어셈블리는 참조하지 않습니다.
-- **주의:** 이 경로에 맞는 파일이 하나도 없으면 검사가 에러 없이 통과합니다. 스크립트 폴더 이름을 바꾸면 `Lint.csproj`, `.editorconfig`의 `[Assets/01_Script/**.cs]` 섹션, `.gitignore`도 함께 수정해야 합니다.
+- `Tools/Lint/Lint.csproj`는 검사 전용 프로젝트다. 빌드에는 쓰지 않는다. `../../Assets/01_Script/**/*.cs`를 포함하고 Unity 어셈블리는 참조하지 않는다.
+- 이 경로에 맞는 파일이 없으면 검사가 에러 없이 통과한다. 스크립트 폴더 경로를 바꿀 때는 `Lint.csproj`, `.editorconfig`의 `[Assets/01_Script/**.cs]` 섹션, `.gitignore`를 함께 고친다.
 
-**commit-msg**: 커밋 메시지는 Conventional Commits 형식을 따라야 합니다.
+**commit-msg**: 커밋 메시지는 `<type>(<scope>)?!?: <설명>` 형식이어야 한다.
 
-```
-<type>(<scope>)?!?: <설명>
-type: asset | build | chore | ci | docs | feat | fix | perf | refactor | revert | style | test
-```
+- type: `asset | build | chore | ci | docs | feat | fix | perf | refactor | revert | style | test`
+- 에셋 변경에는 `asset`을 쓴다. 예: `feat: 클릭 시 골드 증가`, `asset(sprite): 카피바라 스프라이트 추가`
 
-에셋 변경에는 `asset` 타입을 씁니다. 예: `feat: 클릭 시 재화 증가`, `asset(sprite): 카피바라 스프라이트 추가`
+`.husky/*` 파일은 `.gitattributes`에서 LF 줄바꿈으로 고정되어 있다.
 
-## 코드 스타일 (`.editorconfig`, `Assets/01_Script/**.cs`에만 적용)
+## 작업 방식
 
-- 들여쓰기는 공백 4칸이고, 여는 중괄호는 항상 새 줄에 둡니다(Allman).
-- 인터페이스 멤버가 아니면 접근 제한자를 명시합니다(IDE0040).
-- 이름 규칙(IDE1006):
-  - private 필드: `_camelCase`
-  - private const, private static readonly: `PascalCase`
-- 이 규칙들은 `warning` 수준이라 pre-commit에서 커밋을 막습니다.
-
-## 기타
-
-- `.husky/*` 파일은 LF 줄바꿈을 강제합니다(`.gitattributes`). Windows에서 CRLF로 저장되면 훅이 실행되지 않습니다.
-- Unity Test Framework 패키지는 설치되어 있지만 아직 테스트 어셈블리는 없습니다.
+- 요청받은 범위 밖의 파일을 고치지 않는다.
+- 코드를 고친 뒤에는 Unity Console에 컴파일 오류가 없는지 확인한다.
