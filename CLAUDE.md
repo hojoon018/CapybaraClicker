@@ -68,6 +68,8 @@ Microsoft .NET 코딩 컨벤션을 따른다. 표에서 *로 표시한 규칙은
 - 인스펙터로 내보낼 필드는 `[SerializeField] private _camelCase`로 쓴다. public 필드는 쓰지 않는다.
 - 코드에 한국어 주석을 단다. 클래스 위에는 무엇을 하는 클래스인지 한 줄, 메서드 안에는 단계마다 한 줄을 적는다.
 - 함수를 나눌 때 과도하게 추상화하지 않는다. 재사용하지 않는 코드는 호출 깊이 1~2단계까지만 분리한다. 예: `Update` → `HandleClick`
+- 매니저는 UI를 모른다. 매니저 코드에서 UI 클래스나 `TMPro`·`UnityEngine.UI`를 참조하지 않는다. 값이 바뀌면 매니저는 `public event Action`으로 알리기만 하고, UI가 그 이벤트를 구독해 스스로 갱신한다. 예: `GameManager.OnCurrencyChanged` → `UI_Currency.Refresh`
+- UI는 `Update`에서 매 프레임 갱신하지 않는다. `Start`에서 이벤트를 구독하고 처음 값을 한 번 그리며, `OnDestroy`에서 매니저가 남아 있는지 확인한 뒤 구독을 해제한다.
 - 싱글톤은 `static _instance`와 `Awake` 중복 검사를 클래스마다 직접 쓰지 않고, `Assets/01_Script/Core/SingletonBehaviour.cs`를 상속한다. 예: `public class GameManager : SingletonBehaviour<GameManager>`. `Awake`나 `OnDestroy`가 필요하면 `protected override`로 재정의하고 `base.Awake()`, `base.OnDestroy()`를 먼저 호출한다.
 
 ## 커밋 검사 (Husky.Net)
