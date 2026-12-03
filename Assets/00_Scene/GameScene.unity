@@ -1410,6 +1410,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e603b315c6544a9eacc93c65e2e024a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Clicker
+--- !u!4 &1527493714 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8302042093286026722, guid: 4ced09bd9296043bdb27a59093ee7ae1, type: 3}
+  m_PrefabInstance: {fileID: 1964798299}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1599866424
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1658,6 +1663,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9345aa6739dbab49aa7da33f6be65ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Capybara
+  _visual: {fileID: 1527493714}
+  _punchScale: 0.2
+  _punchDuration: 0.15
+  _punchVibrato: 5
+  _punchElasticity: 0.5
 --- !u!1 &1990342730
 GameObject:
   m_ObjectHideFlags: 0
