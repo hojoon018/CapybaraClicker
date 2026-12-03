@@ -5,11 +5,11 @@ using UnityEngine;
 // 클릭을 하면 카피바라 맞고 싶다
 public class Capybara : MonoBehaviour
 {
-    private IFeedback[] _feedbacks;
+    private FeedbackContainer _feedbackContainer;
 
     private void Awake()
     {
-        _feedbacks = GetComponentsInChildren<IFeedback>();
+        _feedbackContainer = GetComponentInChildren<FeedbackContainer>();
     }
 
     public void Hit(double damage)
@@ -23,10 +23,8 @@ public class Capybara : MonoBehaviour
         // 대미지만큼 골드를 얻는다
         GameManager.Instance.AddGold(damage);
 
-        foreach (IFeedback feedback in _feedbacks)
-        {
-            feedback.Play();
-        }
+        // 연출을 재생한다
+        _feedbackContainer.Play();
 
         // 3. Sound
         // 4. Camera
