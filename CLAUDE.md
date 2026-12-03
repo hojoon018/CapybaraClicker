@@ -88,6 +88,8 @@ dotnet format Tools/Lint/Lint.csproj --verify-no-changes --severity warn
 - type: `asset | build | chore | ci | docs | feat | fix | perf | refactor | revert | style | test`
 - 에셋 변경에는 `asset`을 쓴다. 예: `feat: 클릭 시 골드 증가`, `asset(sprite): 카피바라 스프라이트 추가`
 
+- 변경사항이 여러 작업에 걸쳐 있으면 한 번에 커밋하지 않고, 의미 있는 작업 단위로 나눠 각각 커밋한 뒤 푸시한다. 예: 스킬 추가와 피드백 추가는 커밋을 따로 만든다. 씬·프리팹 변경은 그 변경이 필요한 작업의 커밋에 함께 넣는다.
+
 `.husky/*` 파일은 `.gitattributes`에서 LF 줄바꿈으로 고정되어 있다.
 
 ## 작업 방식
