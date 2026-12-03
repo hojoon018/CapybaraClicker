@@ -12,7 +12,7 @@ public class Capybara : MonoBehaviour
         _feedbackContainer = GetComponentInChildren<FeedbackContainer>();
     }
 
-    public void Hit(double damage)
+    public void Hit(double damage, Vector2 hitPosition, ClickType clickType)
     {
         // 대미지가 0 이하면 무시한다
         if (damage <= 0)
@@ -23,8 +23,9 @@ public class Capybara : MonoBehaviour
         // 대미지만큼 골드를 얻는다
         GameManager.Instance.AddGold(damage);
 
-        // 연출을 재생한다
-        _feedbackContainer.Play();
+        // 클릭 정보를 만들어 연출에 전달한다
+        ClickInfo clickInfo = new ClickInfo(damage, hitPosition, clickType);
+        _feedbackContainer.Play(clickInfo);
 
         // 3. Sound
         // 4. Camera
