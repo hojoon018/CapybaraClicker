@@ -1,3 +1,4 @@
+using Lean.Pool;
 using UnityEngine;
 
 // 맞은 자리 근처에 랜덤한 오프셋을 더해 대미지 숫자(DamageFloater)를 띄우는 피드백
@@ -34,8 +35,8 @@ public class DamageFloaterFeedback : MonoBehaviour, IFeedback
         // 오프셋을 더한 위치로 클릭 정보를 새로 만든다
         ClickInfo offsetInfo = new ClickInfo(clickInfo.Damage, clickInfo.HitPosition + offset, clickInfo.ClickType);
 
-        // 카피바라 크기·움직임을 따라가지 않도록 부모 없이 만들고 숫자를 띄운다
-        DamageFloater floater = Instantiate(_damageFloaterPrefab, offsetInfo.HitPosition, Quaternion.identity);
+        // 카피바라 크기·움직임을 따라가지 않도록 부모 없이 풀에서 꺼내고 숫자를 띄운다
+        DamageFloater floater = LeanPool.Spawn(_damageFloaterPrefab, offsetInfo.HitPosition, Quaternion.identity);
         floater.Show(offsetInfo);
     }
 }

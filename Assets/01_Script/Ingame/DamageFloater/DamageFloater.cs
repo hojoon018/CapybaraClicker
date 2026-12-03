@@ -1,9 +1,10 @@
 using DG.Tweening;
+using Lean.Pool;
 using TMPro;
 using UnityEngine;
 
 // 맞은 위치에 대미지 숫자를 띄워 튀어나오고 떠오르며 사라지게 하는 플로터
-public class DamageFloater : MonoBehaviour
+public class DamageFloater : MonoBehaviour, IPoolable
 {
     [Header("글자")]
     [SerializeField] private TextMeshPro _damageText;
@@ -44,12 +45,24 @@ public class DamageFloater : MonoBehaviour
         _sequence?.Kill();
     }
 
+    public void OnSpawn()
+    {
+        // 위치·글자·색·크기는 Show에서 매번 다시 정하므로 할 일이 없다
+    }
+
+    public void OnDespawn()
+    {
+        // 풀로 돌아갈 때 남은 Tween을 끊는다
+        _sequence?.Kill();
+        _sequence = null;
+    }
+
     public void Show(ClickInfo clickInfo)
     {
-        // 글자가 없으면 Awake에서 이미 알렸으므로 지우고 끝낸다
+        // 글자가 없으면 Awake에서 이미 알렸으므로 풀로 돌려보내고 끝낸다
         if (_damageText == null)
         {
-            Destroy(gameObject);
+            LeanPool.Despawn(this);
             return;
         }
 
@@ -74,7 +87,7 @@ public class DamageFloater : MonoBehaviour
         _sequence.Insert(0f, transform.DOMoveY(transform.position.y + _riseDistance, _riseDuration));
         _sequence.Insert(_fadeDelay, DOTween.ToAlpha(() => _damageText.color, c => _damageText.color = c, 0f, fadeDuration));
 
-        // 끝나면 오브젝트를 지운다
-        _sequence.OnComplete(() => Destroy(gameObject));
+        // 끝나면 풀로 돌려보낸다
+        _sequence.OnComplete(() => LeanPool.Despawn(this));
     }
 }
