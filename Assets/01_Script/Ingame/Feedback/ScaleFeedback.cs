@@ -14,6 +14,6 @@ public class ScaleFeedback : MonoBehaviour
         // 1. Punch
         transform.DOKill();
         transform.localScale = Vector3.one;
-        transform.DOPunchScale(Vector3.one * _punchScale, _punchDuration, _punchVibrato,_punchElasticity);
+        transform.DOPunchScale(Vector3.one * _punchScale, _punchDuration, _punchVibrato, _punchElasticity);
     }
 }

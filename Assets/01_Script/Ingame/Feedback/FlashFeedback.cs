@@ -8,7 +8,7 @@ public class FlashFeedback : MonoBehaviour
     [SerializeField] private float _flashDuration = 0.2f;
     private SpriteRenderer _spriteRenderer;
     private Color _originalColor;
-    
+
     private void Awake()
     {
         _spriteRenderer = GetComponent<SpriteRenderer>();

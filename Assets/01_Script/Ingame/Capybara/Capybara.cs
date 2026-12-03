@@ -27,7 +27,7 @@ public class Capybara : MonoBehaviour
 
         _scaleFeedback.PlayScale();
         _flashFeedback.PlayFlash();
-        
+
         // 3. Sound
         // 4. Camera
         // 5. Damage
