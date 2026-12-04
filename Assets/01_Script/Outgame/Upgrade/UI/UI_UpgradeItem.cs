@@ -31,7 +31,7 @@ public class UI_UpgradeItem : MonoBehaviour
         Refresh(UpgradeManager.Instance.Get(_upgradeType));
     }
 
-    private void Refresh(Upgrade upgrade)
+    private void Refresh(IReadOnlyUpgrade upgrade)
     {
         if (upgrade.Type != _upgradeType) return;
 

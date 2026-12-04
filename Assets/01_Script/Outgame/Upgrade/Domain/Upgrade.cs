@@ -1,7 +1,7 @@
 using System;
 
 // 기획 값(UpgradeSpec) 하나와 지금 레벨을 들고, 비용·효과·레벨 올리기 규칙을 가진 엔티티. 종류(Type)로 서로를 구별한다.
-public class Upgrade : IEquatable<Upgrade>
+public class Upgrade : IReadOnlyUpgrade, IEquatable<Upgrade>
 {
     public UpgradeSpec Spec { get; }
 

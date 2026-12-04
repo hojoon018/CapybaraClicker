@@ -13,7 +13,7 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
     private IUpgradeRepository _repository;
 
     // 업그레이드 레벨이 바뀌었을 때 바뀐 업그레이드를 알린다. 구독자가 누구인지는 모른다
-    public event Action<Upgrade> OnUpgradeChanged;
+    public event Action<IReadOnlyUpgrade> OnUpgradeChanged;
 
     // 클릭 파워 = (1 + 귤 간식) × (1 + 온천 힐링 / 100) × (1 + 황금 카피바라 / 100). 저장하지 않고 읽을 때마다 계산한다
     public double ClickPower =>
@@ -91,7 +91,7 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
         }
     }
 
-    public Upgrade Get(UpgradeType type)
+    public IReadOnlyUpgrade Get(UpgradeType type)
     {
         // 종류에 맞는 업그레이드를 돌려준다
         return _upgrades[type];
