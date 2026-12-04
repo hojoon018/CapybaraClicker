@@ -1,5 +1,14 @@
 using System;
 
+// 값 객체 : 값의 성질을 가지면서 객체와 같은 규칙을 가진 타입
+// 값의 성질
+// - 값으로 비교한다 (==)
+// - 값이 같으면 같다 (나의 천원과 너의 천원은 같은 천원이다)
+// - 불변 : 수정 되는 게 아니라 새로 할당되는 거다
+
+// DDD에서의 값 객체
+// C#의 연산자 오버로딩
+
 // 재화 종류와 금액을 한 값으로 묶은, 만든 뒤에는 바뀌지 않는 값 객체.
 public readonly struct Currency : IEquatable<Currency>, IComparable<Currency>
 {
