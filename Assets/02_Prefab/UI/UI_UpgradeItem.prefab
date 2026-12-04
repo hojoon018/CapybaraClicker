@@ -1004,7 +1004,7 @@ MonoBehaviour:
   _nameText: {fileID: 3461117323421890354}
   _descriptionText: {fileID: 7846423668614430561}
   _costText: {fileID: 8616080377479748365}
-  _upgradeButton: {fileID: 5373218232015856757}
+  _buyButton: {fileID: 5373218232015856757}
 --- !u!1 &8842287358361941612
 GameObject:
   m_ObjectHideFlags: 0
