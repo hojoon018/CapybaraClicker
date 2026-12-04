@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// 기획 테이블로 업그레이드 다섯 종류를 만들어 들고, 레벨이 오르면 구독자에게 알리는 매니저
+// 기획 테이블로 업그레이드 다섯 종류를 만들어 들고, 레벨이 오르면 구독자에게 알리며, 클릭·자동 파워를 계산하는 매니저
 public class UpgradeManager : SingletonBehaviour<UpgradeManager>
 {
     [SerializeField] private UpgradeSpecTableSO _specTable;
@@ -14,6 +14,18 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
 
     // 업그레이드 레벨이 바뀌었을 때 바뀐 업그레이드를 알린다. 구독자가 누구인지는 모른다
     public event Action<Upgrade> OnUpgradeChanged;
+
+    // 클릭 파워 = (1 + 귤 간식) × (1 + 온천 힐링 / 100) × (1 + 황금 카피바라 / 100). 저장하지 않고 읽을 때마다 계산한다
+    public double ClickPower =>
+        (1 + Get(UpgradeType.ClickFlat).Effect)
+        * (1 + Get(UpgradeType.ClickPercent).Effect / 100)
+        * (1 + Get(UpgradeType.AllPercent).Effect / 100);
+
+    // 자동 파워 = (1 + 오리 친구) × (1 + 카피바라 모자 / 100) × (1 + 황금 카피바라 / 100). 저장하지 않고 읽을 때마다 계산한다
+    public double AutoPower =>
+        (1 + Get(UpgradeType.AutoFlat).Effect)
+        * (1 + Get(UpgradeType.AutoPercent).Effect / 100)
+        * (1 + Get(UpgradeType.AllPercent).Effect / 100);
 
     protected override void Awake()
     {
