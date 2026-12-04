@@ -29,12 +29,7 @@ public class UI_Currency : MonoBehaviour
     public void Refresh(CurrencyType type)
     {
         // 바뀐 재화에 맞는 텍스트를 고른다
-        TextMeshProUGUI text = type switch
-        {
-            CurrencyType.Gold => _goldText,
-            CurrencyType.Gem => _gemText,
-            _ => null,
-        };
+        TextMeshProUGUI text = type == CurrencyType.Gold ? _goldText : _gemText;
 
         // 이 UI에 표시할 칸이 없는 재화(예: 루비)는 무시한다
         if (text == null)
