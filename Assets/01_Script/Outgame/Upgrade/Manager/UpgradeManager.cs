@@ -9,6 +9,9 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
 
     private readonly Dictionary<UpgradeType, Upgrade> _upgrades = new Dictionary<UpgradeType, Upgrade>();
 
+    // 레벨을 어디에 저장할지는 저장소가 정한다. 매니저는 약속(IUpgradeRepository)만 안다
+    private IUpgradeRepository _repository;
+
     // 업그레이드 레벨이 바뀌었을 때 바뀐 종류를 알린다. 구독자가 누구인지는 모른다
     public event Action<UpgradeType> OnUpgradeChanged;
 
@@ -64,10 +67,15 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
                 $"업그레이드 테이블에는 다섯 종류가 한 번씩 있어야 합니다. 빠진 종류: [{string.Join(", ", missing)}], 겹친 종류: [{string.Join(", ", duplicated)}]");
         }
 
-        // 줄마다 레벨 0의 업그레이드를 만든다
+        // PlayerPrefs 저장소를 쓴다
+        _repository = new PlayerPrefsUpgradeRepository();
+
+        // 줄마다 저장된 레벨을 불러와 업그레이드를 만든다
         foreach (UpgradeSpec spec in _specTable.Specs)
         {
-            _upgrades[spec.Type] = new Upgrade(spec, 0);
+            // 기획에서 최대 레벨이 줄었을 수 있으니 저장된 레벨을 최대 레벨까지로 자른다
+            int level = Mathf.Min(_repository.Load(spec.Type), spec.MaxLevel);
+            _upgrades[spec.Type] = new Upgrade(spec, level);
         }
     }
 
@@ -80,10 +88,14 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
     public bool TryLevelUp(UpgradeType type)
     {
         // 최대 레벨이라 오르지 않았으면 실패로 돌려준다
-        if (!_upgrades[type].TryLevelUp())
+        Upgrade upgrade = _upgrades[type];
+        if (!upgrade.TryLevelUp())
         {
             return false;
         }
+
+        // 바뀐 레벨을 저장한다
+        _repository.Save(upgrade);
 
         // 레벨이 바뀌었음을 알린다
         OnUpgradeChanged?.Invoke(type);
