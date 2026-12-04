@@ -96,3 +96,5 @@ dotnet format Tools/Lint/Lint.csproj --verify-no-changes --severity warn
 
 - 요청받은 범위 밖의 파일을 고치지 않는다.
 - 코드를 고친 뒤에는 Unity Console에 컴파일 오류가 없는지 확인한다.
+- `Assets/01_Script/Ingame` 아래 C# 파일을 다룰 때는 `.claude/rules/ingame.md`(인게임 구조)를 따른다.
+- `Assets/01_Script/Outgame`과 `Assets/01_Script/UI` 아래 C# 파일을 다룰 때는 `.claude/rules/outgame.md`(아웃게임 구조)를 따른다.

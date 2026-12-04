@@ -1,7 +1,6 @@
 ---
 paths:
   - "Assets/01_Script/Ingame/**"
-  - "Assets/01_Script/UI/**"
 ---
 
 # 인게임 구조
@@ -13,11 +12,11 @@ Clicker (--- Click ---)  ──Manual, ClickPower──┐
 AutoClicker (Duck)       ──Auto, AutoPower─────┤
                                                ▼
                          Capybara.Hit(damage, hitPosition, clickType)
-                           ├─ GameManager.AddGold → OnCurrencyChanged → UI_Currency
+                           ├─ CurrencyManager.Add(골드)   (이후는 아웃게임: outgame.md)
                            └─ FeedbackContainer.Play(ClickInfo) → 자식의 IFeedback.Play
 ```
 
-- **때리기**: `Clicker`는 `Pointer.current`에서 손을 뗀 프레임에 `Physics2D.OverlapPoint`로 Capybara를 찾는다. `AutoClicker`는 `_interval`마다 Capybara 위치를 때린다. 파워는 `GameManager.ClickPower`·`AutoPower`에서 읽는다.
+- **때리기**: `Clicker`는 `Pointer.current`에서 손을 뗀 프레임에 `Physics2D.OverlapPoint`로 Capybara를 찾는다. `AutoClicker`는 `_interval`마다 Capybara 위치를 때린다. 파워는 `UpgradeManager.ClickPower`·`AutoPower`에서 읽기만 하고, 계산은 아웃게임(업그레이드)이 맡는다.
 - **`ClickInfo`**: 대미지·맞은 위치·`ClickType`(Manual/Auto)을 담은 읽기 전용 구조체다. 연출에 넘기는 값은 여기에 더한다.
 - **피드백**: `FeedbackContainer`(Capybara 루트)가 `Awake`에서 자식의 `IFeedback`을 모아 차례로 재생한다. 새 연출은 `IFeedback`을 구현한 컴포넌트를 Capybara 아래에 붙이면 되고, `Capybara`나 `FeedbackContainer`는 고치지 않는다.
   - Capybara 루트: `CameraShakeFeedback`
