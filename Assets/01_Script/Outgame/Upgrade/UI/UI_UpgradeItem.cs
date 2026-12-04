@@ -11,15 +11,24 @@ public class UI_UpgradeItem : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _costText;
     [SerializeField] private Button _buyButton;
 
-    private Upgrade _upgrade;
+    private PurchaseUpgradeUseCase _purchaseUpgradeUseCase;
 
     private void Start()
     {
+        _purchaseUpgradeUseCase = new PurchaseUpgradeUseCase();
+
         _buyButton.onClick.AddListener(OnBuyButtonClicked);
 
         Refresh(UpgradeManager.Instance.Get(_upgradeType));
 
+        CurrencyManager.Instance.OnCurrencyChanged += OnCurrencyChanged;
         UpgradeManager.Instance.OnUpgradeChanged += Refresh;
+    }
+
+    private void OnCurrencyChanged(CurrencyType type)
+    {
+        // 재화가 바뀌면 이 칸의 업그레이드를 꺼내 다시 그린다 (살 수 있는지가 바뀌므로)
+        Refresh(UpgradeManager.Instance.Get(_upgradeType));
     }
 
     private void Refresh(Upgrade upgrade)
@@ -37,10 +46,14 @@ public class UI_UpgradeItem : MonoBehaviour
 
         // 최대 레벨이면 MAX, 아니면 다음 레벨의 비용을 적는다.
         _costText.text = upgrade.IsMaxLevel ? "Max" : upgrade.Cost.ToFormattedString();
+
+        _buyButton.interactable = _purchaseUpgradeUseCase.CanExecute(_upgradeType);
     }
 
     private void OnBuyButtonClicked()
     {
         Debug.Log("구매버튼 클릭!");
+
+        _purchaseUpgradeUseCase.Execute(_upgradeType);
     }
 }
