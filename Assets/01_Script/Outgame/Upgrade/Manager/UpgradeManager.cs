@@ -12,8 +12,8 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
     // 레벨을 어디에 저장할지는 저장소가 정한다. 매니저는 약속(IUpgradeRepository)만 안다
     private IUpgradeRepository _repository;
 
-    // 업그레이드 레벨이 바뀌었을 때 바뀐 종류를 알린다. 구독자가 누구인지는 모른다
-    public event Action<UpgradeType> OnUpgradeChanged;
+    // 업그레이드 레벨이 바뀌었을 때 바뀐 업그레이드를 알린다. 구독자가 누구인지는 모른다
+    public event Action<Upgrade> OnUpgradeChanged;
 
     protected override void Awake()
     {
@@ -98,7 +98,7 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
         _repository.Save(upgrade);
 
         // 레벨이 바뀌었음을 알린다
-        OnUpgradeChanged?.Invoke(type);
+        OnUpgradeChanged?.Invoke(upgrade);
         return true;
     }
 }
