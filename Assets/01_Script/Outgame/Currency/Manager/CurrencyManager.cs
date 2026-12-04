@@ -1,17 +1,18 @@
 using System;
 
+// 재화 종류별 잔액을 들고 있고, 바뀌면 저장소에 저장하고 구독자에게 알리는 매니저
 public class CurrencyManager : SingletonBehaviour<CurrencyManager>
 {
     // 매니저의 역할은 재화 데이터들을 관리(BREAD)
 
-    private readonly double[] _balances = new double[(int)CurrencyType.Count];
+    private readonly Currency[] _balances = new Currency[(int)CurrencyType.Count];
 
     // 잔액을 어디에 저장할지는 저장소가 정한다. 매니저는 약속(ICurrencyRepository)만 안다
     private ICurrencyRepository _repository;
 
-    public double Get(CurrencyType type) => _balances[(int)type];
+    public Currency Get(CurrencyType type) => _balances[(int)type];
 
-    // 골드나 젬이 바뀌었을 때 알린다. 구독자가 누구인지는 모른다
+    // 재화가 바뀌었을 때 바뀐 종류를 알린다. 구독자가 누구인지는 모른다
     public event Action<CurrencyType> OnCurrencyChanged;
 
     // 규칙 1. 매니저는 UI를 모른다
@@ -36,47 +37,48 @@ public class CurrencyManager : SingletonBehaviour<CurrencyManager>
         }
     }
 
-    public void Add(CurrencyType type, double amount)
+    public void Add(Currency amount)
     {
-        // 음수는 받지 않는다
-        if (amount <= 0)
+        // 0이면 바뀌는 것이 없으니 무시한다. 음수는 Currency가 만들 때 막는다
+        if (amount.IsZero)
         {
             return;
         }
 
-        // 골드를 늘린다
-        _balances[(int)type] += amount;
+        // 같은 종류의 잔액에 더한다
+        int index = (int)amount.Type;
+        _balances[index] += amount;
 
         // 바뀐 잔액을 저장한다
-        _repository.Save(type, _balances[(int)type]);
+        _repository.Save(_balances[index]);
 
         // 재화가 바뀌었음을 알린다
-        OnCurrencyChanged?.Invoke(type);
+        OnCurrencyChanged?.Invoke(amount.Type);
     }
 
-
-
-    public bool TrySpend(CurrencyType type, double amount)
+    public bool TrySpend(Currency cost)
     {
-        if (amount <= 0)
+        // 0은 쓸 것이 없으니 실패로 돌려준다
+        if (cost.IsZero)
         {
             return false;
         }
 
-        // 잔액이 모자라면 빼지 않고 실패로 돌려준다.
-        if (_balances[(int)type] < amount)
+        // 잔액이 모자라면 빼지 않고 실패로 돌려준다
+        int index = (int)cost.Type;
+        if (_balances[index] < cost)
         {
             return false;
         }
 
-        // 해당 종류의 잔액을 뺀다.
-        _balances[(int)type] -= amount;
+        // 해당 종류의 잔액에서 뺀다
+        _balances[index] -= cost;
 
         // 바뀐 잔액을 저장한다
-        _repository.Save(type, _balances[(int)type]);
+        _repository.Save(_balances[index]);
 
-        // 바뀐 종류를 구독자에게 알린다.
-        OnCurrencyChanged?.Invoke(type);
+        // 바뀐 종류를 구독자에게 알린다
+        OnCurrencyChanged?.Invoke(cost.Type);
 
         return true;
     }
