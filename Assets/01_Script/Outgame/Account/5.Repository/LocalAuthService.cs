@@ -9,7 +9,7 @@ public class LocalAuthService : IAuthService
     private const string PasswordKeyPrefix = "Account_Password_";
     private const string LoggedInEmailKey = "Account_LoggedInEmail";
 
-    public AuthResult Login(Account account)
+    public AuthResult LogIn(Account account)
     {
         // 가입된 이메일이 아니면 실패한다.
         string passwordKey = GetPasswordKey(account.Email);
@@ -47,7 +47,7 @@ public class LocalAuthService : IAuthService
         return new AuthResult(true, null);
     }
 
-    public void Logout()
+    public void LogOut()
     {
         // 로그인한 이메일 기록을 지운다.
         PlayerPrefs.DeleteKey(LoggedInEmailKey);
