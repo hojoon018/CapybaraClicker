@@ -20,6 +20,10 @@ public class UI_Login : MonoBehaviour
 
     private LogInOrRegisterUseCase _logInOrRegisterUseCase;
 
+    // 입력한 이메일과 비밀번호가 규칙을 지키는지 답하는 명세.
+    private readonly EmailSpecification _emailSpecification = new EmailSpecification();
+    private readonly PasswordSpecification _passwordSpecification = new PasswordSpecification();
+
     // 게임 씬을 불러오는 중이면 true다. 두 번 불러오지 않게 막는다.
     private bool _isLoading;
 
@@ -33,8 +37,13 @@ public class UI_Login : MonoBehaviour
         _loginPanel.SetActive(true);
         _loadingPanel.SetActive(false);
 
-        // 로그인 버튼 누름을 구독한다.
+        // 로그인 버튼 누름과 두 입력 칸의 글자 바뀜을 구독한다.
         _loginButton.onClick.AddListener(OnLoginButtonClicked);
+        _emailInputField.onValueChanged.AddListener(OnInputChanged);
+        _passwordInputField.onValueChanged.AddListener(OnInputChanged);
+
+        // 처음 입력 상태로 로그인 버튼을 켜거나 끈다.
+        ValidateInputs();
     }
 
     private void OnDestroy()
@@ -43,6 +52,47 @@ public class UI_Login : MonoBehaviour
         if (_loginButton != null)
         {
             _loginButton.onClick.RemoveListener(OnLoginButtonClicked);
+        }
+
+        // 입력 칸이 남아 있으면 구독을 해제한다.
+        if (_emailInputField != null)
+        {
+            _emailInputField.onValueChanged.RemoveListener(OnInputChanged);
+        }
+
+        if (_passwordInputField != null)
+        {
+            _passwordInputField.onValueChanged.RemoveListener(OnInputChanged);
+        }
+    }
+
+    private void OnInputChanged(string text)
+    {
+        // 글자가 바뀔 때마다 두 칸을 다시 검사한다.
+        ValidateInputs();
+    }
+
+    private void ValidateInputs()
+    {
+        // 두 칸이 각각 명세를 지키는지 본다.
+        bool isEmailValid = _emailSpecification.IsSatisfiedBy(_emailInputField.text);
+        bool isPasswordValid = _passwordSpecification.IsSatisfiedBy(_passwordInputField.text);
+
+        // 둘 다 지켜야 로그인 버튼을 켠다.
+        _loginButton.interactable = isEmailValid && isPasswordValid;
+
+        // 글자를 쓴 칸 중 틀린 칸의 이유를 이메일부터 보여 준다. 아직 비어 있는 칸은 탓하지 않는다.
+        if (!isEmailValid && _emailInputField.text.Length > 0)
+        {
+            _messageText.text = _emailSpecification.ErrorMessage;
+        }
+        else if (!isPasswordValid && _passwordInputField.text.Length > 0)
+        {
+            _messageText.text = _passwordSpecification.ErrorMessage;
+        }
+        else
+        {
+            _messageText.text = string.Empty;
         }
     }
 
