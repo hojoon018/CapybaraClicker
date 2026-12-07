@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 // 기획 테이블로 업그레이드 다섯 종류를 만들어 들고, 레벨이 오르면 구독자에게 알리며, 클릭·자동 파워를 계산하는 매니저
 public class UpgradeManager : SingletonBehaviour<UpgradeManager>
@@ -79,8 +80,24 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
                 $"업그레이드 테이블에는 다섯 종류가 한 번씩 있어야 합니다. 빠진 종류: [{string.Join(", ", missing)}], 겹친 종류: [{string.Join(", ", duplicated)}]");
         }
 
-        // PlayerPrefs 저장소를 쓴다
-        _repository = new PlayerPrefsUpgradeRepository();
+        // 로그인한 이메일이 없으면 경고를 남기고 로그인 씬을 연다
+        string email = AccountManager.Instance != null ? AccountManager.Instance.Email : null;
+        if (string.IsNullOrEmpty(email))
+        {
+            Debug.LogWarning("로그인한 이메일이 없어 LoginScene을 엽니다.");
+            SceneManager.LoadScene("LoginScene");
+
+            // 씬이 바뀌기 전까지 다른 곳에서 읽어도 괜찮게 모든 업그레이드를 레벨 0으로 만든다
+            foreach (UpgradeSpec spec in _specTable.Specs)
+            {
+                _upgrades[spec.Type] = new Upgrade(spec, 0);
+            }
+
+            return;
+        }
+
+        // 로그인한 계정의 PlayerPrefs 저장소를 쓴다
+        _repository = new PlayerPrefsUpgradeRepository(email);
 
         // 줄마다 저장된 레벨을 불러와 업그레이드를 만든다
         foreach (UpgradeSpec spec in _specTable.Specs)

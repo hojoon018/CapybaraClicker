@@ -1,4 +1,6 @@
 using System;
+using UnityEngine;
+using UnityEngine.SceneManagement;
 
 // 재화 종류별 잔액을 들고 있고, 바뀌면 저장소에 저장하고 구독자에게 알리는 매니저
 public class CurrencyManager : SingletonBehaviour<CurrencyManager>
@@ -27,8 +29,24 @@ public class CurrencyManager : SingletonBehaviour<CurrencyManager>
             return;
         }
 
-        // PlayerPrefs 저장소를 쓴다
-        _repository = new PlayerPrefsCurrencyRepository();
+        // 로그인한 이메일이 없으면 경고를 남기고 로그인 씬을 연다
+        string email = AccountManager.Instance != null ? AccountManager.Instance.Email : null;
+        if (string.IsNullOrEmpty(email))
+        {
+            Debug.LogWarning("로그인한 이메일이 없어 LoginScene을 엽니다.");
+            SceneManager.LoadScene("LoginScene");
+
+            // 씬이 바뀌기 전까지 다른 곳에서 읽어도 괜찮게 잔액을 0으로 채운다
+            for (int i = 0; i < (int)CurrencyType.Count; i++)
+            {
+                _balances[i] = new Currency((CurrencyType)i, 0);
+            }
+
+            return;
+        }
+
+        // 로그인한 계정의 PlayerPrefs 저장소를 쓴다
+        _repository = new PlayerPrefsCurrencyRepository(email);
 
         // 모든 재화의 잔액을 저장소에서 불러온다
         for (int i = 0; i < (int)CurrencyType.Count; i++)

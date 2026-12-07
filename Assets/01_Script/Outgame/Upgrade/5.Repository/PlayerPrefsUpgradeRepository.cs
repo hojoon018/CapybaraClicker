@@ -1,9 +1,24 @@
+using System;
 using UnityEngine;
 
-// 업그레이드 레벨을 PlayerPrefs에 저장하고 불러오는 저장소
+// 업그레이드 레벨을 계정(이메일)마다 따로 PlayerPrefs에 저장하고 불러오는 저장소
 public class PlayerPrefsUpgradeRepository : IUpgradeRepository
 {
     private const string KeyPrefix = "Upgrade_";
+
+    // 이 저장소가 맡은 계정의 이메일. 모든 키 앞에 붙인다
+    private readonly string _email;
+
+    public PlayerPrefsUpgradeRepository(string email)
+    {
+        // 이메일이 없으면 어느 계정의 레벨인지 알 수 없으니 막는다
+        if (string.IsNullOrEmpty(email))
+        {
+            throw new ArgumentException("업그레이드 레벨을 저장할 계정의 이메일이 비어 있습니다.", nameof(email));
+        }
+
+        _email = email;
+    }
 
     public void Save(Upgrade upgrade)
     {
@@ -27,7 +42,7 @@ public class PlayerPrefsUpgradeRepository : IUpgradeRepository
 
     private string GetKey(UpgradeType type)
     {
-        // 업그레이드 종류마다 다른 키를 쓴다. 예: Upgrade_ClickFlat
-        return KeyPrefix + type;
+        // 계정과 업그레이드 종류마다 다른 키를 쓴다. 예: a@b.com_Upgrade_ClickFlat
+        return $"{_email}_{KeyPrefix}{type}";
     }
 }
