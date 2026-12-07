@@ -14,6 +14,16 @@ public class AccountManager : SingletonBehaviour<AccountManager>
         // 싱글톤 등록을 먼저 마친다.
         base.Awake();
 
+        // 중복으로 파괴될 인스턴스면 남기지 않는다.
+        if (Instance != this)
+        {
+            return;
+        }
+
+        // 씬이 바뀌어도 로그인한 계정이 남도록 묶음 밖(루트)으로 꺼내 파괴되지 않게 한다.
+        transform.SetParent(null);
+        DontDestroyOnLoad(gameObject);
+
         // 인증 서비스를 만든다.
         _authService = new LocalAuthService();
     }
