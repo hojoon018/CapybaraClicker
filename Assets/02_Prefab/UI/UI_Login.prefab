@@ -709,8 +709,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1681dbde860e4164b955155c4c613832, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI_Login
-  _emailInput: {fileID: 561444306441813178}
-  _passwordInput: {fileID: 8756980514023781551}
+  _emailInputField: {fileID: 561444306441813178}
+  _passwordInputField: {fileID: 8756980514023781551}
   _messageText: {fileID: 8340057811527050898}
   _loginButton: {fileID: 2040743001750857726}
 --- !u!1 &2326652156979444280
