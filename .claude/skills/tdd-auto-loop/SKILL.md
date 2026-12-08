@@ -289,13 +289,19 @@ Green이나 화면 연결이 JSON 모양을 틀린 것도 그 단계의 3번 안
 
 **서브에이전트 요청**: `{기능} {N}`의 「Play로 확인」 완료 조건을 Unity Editor의 Play Mode에서 하나씩 확인한다.
 
-- **도구**: unity-editor-mcp 도구를 ToolSearch로 불러 쓴다(Play 시작·멈춤 `start`·`stop`·`status`, 입력 `simulate_pointer`·`simulate_key`, 상태 읽기 `find`·`get_hierarchy`·`get_properties`, 화면 `game_view`, Console 로그). 도구를 쓸 수 없으면 STOP(`cannot_run`)한다.
-- **시작 전 점검**: Play Mode가 아니고 컴파일 오류가 없어야 한다. 열린 씬이 `GameScene`인지 본다.
-- **입력은 사람처럼 넣는다.** 버튼은 그 RectTransform의 화면 좌표를 구해 `simulate_pointer`로 누른다. 메서드를 직접 부르거나 `onClick.Invoke`로 대신하지 않는다. 사람처럼 넣을 수 없으면 그 조건은 `manual`이다.
+- **도구**: unity-editor-mcp 도구를 ToolSearch로 불러 쓴다(Play 시작·멈춤 `start`·`stop`·`status`, 입력 `simulate_pointer`, 상태 읽기 `find`·`get_hierarchy`·`component get_properties`, 코드 실행 `eval`, 화면 `game_view`, Console 로그). 컴포넌트 값은 `component get_properties`처럼 정확한 이름으로 부른다. 짧은 `get_properties`는 여러 명령을 가리켜 MCP 오류가 난다. 도구를 쓸 수 없으면 STOP(`cannot_run`)한다.
+- **시작 전 점검**: Play Mode가 아니고 컴파일 오류가 없어야 한다. 빌드 첫 씬인 `LoginScene`에서 Play를 시작한다(로그인 뒤 `GameScene`으로 넘어가는 정상 흐름). 끝나면 원래 열려 있던 씬을 다시 연다.
+- **Unity 창을 맨 앞에 둔다.** Unity 창이 OS 맨 앞 창이 아니면 `simulate_pointer` 입력이 게임에 들어가지 않는다. Play 전에 Unity 창을 앞으로 가져오고(예: PowerShell의 Win32 `SetForegroundWindow`) Game 뷰에 포커스를 준다.
+- **입력은 사람처럼 넣는다.** 버튼은 그 RectTransform의 화면 좌표를 구해 `simulate_pointer`로 누른다. 메서드를 직접 부르거나 `onClick.Invoke`로 대신하지 않는다. 사람처럼 넣을 수 없으면 그 조건은 `manual`이다. 예외는 아래 로그인 입력칸 하나뿐이다.
 - **결과는 화면과 상태로 본다.** 완료 조건 문장의 Then마다 `get_properties`로 오브젝트의 켜짐·글자·값을 읽고, `game_view` 스크린샷도 남긴다. 스크린샷은 `%TEMP%/tdd-auto-loop/{기능}-{N}/`에 둔다(저장소 안에 두지 않는다).
-- **로그인**: 조건이 로그인을 요구하면 회원가입 화면에서 이번 실행용 새 계정(`autoloop-{기능}-{N}-{yyyyMMddHHmm}@test.local`)을 만들어 쓴다. 사람이 쓰던 계정과 저장 값을 지우거나 바꾸지 않는다. 조건이 "다른 계정"을 요구하면 같은 규칙으로 하나 더 만든다.
+- **로그인**: 조건이 로그인을 요구하면 이번 실행용 새 계정(`autoloop-{기능}-{N}-{yyyyMMddHHmm}@test.local`)을 만들어 쓴다. 조건이 "다른 계정"을 요구하면 같은 규칙으로 이름 끝에 `-b`를 붙여 하나 더 만든다. 사람이 쓰던 계정과 저장 값은 지우거나 바꾸지 않는다.
+  - `simulate_key`로 친 글자는 `TMP_InputField`에 들어가지 않는다. 그래서 **로그인 화면의 이메일·비밀번호 입력칸 글자만** `eval`로 넣는다(사람이 허락한 예외).
+  - `LoginButton`은 `simulate_pointer`로 누른다. 그러면 가입(또는 로그인)한 뒤 `GameScene`을 불러오는 게임의 정상 흐름을 그대로 탄다.
+  - 로그인 매니저의 메서드를 직접 부르거나, PlayerPrefs에 계정·게임 값을 직접 쓰지 않는다. 로그인 뒤의 조작은 모두 `simulate_pointer`로 한다.
+  - 같은 계정으로 다시 들어오거나 계정을 바꾸는 조건은 Play를 실제로 멈췄다가 다시 시작해, `LoginScene`에서 그 계정으로 다시 로그인한다.
+- **진단 코드를 남기지 않는다.** `eval`로 콜백을 붙이거나 설정을 바꾸지 않는 것이 좋다. 어쩔 수 없이 했다면 끝에 원래대로 되돌리고 `side_effects`에 적는다.
 - **`manual`로 둘 것**: Play Mode 밖의 조작이 필요한 조건(PC 날짜·시계 바꾸기, 인스펙터 값을 일부러 비우기처럼 씬·프리팹을 고쳐야 하는 것)과, 사람처럼 입력할 수 없는 조건. 이유를 `why_manual`에 적는다. 확인할 수 있는데 `manual`로 미루지 않는다. Play를 멈췄다가 다시 들어가는 조건은 직접 한다.
-- **Console**: Play 동안 나온 Error·Exception을 모두 `console_errors`에 옮긴다. 조건이 일부러 예외를 기대하는 경우만 빼고, 하나라도 있으면 실패다.
+- **Console**: Play 동안 나온 Error·Exception을 모두 `console_errors`에 옮기고, 앞에 출처를 `[게임]` 또는 `[MCP 도구]`로 붙인다. 조건이 일부러 예외를 기대하는 경우만 빼고, `[게임]`이 하나라도 있으면 실패다. MCP 도구를 잘못 불러 난 `[MCP 도구]` 오류는 실패로 세지 않는다.
 - **끝낼 때**: 성공하든 실패하든 반드시 Play Mode를 멈춘다. 멈춘 뒤 씬에 저장하지 않은 변경 표시가 생겨도 저장하지 않는다.
 - **기록**: `issue-{N}.md`의 「Play로 확인」 절에서 `pass`인 조건만 `- [x]`로 바꾸고, 그 줄 아래에 `  - 자동 Play 확인(2026-12-08 15:20): 누른 것 → 본 것` 한 줄을 붙인다. 이 절 말고는 어떤 파일도 고치지 않는다.
 - 결과를 지어내지 않는다. 확인하지 못한 것은 `manual`이나 STOP으로 알린다.
@@ -340,7 +346,7 @@ Green이나 화면 연결이 JSON 모양을 틀린 것도 그 단계의 3번 안
 
 | `reason_code` | 조건 | 다시 하기 |
 | --- | --- | --- |
-| `play_failed` | `play` 중 하나라도 `fail`이거나, `console_errors`가 비어 있지 않다 | 화면 연결 3번 안에서 화면 연결부터 다시. 3번째 뒤에도 이러면 최종 STOP, 진행 줄은 `STOP(play_failed, 3번 실패)` |
+| `play_failed` | `play` 중 하나라도 `fail`이거나, `console_errors`에 `[게임]` 오류가 있다 | 화면 연결 3번 안에서 화면 연결부터 다시. 3번째 뒤에도 이러면 최종 STOP, 진행 줄은 `STOP(play_failed, 3번 실패)` |
 | `files_touched` | `files_changed`에 `issue-{N}.md` 말고 다른 파일이 있다 | 바로 STOP |
 | `cannot_run` / `bad_json` | 위와 같다 | 바로 STOP |
 
@@ -439,7 +445,7 @@ Green이나 화면 연결이 JSON 모양을 틀린 것도 그 단계의 3번 안
 
 | `reason_code` | 조건 |
 | --- | --- |
-| `play_broken_after_refactor` | `play` 중 하나라도 `fail`이거나 `console_errors`가 비어 있지 않다. 다시 하지 않고 바로 STOP한다. 리팩터링을 되돌리지 않는다(사람이 정한다) |
+| `play_broken_after_refactor` | `play` 중 하나라도 `fail`이거나 `console_errors`에 `[게임]` 오류가 있다. 다시 하지 않고 바로 STOP한다. 리팩터링을 되돌리지 않는다(사람이 정한다) |
 | `files_touched` / `cannot_run` / `bad_json` | 5단계와 같다 |
 
 ---
