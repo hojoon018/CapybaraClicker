@@ -47,7 +47,7 @@ HUD의 `AttendanceButton`으로 `UI_AttendancePopup`을 열고, `CloseButton`으
 **Play로 확인**
 
 - Given 로그인한 뒤 게임 화면에 있을 때, When HUD의 `AttendanceButton`을 누르면, Then 출석 팝업이 열린다.
-- Given 팝업이 열려 있을 때, When 7칸을 보면, Then 1~7일차 칸의 `Day`와 `Amount`가 순서대로 젬 10, 젬 20, 골드 1M, 젬 50, 젬 100, 젬 500, 젬 1K로 보인다(`NumberExtension` 표기).
+- Given 팝업이 열려 있을 때, When 7칸을 보면, Then 1~7일차 칸의 `Day`와 `Amount`가 순서대로 젬 10, 젬 20, 골드 1.00M, 젬 50, 젬 100, 젬 500, 젬 1.00K로 보인다(`NumberExtension` 표기).
 - Given 팝업이 열려 있을 때, When `CloseButton`을 누르면, Then 팝업이 닫힌다.
 - Given 매니저 인스펙터에서 보상 테이블 연결을 비웠을 때, When Play를 누르면, Then Console에 테이블이 연결되지 않았다는 예외가 난다.
 

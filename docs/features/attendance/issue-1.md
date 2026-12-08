@@ -195,7 +195,7 @@ public class UI_AttendanceButton : MonoBehaviour
 ## Play로 확인
 
 - [x] Given 로그인한 뒤 게임 화면에 있을 때, When HUD의 `AttendanceButton`을 누르면, Then 출석 팝업이 열린다.
-- [x] Given 팝업이 열려 있을 때, When 7칸을 보면, Then 1~7일차 칸의 `Day`와 `Amount`가 순서대로 젬 10, 젬 20, 골드 1M, 젬 50, 젬 100, 젬 500, 젬 1K로 보인다(`NumberExtension` 표기).
+- [x] Given 팝업이 열려 있을 때, When 7칸을 보면, Then 1~7일차 칸의 `Day`와 `Amount`가 순서대로 젬 10, 젬 20, 골드 1.00M, 젬 50, 젬 100, 젬 500, 젬 1.00K로 보인다(`NumberExtension` 표기).
 - [x] Given 팝업이 열려 있을 때, When `CloseButton`을 누르면, Then 팝업이 닫힌다.
 - [x] Given 매니저 인스펙터에서 보상 테이블 연결을 비웠을 때, When Play를 누르면, Then Console에 테이블이 연결되지 않았다는 예외가 난다.
 
@@ -208,4 +208,4 @@ public class UI_AttendanceButton : MonoBehaviour
 - 아이콘: 처음에는 프리팹의 예전 보상 기준 아이콘이 그대로 보여 3일차(골드)에 젬, 1·2·4·5일차(젬)에 코인 아이콘이 보였다. 보상 재화에 맞춰 바꾸도록 고친 뒤 3일차는 골드, 나머지는 젬 아이콘으로 보이는 것을 확인했다.
 - 남은 점: 루트의 `Confetti`가 팝업이 열려 있는 동안 계속 보인다(수령 연출은 이슈 7). 1일차 `Coin`은 프리팹에서 반투명(알파 0.52)으로 놓여 있어 다른 칸보다 흐리게 보인다.
 
-> 표기 주의: 지금 `NumberExtension`은 1,000,000을 `1.00M`, 1000을 `1.00K`로 적는다. 위 「골드 1M」「젬 1K」는 실제로는 `1.00M`, `1.00K`로 보인다. 이 표기를 그대로 둘지, 바꾼다면 `NumberExtension`을 고칠지는 이 이슈 범위 밖이므로 따로 정한다.
+> 표기: `NumberExtension`은 1,000,000을 `1.00M`, 1000을 `1.00K`로 적는다. 이 표기를 그대로 쓰기로 정하고(2026-12-08) 완료 조건 문장도 이에 맞췄다.
