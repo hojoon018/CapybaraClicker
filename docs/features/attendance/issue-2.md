@@ -202,9 +202,12 @@ public class UI_AttendancePopup : MonoBehaviour
 
 ## Play로 확인
 
-- [ ] Given 오늘 처음 팝업을 열었을 때, When 7칸을 보면, Then 1일차 칸만 '오늘 받을 수 있음'(`ReadyBg`, `Highlight`, `ReadyGlow`, `Sparkle`)으로 보이고 `ClaimButton`이 켜져 있다.
-- [ ] Given 1일차를 받을 수 있을 때, When `ClaimButton`을 누르면, Then HUD의 젬이 10 늘고, 1일차 칸이 '받음'(`DoneCover`, `Check`)으로 바뀌고, `ClaimButton`이 꺼지고, `MessageText`가 내일 다시 오라는 안내로 바뀌고, 팝업은 열려 있다.
-- [ ] Given 오늘 이미 받았을 때, When `ClaimButton`을 빠르게 여러 번 누르면, Then 재화는 한 번만 늘어난다.
+- [x] Given 오늘 처음 팝업을 열었을 때, When 7칸을 보면, Then 1일차 칸만 '오늘 받을 수 있음'(`ReadyBg`, `Highlight`, `ReadyGlow`, `Sparkle`)으로 보이고 `ClaimButton`이 켜져 있다.
+  - 자동 Play 확인(2026-12-08 15:48, 로그인은 코드로 건너뜀): 새 계정으로 GameScene에 들어가 HUD `AttendanceButton` 누름 → 팝업 켜짐, Slot1만 `ReadyBg`·`Highlight`·`Sparkle` 켜짐(Slot1~6 프리팹에는 `ReadyGlow` 자식이 없음, issue-1 설계대로), Slot2~7은 모두 꺼짐, `ClaimButton.interactable`=true, `MessageText`="오늘 출석 보상을 받으세요."
+- [x] Given 1일차를 받을 수 있을 때, When `ClaimButton`을 누르면, Then HUD의 젬이 10 늘고, 1일차 칸이 '받음'(`DoneCover`, `Check`)으로 바뀌고, `ClaimButton`이 꺼지고, `MessageText`가 내일 다시 오라는 안내로 바뀌고, 팝업은 열려 있다.
+  - 자동 Play 확인(2026-12-08 15:48, 로그인은 코드로 건너뜀): `ClaimButton` 한 번 누름 → HUD 젬 0→10, Slot1 `DoneCover`·`Check` 켜짐·`ReadyBg`·`Highlight`·`Sparkle` 꺼짐, `ClaimButton.interactable`=false, `MessageText`="내일 다시 와서 출석 보상을 받으세요.", 팝업 켜진 채
+- [x] Given 오늘 이미 받았을 때, When `ClaimButton`을 빠르게 여러 번 누르면, Then 재화는 한 번만 늘어난다.
+  - 자동 Play 확인(2026-12-08 15:49, 로그인은 코드로 건너뜀): 받은 뒤 `ClaimButton`을 5번 연달아 누름(입력 5번 모두 게임에 도착) → 젬 10 그대로(HUD·`CurrencyManager` 모두), Slot1 받음 상태·`ClaimButton` 꺼짐·`MessageText` 그대로
 
 ## 자율 루프 STOP
 

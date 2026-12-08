@@ -145,5 +145,7 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
 
 ## Play로 확인
 
-- [ ] Given 오늘 1일차를 받은 뒤 Play를 멈췄을 때, When 같은 계정으로 다시 Play하고 팝업을 열면, Then 1일차가 '받음'으로 보이고 `ClaimButton`이 꺼져 있다.
-- [ ] Given 계정 A로 오늘 1일차를 받았을 때, When 처음 쓰는 계정 B로 로그인해 팝업을 열면, Then 1일차를 받을 수 있다.
+- [x] Given 오늘 1일차를 받은 뒤 Play를 멈췄을 때, When 같은 계정으로 다시 Play하고 팝업을 열면, Then 1일차가 '받음'으로 보이고 `ClaimButton`이 꺼져 있다.
+  - 자동 Play 확인(2026-12-08 15:52, 로그인 입력은 코드로 넣음): 계정 A로 LoginButton → AttendanceButton → ClaimButton(젬 0→10)을 누르고 Play를 멈춘 뒤 다시 Play해 같은 계정으로 LoginButton → AttendanceButton → 슬롯1 DoneCover·Check 켜짐, ReadyBg·Highlight·Sparkle 꺼짐, ClaimButton.interactable false, MessageText '내일 다시 와서 출석 보상을 받으세요.', HUD 젬 10
+- [x] Given 계정 A로 오늘 1일차를 받았을 때, When 처음 쓰는 계정 B로 로그인해 팝업을 열면, Then 1일차를 받을 수 있다.
+  - 자동 Play 확인(2026-12-08 15:52, 로그인 입력은 코드로 넣음): 계정 A가 1일차를 받은 뒤 Play를 멈췄다 다시 Play해 처음 쓰는 계정 B로 LoginButton → AttendanceButton → 슬롯1 ReadyBg·Highlight·Sparkle 켜짐, DoneCover·Check 꺼짐, ClaimButton.interactable true, MessageText '오늘 출석 보상을 받으세요.', HUD 젬 0 → ClaimButton을 누르니 슬롯1 받음, 젬 10
