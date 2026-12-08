@@ -32,4 +32,21 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
         // 테이블에서 그 일차의 보상을 찾는다. 1~7일차 밖이면 테이블이 막는다.
         return _rewardTable.GetReward(day);
     }
+
+    public event Action OnAttendanceChanged;
+
+    // 구현 전: 테스트가 컴파일되도록 둔 빈 껍데기다.
+    public DateTime Today => throw new NotImplementedException();
+
+    public IReadOnlyAttendance Get()
+    {
+        // 구현 전: 테스트가 컴파일되도록 둔 빈 껍데기다.
+        throw new NotImplementedException();
+    }
+
+    public bool TryClaim(out AttendanceReward reward)
+    {
+        // 구현 전: 테스트가 컴파일되도록 둔 빈 껍데기다.
+        throw new NotImplementedException();
+    }
 }
