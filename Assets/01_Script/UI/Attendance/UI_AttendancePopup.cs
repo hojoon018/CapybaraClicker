@@ -58,6 +58,12 @@ public class UI_AttendancePopup : MonoBehaviour
 
         // 처음 값을 한 번 그린다.
         Refresh();
+
+        // 씬에서 켠 채 시작하므로, 오늘 받을 수 없으면 닫는다. 받을 수 있으면 열린 채로 둔다.
+        if (!_claimUseCase.CanExecute())
+        {
+            Close();
+        }
     }
 
     private void OnDestroy()
