@@ -166,11 +166,12 @@ ADR 형식으로 남긴다. 모든 결정은 확정 스펙을 따른다.
 | 출석 | `Attendance` | 한 계정의 출석 상태를 가진 엔티티. 받은 칸 수와 마지막으로 받은 날짜를 들고 있다. |
 | 칸 / 일차 | `Slot1`~`Slot7` | 팝업의 보상 칸 7개. N번째 칸이 N일차 보상이다. |
 | 주기 | | 1일차부터 7일차까지 한 바퀴. 7칸을 다 받으면 다음 날 새 주기를 시작한다. |
-| 받은 칸 수 | `ClaimedCount` | 지금 주기에서 받은 칸 수(0~7). |
+| 받은 칸 수 | `ClaimedCount` | 저장된 받은 칸 수(0~7). 7칸을 다 받은 뒤에도 다음 수령 전까지 7로 남는다. |
+| 지금 주기에서 받은 칸 수 | `GetClaimedCountInCycle(today)` | 오늘 기준으로 계산한 받은 칸 수. `ClaimedCount`가 7이고 오늘이 `LastClaimDate`보다 뒤면 0이다. 화면은 이 값으로 그린다. |
 | 마지막으로 받은 날짜 | `LastClaimDate` | 마지막으로 보상을 받은 로컬 날짜(`yyyy-MM-dd`). |
 | 수령 | `TryClaim`, `ClaimAttendanceUseCase` | 오늘의 칸을 받아 출석을 기록하고 재화를 지급하는 일. |
 | 출석 보상 | `AttendanceReward` | 한 칸의 보상. 재화 종류(`CurrencyType`)와 양으로 이뤄진다. |
 | 보상 테이블 | `AttendanceRewardTableSO` | 7칸의 보상을 담은 기획 값 에셋. |
-| 시계 | `IClock`, `SystemClock` | 오늘 날짜를 알려 주는 약속과 그 구현. 테스트에서는 가짜 시계를 쓴다. |
+| 시계 | `IClock`, `SystemClock` | 지금 시각(`Now`)을 알려 주는 약속과 그 구현. 엔티티는 시계를 모르고 오늘 날짜를 인자로 받으므로, 테스트에 가짜 시계가 필요 없다. |
 | 레드닷 | `RedDot` | 오늘 받을 보상이 있을 때 HUD의 출석 버튼에 켜지는 표시. |
 | 재화 | `Currency`, `CurrencyType.Gold`, `CurrencyType.Gem` | 골드와 젬. |
