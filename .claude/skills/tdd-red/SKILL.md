@@ -108,8 +108,11 @@ public class {대상}Tests
    ```
 3. **EditMode 테스트 전체**
    ```sh
-   unity command test run --mode editor --json --no-banner --no-color --non-interactive --result-only
+   unity command test run --mode editor --json --no-banner --non-interactive --result-only
    ```
+   - `test run`에는 `--no-color`가 없다. 넣으면 인수 오류로 테스트가 돌지 않는다.
+   - 모두 통과하면 테스트별 결과 JSON 배열이 나온다. 하나라도 실패하면 `COMMAND_FAILED`와 실패한 테스트 이름만 나오고, **실패 이유는 나오지 않는다.** 이때는 Unity가 남긴 `%USERPROFILE%/AppData/LocalLow/{CompanyName}/{ProductName}/TestResults.xml`(이 프로젝트: `DefaultCompany/CapybaraClicker`)을 읽는다. 파일의 `start-time`이 방금 돌린 시각인지 확인하고, `test-case`마다 `result`와 `failure/message`를 본다.
+
    CLI가 안 되면 unity-editor-mcp의 테스트 실행 도구를 쓴다. 둘 다 안 되면 "테스트 실행 못 함"으로 보고하고 멈춘다. 결과를 지어내지 않는다.
 
 **판정** (테스트마다)
