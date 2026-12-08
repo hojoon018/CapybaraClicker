@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -15,6 +16,9 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
 
     // 출석을 어디에 저장할지는 저장소가 정한다. 매니저는 약속(IAttendanceRepository)만 안다
     private IAttendanceRepository _repository;
+
+    // 예약 중인 자정 알림이다. 하나만 돈다.
+    private Coroutine _midnightRoutine;
 
     public event Action OnAttendanceChanged;
 
@@ -59,6 +63,62 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
         // 로그인한 계정의 PlayerPrefs 저장소에서 출석을 불러온다.
         _repository = new PlayerPrefsAttendanceRepository(email);
         _attendance = _repository.Load();
+    }
+
+    private void Start()
+    {
+        // 로그인한 계정이 없어 로그인 씬으로 가는 중이면 예약하지 않는다.
+        if (_repository == null)
+        {
+            return;
+        }
+
+        // 다음 자정 알림을 예약한다.
+        ScheduleMidnight();
+    }
+
+    private void OnApplicationFocus(bool hasFocus)
+    {
+        // 앱을 떠날 때는 아무것도 하지 않는다.
+        if (!hasFocus)
+        {
+            return;
+        }
+
+        // 로그인한 계정이 없으면 예약과 알림을 건너뛴다.
+        if (_repository == null)
+        {
+            return;
+        }
+
+        // 떠나 있던 사이에 날짜가 바뀌었을 수 있으니 예약을 다시 하고 한 번 알린다.
+        ScheduleMidnight();
+        OnAttendanceChanged?.Invoke();
+    }
+
+    private void ScheduleMidnight()
+    {
+        // 이미 도는 예약이 있으면 멈춰 예약이 하나만 돌게 한다.
+        if (_midnightRoutine != null)
+        {
+            StopCoroutine(_midnightRoutine);
+        }
+
+        // 다음 자정을 기다리는 예약을 새로 시작한다.
+        _midnightRoutine = StartCoroutine(NotifyAtMidnight());
+    }
+
+    private IEnumerator NotifyAtMidnight()
+    {
+        while (true)
+        {
+            // 시계의 지금 시각에서 다음 자정까지 Time.timeScale과 상관없이 기다린다.
+            TimeSpan wait = Attendance.GetTimeUntilNextMidnight(_clock.Now);
+            yield return new WaitForSecondsRealtime((float)wait.TotalSeconds);
+
+            // 자정이 지났으니 한 번 알린다. 팝업은 열지 않고, 구독한 UI가 스스로 다시 그린다.
+            OnAttendanceChanged?.Invoke();
+        }
     }
 
     public AttendanceReward GetReward(int day)
