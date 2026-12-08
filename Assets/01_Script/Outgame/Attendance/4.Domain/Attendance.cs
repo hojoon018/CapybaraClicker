@@ -33,20 +33,32 @@ public class Attendance : IReadOnlyAttendance
 
     public bool CanClaim(DateTime today)
     {
-        // 받은 적이 없거나 마지막으로 받은 날이 오늘과 다르면 받을 수 있다.
-        return LastClaimDate != today.Date;
+        // 받은 적이 없으면 받을 수 있다.
+        if (!LastClaimDate.HasValue)
+        {
+            return true;
+        }
+
+        // 오늘이 마지막으로 받은 날보다 뒤일 때만 받을 수 있다(같은 날과 시계 되돌림은 못 받는다).
+        return today.Date > LastClaimDate.Value;
     }
 
     public int GetClaimedCountInCycle(DateTime today)
     {
-        // 이번 주기에서 받은 칸 수는 지금 받은 칸 수다.
+        // 7칸을 다 받았고 그 뒤 날이 되었으면 새 주기라 0이다.
+        if (ClaimedCount == MaxClaimedCount && today.Date > LastClaimDate.Value)
+        {
+            return 0;
+        }
+
+        // 나머지는 지금 받은 칸 수다.
         return ClaimedCount;
     }
 
     public int GetNextDay(DateTime today)
     {
-        // 다음에 받을 일차는 받은 칸 수 다음이다.
-        return ClaimedCount + 1;
+        // 다음에 받을 일차는 이번 주기에서 받은 칸 수 다음이다.
+        return GetClaimedCountInCycle(today) + 1;
     }
 
     public bool TryClaim(DateTime today)
@@ -57,8 +69,8 @@ public class Attendance : IReadOnlyAttendance
             return false;
         }
 
-        // 한 칸 늘리고 오늘 날짜(시각 없이)를 마지막으로 받은 날로 기록한다.
-        ClaimedCount++;
+        // 이번 주기 기준으로 한 칸 늘리고(주기가 끝났으면 1부터) 오늘 날짜(시각 없이)를 마지막으로 받은 날로 기록한다.
+        ClaimedCount = GetClaimedCountInCycle(today) + 1;
         LastClaimDate = today.Date;
         return true;
     }
