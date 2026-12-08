@@ -216,7 +216,13 @@ HUD의 `AttendanceButton`으로 `UI_AttendancePopup`을 열고, `CloseButton`으
 
 ### 작업 범위
 
-- 1.UI: `UI_AttendancePopup`이 수령에 성공하면 `Confetti`와 `FxRays`를 켰다가 잠시 뒤 끈다.
+- 1.UI: `UI_AttendancePopup`이 수령에 성공하면 `Confetti`와 `FxRays`를 켰다가 1초 뒤 끈다.
+- 프리팹: `UI_AttendancePopup.prefab`에서 `Confetti`와 `FxRays`를 꺼 둔 채 저장한다. 처음 상태를 코드로 끄지 않는다.
+
+### 확정 값
+
+- 연출을 켜 두는 시간: 1초 (2026-12-08 사람이 정함)
+- `Confetti`·`FxRays`의 처음 상태: 프리팹에서 꺼 둔다 (2026-12-08 사람이 정함)
 
 ### 완료 조건
 
