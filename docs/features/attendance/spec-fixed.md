@@ -22,8 +22,9 @@
 | 양 | 10 | 20 | 1,000,000 | 50 | 100 | 500 | 1000 |
 
 - 테이블은 정확히 7칸이어야 하고, 모든 양은 0보다 커야 한다. 어기면 무엇이 틀렸는지 예외로 알린다.
-- 화면의 `Day`·`Amount` 글자는 테이블 값으로 그린다. 프리팹에 적힌 글자를 그대로 믿지 않는다.
-- `Amount`는 `NumberExtension`의 표기 방식을 따른다. 예: 1000 → 1K
+- 화면의 `Day`·`Amount` 글자는 테이블 값으로 그린다. 프리팹에 적힌 글자를 그대로 믿지 않는다. `Day`에 `"{N}일차\n+{양} {재화 이름}"`을 넣으면, 프리팹의 Linked 설정으로 둘째 줄이 `Amount` 칸에 보인다.
+- 칸 아이콘(`Coin`)은 보상 재화에 맞춰 바꾼다. 골드는 `UI_ic_gold`, 젬은 `UI_ic_gem`이다. 프리팹에 놓인 아이콘을 그대로 믿지 않는다.
+- 양은 `NumberExtension`의 표기 방식을 따른다. 예: 1000 → 1.00K, 1,000,000 → 1.00M
 
 ## 데이터와 저장
 
@@ -65,7 +66,7 @@
   - `CanExecute`: 오늘 받을 수 있는지만 답한다. UI는 이 값으로 `ClaimButton`을 켜고 끈다.
   - `Execute`: `CanExecute`를 다시 확인하고, **출석 기록(`AttendanceManager.TryClaim(out reward)`)을 먼저** 한다. 그게 성공했을 때만 `CurrencyManager.Add(reward)`로 보상을 지급한다. 두 번 눌러도 두 번째는 실패한다.
 - **`UI_AttendancePopup`**: `UI_AttendanceSlot` 7개, `ClaimButton`, `CloseButton`, `MessageText`를 든다. 매니저 이벤트 구독과 수령은 팝업이 맡는다.
-- **`UI_AttendanceSlot`**: `Slot1`~`Slot7`에 하나씩 붙는다. 자기 자식(`Day`, `Amount`, 상태 오브젝트)만 참조하고, `Set(AttendanceReward reward, int day, SlotState state)` 하나로 그린다. 상태는 받음, 오늘 받을 수 있음, 아직 받을 수 없음 세 가지다. 매니저를 모른다.
+- **`UI_AttendanceSlot`**: `Slot1`~`Slot7`에 하나씩 붙는다. 자기 자식(`Day`, `Coin`, 상태 오브젝트 `Highlight`·`Check`)과 골드·젬 아이콘 스프라이트만 참조하고, `Set(AttendanceReward reward, int day, SlotState state)` 하나로 그린다. 상태는 받음, 오늘 받을 수 있음, 아직 받을 수 없음 세 가지다. 매니저를 모른다.
 
 ## 화면 흐름
 
