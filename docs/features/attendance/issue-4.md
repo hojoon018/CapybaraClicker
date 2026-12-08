@@ -117,9 +117,14 @@ public class Attendance : IReadOnlyAttendance
 
 ## Play로 확인
 
-- [ ] Given 오늘 1일차를 받고 Play를 멈췄을 때, When PC 날짜를 다음 날로 바꾸고 다시 Play해 팝업을 열면, Then 1일차는 '받음', 2일차는 '오늘 받을 수 있음'으로 보이고, 받으면 젬이 20 는다.
-- [ ] Given 2일차까지 받았을 때, When 다음 날 3일차를 받으면, Then HUD의 골드가 1,000,000 는다.
-- [ ] Given 7일차까지 받은 날일 때, When 팝업을 열면, Then 7칸 모두 '받음'이고 `ClaimButton`이 꺼져 있다.
-- [ ] Given 7일차까지 받은 다음 날일 때, When 팝업을 열면, Then 7칸이 모두 비어 있고 1일차만 '오늘 받을 수 있음'으로 보인다.
-- [ ] Given 오늘 받은 뒤 PC 날짜를 어제로 되돌렸을 때, When 팝업을 열면, Then 받을 수 있는 칸이 없고 `ClaimButton`이 꺼져 있다.
+- [x] Given 오늘 1일차를 받고 Play를 멈췄을 때, When PC 날짜를 다음 날로 바꾸고 다시 Play해 팝업을 열면, Then 1일차는 '받음', 2일차는 '오늘 받을 수 있음'으로 보이고, 받으면 젬이 20 는다.
+  - 자동 Play 확인(2026-12-08 18:25, 시계는 Play 중 가짜 IClock으로 바꿈): 새 계정으로 로그인해 실제 날짜(2026-12-08)에 `ClaimButton`으로 1일차 받음(젬 0→10) → Play를 멈췄다가 다시 Play·같은 계정으로 로그인(팝업은 닫힌 채 시작) → 가짜 시계를 2026-12-09 10:00으로 바꾸고 Unity 포커스를 뺐다가 되돌림 → `AttendanceButton`으로 팝업을 열자 Slot1 '받음', Slot2 '받을 수 있음', 나머지 빈칸, `ClaimButton` interactable true → `ClaimButton`을 누르자 Slot2 '받음', 젬 10→30(+20), `ClaimButton` 꺼짐
+- [x] Given 2일차까지 받았을 때, When 다음 날 3일차를 받으면, Then HUD의 골드가 1,000,000 는다.
+  - 자동 Play 확인(2026-12-08 18:25, 시계는 Play 중 가짜 IClock으로 바꿈): 가짜 시계를 2026-12-10 10:00으로 바꾸고 포커스를 뺐다가 되돌림(Slot3 '받을 수 있음') → `ClaimButton`을 누르자 `CurrencyManager` 골드 91→1,000,094(약 4초 사이 오리 자동 공격 +3 포함, 출석 보상 +1,000,000), HUD 골드 표기 1.00M
+- [x] Given 7일차까지 받은 날일 때, When 팝업을 열면, Then 7칸 모두 '받음'이고 `ClaimButton`이 꺼져 있다.
+  - 자동 Play 확인(2026-12-08 18:25, 시계는 Play 중 가짜 IClock으로 바꿈): 가짜 시계를 2026-12-11·12·13·14로 하루씩 넘기며 매번 포커스를 뺐다가 되돌리고 `ClaimButton`으로 4~7일차를 받음(젬 30→80→180→680→1,680) → 2026-12-14에 `CloseButton`으로 닫고 `AttendanceButton`으로 다시 열자 Slot1~7 모두 '받음', `ClaimButton` interactable false, 안내 글 「내일 다시 와서 출석 보상을 받으세요.」
+- [x] Given 7일차까지 받은 다음 날일 때, When 팝업을 열면, Then 7칸이 모두 비어 있고 1일차만 '오늘 받을 수 있음'으로 보인다.
+  - 자동 Play 확인(2026-12-08 18:25, 시계는 Play 중 가짜 IClock으로 바꿈): 팝업을 닫고 가짜 시계를 2026-12-15 10:00으로 바꾼 뒤 포커스를 뺐다가 되돌림 → `AttendanceButton`으로 열자 Slot1만 '받을 수 있음', Slot2~7은 '받음'도 '받을 수 있음'도 아닌 빈칸, `ClaimButton` interactable true
+- [x] Given 오늘 받은 뒤 PC 날짜를 어제로 되돌렸을 때, When 팝업을 열면, Then 받을 수 있는 칸이 없고 `ClaimButton`이 꺼져 있다.
+  - 자동 Play 확인(2026-12-08 18:25, 시계는 Play 중 가짜 IClock으로 바꿈): 2026-12-15에 새 주기 1일차를 받고(젬 1,680→1,690) `CloseButton`으로 닫음 → 가짜 시계를 2026-12-14 10:00(어제)으로 되돌리고 포커스를 뺐다가 되돌림 → `AttendanceButton`으로 열자 Slot1 '받음', 나머지 빈칸으로 '받을 수 있음' 칸 없음, `ClaimButton` interactable false
   - 자동 Play 스모크(2026-12-08 16:12): 새 계정으로 로그인해 팝업을 열었을 때 1일차만 "받을 수 있음"이었고(ClaimButton 켜짐), 받자 1일차가 "받음"이 되고 ClaimButton이 꺼졌으며 젬이 0에서 10으로 늘었다. Console에 게임 코드 오류는 없었다. 위 5개 조건은 PC 날짜를 바꿔야 해서 확인하지 않았다(수동).

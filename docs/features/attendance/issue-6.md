@@ -90,6 +90,9 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
 
 ## Play로 확인
 
-- [ ] Given 오늘 받은 뒤 팝업을 열어 둔 채, When PC 시계가 자정을 넘기면, Then 팝업의 다음 칸이 '오늘 받을 수 있음'으로 바뀌고, `ClaimButton`이 켜지고, `RedDot`이 켜진다.
-- [ ] Given 오늘 받은 뒤 팝업을 닫아 둔 채, When 자정이 지나면, Then `RedDot`만 켜지고 팝업은 열리지 않는다.
-- [ ] Given 오늘 받은 뒤 앱을 백그라운드로 보냈을 때, When PC 날짜를 다음 날로 바꾸고 앱으로 돌아오면, Then `RedDot`이 켜진다.
+- [x] Given 오늘 받은 뒤 팝업을 열어 둔 채, When PC 시계가 자정을 넘기면, Then 팝업의 다음 칸이 '오늘 받을 수 있음'으로 바뀌고, `ClaimButton`이 켜지고, `RedDot`이 켜진다.
+  - 자동 Play 확인(2026-12-08 18:20, 시계는 Play 중 가짜 IClock으로 바꿈): 새 계정으로 로그인 → 자동으로 열린 팝업에서 `ClaimButton`을 눌러 1일차 받음(팝업 열린 채) → 가짜 시계를 2026-12-08 23:59:50으로 바꾸고 Unity 창 포커스를 뺐다가 되돌림 → 가짜 시계가 2026-12-09 00:00:05일 때 팝업은 열린 채, Slot2가 받을 수 있음, `ClaimButton` interactable true, `RedDot` 켜짐, 안내 글 「오늘 출석 보상을 받으세요.」
+- [x] Given 오늘 받은 뒤 팝업을 닫아 둔 채, When 자정이 지나면, Then `RedDot`만 켜지고 팝업은 열리지 않는다.
+  - 자동 Play 확인(2026-12-08 18:20, 시계는 Play 중 가짜 IClock으로 바꿈): 2일차를 받고 `CloseButton`으로 닫음(`RedDot` 꺼짐) → 가짜 시계를 2026-12-09 23:59:50으로 바꾸고 포커스를 뺐다가 되돌림 → 되돌린 직후에는 `RedDot` 꺼진 채였고, 약 3.5초 뒤(가짜 자정 무렵) `RedDot`이 켜짐, 팝업은 닫힌 채(activeInHierarchy false)
+- [x] Given 오늘 받은 뒤 앱을 백그라운드로 보냈을 때, When PC 날짜를 다음 날로 바꾸고 앱으로 돌아오면, Then `RedDot`이 켜진다.
+  - 자동 Play 확인(2026-12-08 18:20, 시계는 Play 중 가짜 IClock으로 바꿈): `AttendanceButton`으로 팝업을 열어 3일차를 받고 `CloseButton`으로 닫음 → 다른 창을 맨 앞으로 보낸 상태(Application.isFocused false)에서 가짜 시계를 2026-12-11 09:00:00으로 바꿈(이때 `RedDot` 꺼진 채) → Unity 창으로 돌아오자 `RedDot` 켜짐, 팝업은 닫힌 채
