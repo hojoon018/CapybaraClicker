@@ -79,14 +79,8 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
 
     private void OnApplicationFocus(bool hasFocus)
     {
-        // 앱을 떠날 때는 아무것도 하지 않는다.
-        if (!hasFocus)
-        {
-            return;
-        }
-
-        // 로그인한 계정이 없으면 예약과 알림을 건너뛴다.
-        if (_repository == null)
+        // 앱을 떠날 때나 로그인한 계정이 없을 때는 예약과 알림을 건너뛴다.
+        if (!hasFocus || _repository == null)
         {
             return;
         }
