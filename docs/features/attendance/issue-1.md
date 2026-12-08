@@ -166,10 +166,13 @@ public class UI_AttendanceButton : MonoBehaviour
 - [x] [경계] `AttendanceRewardTableSO.Validate` — 칸이 0개(빈 테이블)면 `InvalidOperationException`을 던진다
 - [x] [경계] `AttendanceRewardTableSO.Validate` — 1일차 양이 0이고 나머지는 확정 보상이면 `InvalidOperationException`을 던지고 메시지에 "1일차"가 담긴다
 - [x] [경계] `AttendanceRewardTableSO.Validate` — 7일차 양이 0.01(0보다 조금 큼)이고 나머지는 확정 보상이면 예외 없이 통과한다
+- [x] [경계] `AttendanceRewardTableSO.Validate` — 7일차(마지막 칸) 양이 0이고 나머지는 확정 보상이면 `InvalidOperationException`을 던지고 메시지에 "7일차"가 담긴다
 
 ### 예외
 
 - [x] [예외] `AttendanceRewardTableSO.Validate` — 2일차 양이 -10이고 나머지는 확정 보상이면 `InvalidOperationException`을 던지고 메시지에 "2일차"가 담긴다
+- [x] [예외] `AttendanceRewardTableSO.Validate` — 3일차 양이 -10이고 나머지는 확정 보상이면 `InvalidOperationException`을 던지고 메시지에 "3일차"와 그 양 "-10"이 담긴다
+- [x] [예외] `AttendanceRewardTableSO.Validate` — 2일차와 5일차 양이 모두 0이고 나머지는 확정 보상이면 `InvalidOperationException`을 던지고 메시지에 앞 칸인 "2일차"가 담긴다
 - [x] [예외] `AttendanceRewardTableSO.Validate` — 5일차 양이 NaN이고 나머지는 확정 보상이면 `InvalidOperationException`을 던지고 메시지에 "5일차"가 담긴다
 - [x] [예외] `AttendanceRewardTableSO.Validate` — 6일차 양이 무한대이고 나머지는 확정 보상이면 `InvalidOperationException`을 던지고 메시지에 "6일차"가 담긴다
 - [x] [예외] `AttendanceRewardTableSO.Validate` — 7일차 재화 종류가 `CurrencyType.Count`이고 나머지는 확정 보상이면 `InvalidOperationException`을 던지고 메시지에 "7일차"가 담긴다
@@ -184,7 +187,7 @@ public class UI_AttendanceButton : MonoBehaviour
 | --- | --- |
 | Given 7칸, 모든 양 > 0 테이블, When 검사, Then 예외 없이 통과 | [정상] `Validate` 확정 보상 7칸, [경계] `Validate` 7일차 0.01 |
 | Given 7칸이 아닌 테이블(예: 6칸), When 검사, Then 칸 수가 틀렸다는 예외 | [경계] `Validate` 6칸, 8칸, 0칸 |
-| Given 양이 0 이하인 칸이 있는 테이블, When 검사, Then 몇 일차가 틀렸는지 알리는 예외 | [경계] `Validate` 1일차 0, [예외] `Validate` 2일차 -10 |
+| Given 양이 0 이하인 칸이 있는 테이블, When 검사, Then 몇 일차가 틀렸는지 알리는 예외 | [경계] `Validate` 1일차 0, 7일차 0, [예외] `Validate` 2일차 -10, 3일차 -10(메시지에 양), 2·5일차 0(앞 칸) |
 | 완료 조건 밖(시그니처) | `AttendanceReward`의 `CurrencyType`·`Amount`·`ToCurrency` 3개, `ToCurrency` 음수, `Rewards` 개수, `GetReward` 1·3·7일차와 0·8일차, `Validate`의 NaN·무한대·재화 종류·`null` 칸 |
 
 `AttendanceManager.Awake`와 UI 세 개는 MonoBehaviour라 EditMode에서 `Awake`가 돌지 않는다. 아래 「Play로 확인」에서 확인한다.

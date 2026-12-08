@@ -41,11 +41,16 @@ public class AttendanceRewardTableTests
         return value.ToString("R", CultureInfo.InvariantCulture);
     }
 
+    private static string ToRewardJson(CurrencyType type, double amount)
+    {
+        // 보상 하나의 직렬화 필드를 JSON 조각으로 적는다.
+        return $"{{\"_currencyType\":{(int)type},\"_amount\":{ToJsonNumber(amount)}}}";
+    }
+
     private static AttendanceReward CreateReward(CurrencyType type, double amount)
     {
         // 직렬화 필드를 JSON으로 채워 보상 하나를 만든다.
-        string json = $"{{\"_currencyType\":{(int)type},\"_amount\":{ToJsonNumber(amount)}}}";
-        return JsonUtility.FromJson<AttendanceReward>(json);
+        return JsonUtility.FromJson<AttendanceReward>(ToRewardJson(type, amount));
     }
 
     private AttendanceRewardTableSO CreateTable(IEnumerable<(CurrencyType Type, double Amount)> rewards)
@@ -54,7 +59,7 @@ public class AttendanceRewardTableTests
         var items = new List<string>();
         foreach ((CurrencyType type, double amount) in rewards)
         {
-            items.Add($"{{\"_currencyType\":{(int)type},\"_amount\":{ToJsonNumber(amount)}}}");
+            items.Add(ToRewardJson(type, amount));
         }
 
         // 테이블을 만들고 직렬화 필드 _rewards를 JSON으로 채운다.
@@ -239,6 +244,19 @@ public class AttendanceRewardTableTests
         Assert.DoesNotThrow(() => table.Validate());
     }
 
+    [Test]
+    public void Validate_7일차_양이_0이고_나머지는_확정_보상이면_InvalidOperationException을_던지고_메시지에_7일차가_담긴다()
+    {
+        // 준비: 마지막 칸인 7일차 양만 0으로 바꾼 테이블을 만든다.
+        AttendanceRewardTableSO table = CreateFixedTableWith(7, CurrencyType.Gem, 0);
+
+        // 실행: 검사한다.
+        var exception = Assert.Throws<InvalidOperationException>(() => table.Validate());
+
+        // 확인: 메시지에 7일차가 담겨야 한다.
+        Assert.That(exception.Message, Does.Contain("7일차"));
+    }
+
     // ===== 예외 =====
 
     [Test]
@@ -251,6 +269,35 @@ public class AttendanceRewardTableTests
         var exception = Assert.Throws<InvalidOperationException>(() => table.Validate());
 
         // 확인: 메시지에 2일차가 담겨야 한다.
+        Assert.That(exception.Message, Does.Contain("2일차"));
+    }
+
+    [Test]
+    public void Validate_3일차_양이_음수_10이고_나머지는_확정_보상이면_InvalidOperationException을_던지고_메시지에_3일차와_음수_10이_담긴다()
+    {
+        // 준비: 3일차 양만 -10으로 바꾼 테이블을 만든다.
+        AttendanceRewardTableSO table = CreateFixedTableWith(3, CurrencyType.Gold, -10);
+
+        // 실행: 검사한다.
+        var exception = Assert.Throws<InvalidOperationException>(() => table.Validate());
+
+        // 확인: 메시지에 3일차와 그 양 -10이 함께 담겨야 한다.
+        Assert.That(exception.Message, Does.Contain("3일차").And.Contain("-10"));
+    }
+
+    [Test]
+    public void Validate_2일차와_5일차_양이_모두_0이고_나머지는_확정_보상이면_InvalidOperationException을_던지고_메시지에_앞_칸인_2일차가_담긴다()
+    {
+        // 준비: 확정 보상 7칸에서 2일차와 5일차 양을 0으로 바꾼 테이블을 만든다.
+        var rewards = new List<(CurrencyType Type, double Amount)>(FixedRewards);
+        rewards[1] = (CurrencyType.Gem, 0);
+        rewards[4] = (CurrencyType.Gem, 0);
+        AttendanceRewardTableSO table = CreateTable(rewards);
+
+        // 실행: 검사한다.
+        var exception = Assert.Throws<InvalidOperationException>(() => table.Validate());
+
+        // 확인: 메시지에 앞 칸인 2일차가 담겨야 한다.
         Assert.That(exception.Message, Does.Contain("2일차"));
     }
 
