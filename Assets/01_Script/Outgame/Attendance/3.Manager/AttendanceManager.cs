@@ -1,13 +1,20 @@
 using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
-// 보상 테이블, 출석 엔티티, 시계를 들고 수령을 받아 알리는 매니저. 저장은 이슈 3.
+// 보상 테이블, 출석 엔티티, 시계, 저장소를 들고 수령을 받아 저장하고 알리는 매니저.
 public class AttendanceManager : SingletonBehaviour<AttendanceManager>
 {
+    // 로그인한 이메일이 없을 때 여는 씬 이름이다.
+    private const string LoginSceneName = "LoginScene";
+
     [SerializeField] private AttendanceRewardTableSO _rewardTable;
 
     private Attendance _attendance;
     private IClock _clock;
+
+    // 출석을 어디에 저장할지는 저장소가 정한다. 매니저는 약속(IAttendanceRepository)만 안다
+    private IAttendanceRepository _repository;
 
     public event Action OnAttendanceChanged;
 
@@ -34,9 +41,24 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
         // 테이블이 7칸 규칙을 지키는지 검사한다. 틀리면 몇 일차가 틀렸는지 예외로 알린다.
         _rewardTable.Validate();
 
-        // 기기 시계와 받은 기록이 없는 출석으로 시작한다. 저장된 값 불러오기는 이슈 3에서 한다.
+        // 기기 시계를 쓴다.
         _clock = new SystemClock();
-        _attendance = new Attendance(0, null);
+
+        // 로그인한 이메일이 없으면 경고를 남기고 로그인 씬을 연다.
+        string email = AccountManager.Instance != null ? AccountManager.Instance.Email : null;
+        if (string.IsNullOrEmpty(email))
+        {
+            Debug.LogWarning($"로그인한 이메일이 없어 {LoginSceneName}을 엽니다.");
+            SceneManager.LoadScene(LoginSceneName);
+
+            // 씬이 바뀌기 전까지 다른 곳에서 읽어도 괜찮게 받은 기록이 없는 출석을 든다.
+            _attendance = new Attendance(0, null);
+            return;
+        }
+
+        // 로그인한 계정의 PlayerPrefs 저장소에서 출석을 불러온다.
+        _repository = new PlayerPrefsAttendanceRepository(email);
+        _attendance = _repository.Load();
     }
 
     public AttendanceReward GetReward(int day)
@@ -73,7 +95,10 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
             return false;
         }
 
-        // 기록에 성공했으면 보상을 넘기고 바뀐 것을 알린다.
+        // 기록에 성공했으면 바뀐 출석을 저장한다.
+        _repository.Save(_attendance);
+
+        // 보상을 넘기고 바뀐 것을 알린다.
         reward = nextReward;
         OnAttendanceChanged?.Invoke();
         return true;
