@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,14 +11,22 @@ public class UI_AttendancePopup : MonoBehaviour
     [SerializeField] private Button _claimButton;
     [SerializeField] private Button _closeButton;
     [SerializeField] private TextMeshProUGUI _messageText;
+    [SerializeField] private GameObject _confetti;
+    [SerializeField] private GameObject _fxRays;
 
     // 받은 뒤 MessageText에 보이는 안내다.
     private const string ClaimedMessage = "내일 다시 와서 출석 보상을 받으세요.";
+
+    // 수령 연출을 켜 두는 시간(초)이다.
+    private const float ClaimEffectSeconds = 1f;
 
     private readonly ClaimAttendanceUseCase _claimUseCase = new ClaimAttendanceUseCase();
 
     // 받기 전 MessageText에 보이는 프리팹 글자다.
     private string _readyMessage;
+
+    // 도는 중인 수령 연출이다.
+    private Coroutine _claimEffectRoutine;
 
     private void Awake()
     {
@@ -42,6 +51,12 @@ public class UI_AttendancePopup : MonoBehaviour
         {
             _readyMessage = _messageText.text;
         }
+
+        // 연출 오브젝트가 비어 있으면 알린다.
+        if (_confetti == null || _fxRays == null)
+        {
+            Debug.LogError($"{name}: {nameof(UI_AttendancePopup)}의 연출 오브젝트 칸이 비어 있습니다.", this);
+        }
     }
 
     private void Start()
@@ -64,6 +79,19 @@ public class UI_AttendancePopup : MonoBehaviour
         {
             Close();
         }
+    }
+
+    private void OnDisable()
+    {
+        // 연출 도중 팝업이 닫히면 연출을 멈춘다.
+        if (_claimEffectRoutine != null)
+        {
+            StopCoroutine(_claimEffectRoutine);
+            _claimEffectRoutine = null;
+        }
+
+        // 다시 열 때 켜진 채 남지 않도록 연출 오브젝트를 끈다.
+        SetClaimEffectActive(false);
     }
 
     private void OnDestroy()
@@ -100,8 +128,46 @@ public class UI_AttendancePopup : MonoBehaviour
 
     private void OnClaimButtonClicked()
     {
-        // 오늘 보상을 받는다. 받을 수 없으면 유스케이스가 막는다. 다시 그리기는 매니저 이벤트가 한다.
-        _claimUseCase.Execute();
+        // 오늘 보상을 받는다. 받을 수 없으면 연출 없이 끝낸다. 다시 그리기는 매니저 이벤트가 한다.
+        if (!_claimUseCase.Execute())
+        {
+            return;
+        }
+
+        // 도는 연출이 있으면 멈추고 새로 시작한다.
+        if (_claimEffectRoutine != null)
+        {
+            StopCoroutine(_claimEffectRoutine);
+        }
+
+        _claimEffectRoutine = StartCoroutine(PlayClaimEffect());
+    }
+
+    private IEnumerator PlayClaimEffect()
+    {
+        // 연출 오브젝트를 켠다.
+        SetClaimEffectActive(true);
+
+        // 정한 시간만큼 기다린다.
+        yield return new WaitForSeconds(ClaimEffectSeconds);
+
+        // 연출 오브젝트를 끄고 연출이 끝났음을 기록한다.
+        SetClaimEffectActive(false);
+        _claimEffectRoutine = null;
+    }
+
+    private void SetClaimEffectActive(bool active)
+    {
+        // 연결된 연출 오브젝트만 켜거나 끈다.
+        if (_confetti != null)
+        {
+            _confetti.SetActive(active);
+        }
+
+        if (_fxRays != null)
+        {
+            _fxRays.SetActive(active);
+        }
     }
 
     private void Refresh()
