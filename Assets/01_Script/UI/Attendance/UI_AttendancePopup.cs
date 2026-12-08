@@ -61,7 +61,8 @@ public class UI_AttendancePopup : MonoBehaviour
     private void Refresh()
     {
         // 매니저가 없으면 그릴 보상이 없다.
-        if (AttendanceManager.Instance == null)
+        AttendanceManager manager = AttendanceManager.Instance;
+        if (manager == null)
         {
             return;
         }
@@ -70,7 +71,7 @@ public class UI_AttendancePopup : MonoBehaviour
         for (int i = 0; i < _slots.Length; i++)
         {
             int day = i + 1;
-            _slots[i].Set(AttendanceManager.Instance.GetReward(day), day, SlotState.Locked);
+            _slots[i].Set(manager.GetReward(day), day, SlotState.Locked);
         }
     }
 }

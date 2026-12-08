@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-// 보상 테이블을 들고 칸별 보상을 알려 주는 매니저. 이슈 1은 뼈대만 둔다.
+// 보상 테이블을 들고 칸별 보상을 알려 주는 매니저.
 public class AttendanceManager : SingletonBehaviour<AttendanceManager>
 {
     [SerializeField] private AttendanceRewardTableSO _rewardTable;
