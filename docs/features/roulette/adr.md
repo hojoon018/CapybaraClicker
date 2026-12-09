@@ -66,7 +66,7 @@
 | --- | --- |
 | `GetRemainingCount(today)` | 오늘이 `LastSpinDate`보다 뒤면 3, 아니면 저장된 `RemainingCount`. 기록이 없으면 3 |
 | `CanSpin(today)` | `GetRemainingCount(today) > 0` |
-| `TrySpin(today)` | 돌릴 수 있으면 남은 횟수를 1 줄이고 `LastSpinDate`를 오늘로 바꾼다. 상태는 이 메서드로만 바뀐다 |
+| `TrySpin(today)` | 돌릴 수 있으면 `GetRemainingCount(today)`에서 1을 뺀 값을 남은 횟수로 두고, `LastSpinDate`는 저장된 날짜와 `today` 가운데 늦은 날로 둔다(앞당기지 않는다). 상태는 이 메서드로만 바뀐다 |
 
 하루 무료 횟수 3은 `Roulette.DailySpinCount` 상수로 둔다. 밖에는 `IReadOnlyRoulette`로만 넘긴다.
 
@@ -75,6 +75,7 @@
 - 스펙의 날짜 규칙이 이 두 값만으로 모두 풀린다. 오늘이 더 뒤면 초기화하고, 같은 날이면 그대로 둔다. 시계를 뒤로 돌려 오늘이 더 이전이어도 그대로 두므로, 초기화하지 않고 남은 횟수만 쓰게 된다.
 - 스펙이 "남은 횟수가 0~3을 벗어나면"이라고 남은 횟수 기준으로 말하므로, 저장값도 남은 횟수로 둬서 스펙과 같은 말을 쓴다.
 - 오늘 날짜를 인자로 받으면 테스트에서 가짜 시계 없이 날짜만 넘겨 경계 사례를 모두 확인할 수 있다. 출석의 `Attendance`와 같은 방식이다.
+- `LastSpinDate`를 앞당기지 않는 이유: 시계를 12-09에서 12-08로 되돌려 돌릴 때 날짜를 12-08로 저장하면, 시계를 12-09로 돌려놓는 순간 "날짜가 바뀌었다"로 판정되어 3회로 초기화된다. 시계를 앞뒤로 돌려 횟수를 늘릴 수 있게 된다. 늦은 날을 남기면 되돌린 동안에도 12-09의 남은 횟수를 그대로 쓰므로, 스펙의 "시계를 뒤로 돌리면 초기화하지 않고 남은 횟수만 쓴다"를 지킨다. 태스크를 나누다 찾은 경우라 확인을 받고 정했다.
 
 ### 트레이드오프
 
@@ -277,7 +278,7 @@
 
 | 확정 스펙의 경계 사례 | 확인하는 곳 |
 | --- | --- |
-| 기록 없음, 같은 날 다 씀, 다음 날, 며칠 빠짐, 시계 되돌림 | `Roulette` (EditMode, 날짜를 인자로 넘김) |
+| 기록 없음, 같은 날 다 씀, 다음 날, 며칠 빠짐, 시계 되돌림(되돌린 채 돌려도 `LastSpinDate`가 앞당겨지지 않음) | `Roulette` (EditMode, 날짜를 인자로 넘김) |
 | 돌리는 중 두 번 누름 | `Roulette.TrySpin` 연속 호출 (EditMode). 버튼이 꺼지는 것은 Play로 확인 |
 | 확률대로 나오는지 | `RouletteRewardTableSO.PickIndex(roll)`에 0~99를 모두 넣어 칸별 개수가 `Weight`와 같은지 (EditMode) |
 | 테이블 검사 | `RouletteRewardTableSO.Validate` (EditMode) |
