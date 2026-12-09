@@ -7,6 +7,9 @@ public class UI_Currency : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _goldText;
     [SerializeField] private TextMeshProUGUI _gemText;
 
+    // 재화 종류마다 표시를 잠시 멈췄는지. 멈춘 동안에는 잔액이 바뀌어도 글자를 그대로 둔다.
+    private readonly bool[] _held = new bool[(int)CurrencyType.Count];
+
     private void Start()
     {
         // 재화가 바뀔 때마다 갱신하도록 구독한다
@@ -26,8 +29,27 @@ public class UI_Currency : MonoBehaviour
         }
     }
 
+    public void Hold(CurrencyType type)
+    {
+        // 이 재화의 표시를 멈춘다. 잔액은 그대로 바뀌고 글자만 늦게 바뀐다.
+        _held[(int)type] = true;
+    }
+
+    public void Release(CurrencyType type)
+    {
+        // 이 재화의 표시를 다시 켜고, 멈춘 동안 바뀐 잔액을 한 번에 그린다.
+        _held[(int)type] = false;
+        Refresh(type);
+    }
+
     public void Refresh(CurrencyType type)
     {
+        // 표시를 멈춘 재화이거나 매니저가 없으면 그리지 않는다
+        if (_held[(int)type] || CurrencyManager.Instance == null)
+        {
+            return;
+        }
+
         // 바뀐 재화에 맞는 텍스트를 고른다
         TextMeshProUGUI text = type switch
         {
