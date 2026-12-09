@@ -126,8 +126,10 @@ HUD 오른쪽 위의 룰렛 버튼으로 `UI_RoulettePopup`을 열고, `CloseBut
 
 **Play로 확인**
 
-- Given 남은 횟수 3으로 팝업을 열었을 때, When `SpinButton`을 누르면, Then `RemainingText`가 곧바로 `남은 횟수: 2/3`이 되고, HUD의 젬이 결과만큼 늘고, `Wheel`이 3초 동안 최소 5바퀴를 돌며 점점 느려지다가 멈춘다.
-- Given 바퀴가 멈췄을 때, When `Pin`이 가리키는 칸을 보면, Then 그 칸 가운데에 멈춰 있고, 그 칸의 양이 `MessageText`의 `젬 {양}개 획득!`과 HUD 젬 증가량과 같다.
+- Given 남은 횟수 3으로 팝업을 열었을 때, When `SpinButton`을 누르면, Then `RemainingText`가 곧바로 `남은 횟수: 2/3`이 되고, `Wheel`이 3초 동안 최소 5바퀴를 돌며 점점 느려지다가 멈춘다.
+- Given 바퀴가 도는 중일 때, When HUD의 젬 숫자를 보면, Then 누르기 전 숫자 그대로다(잔액은 이미 늘어 있지만 표시만 멈춤, ADR-7).
+- Given 바퀴가 도는 중일 때, When 오리 자동 공격으로 골드가 들어오면, Then HUD의 골드 숫자는 계속 오른다(테이블에 없는 재화는 멈추지 않음).
+- Given 바퀴가 멈췄을 때, When `Pin`이 가리키는 칸을 보면, Then 그 칸 가운데에 멈춰 있고, 멈추는 순간 HUD의 젬 숫자가 오르며, 그 칸의 양이 `MessageText`의 `젬 {양}개 획득!`과 HUD 젬 증가량과 같다.
 - Given 바퀴가 도는 중일 때, When `SpinButton`과 `CloseButton`을 누르면, Then 둘 다 꺼져 있어 아무 일도 없다.
 - Given 바퀴가 멈췄고 횟수가 남아 있을 때, When 버튼을 보면, Then `SpinButton`과 `CloseButton`이 다시 켜져 있다.
 - Given 남은 횟수 1일 때, When 돌리고 멈추면, Then `RemainingText`는 `남은 횟수: 0/3`, `SpinButton`은 꺼짐, `MessageText`는 획득 문구이고, HUD 룰렛 버튼의 `RedDot`이 꺼져 있다.
