@@ -74,14 +74,4 @@ public class Attendance : IReadOnlyAttendance
         LastClaimDate = today.Date;
         return true;
     }
-
-    // now에서 다음 자정(now.Date의 다음 날 00:00:00)까지 남은 시간. now가 정확히 자정이면 0이 아니라 24시간이다.
-    public static TimeSpan GetTimeUntilNextMidnight(DateTime now)
-    {
-        // now의 날짜 다음 날 00:00:00을 다음 자정으로 잡는다(범위 밖이면 AddDays가 ArgumentOutOfRangeException을 던진다)
-        DateTime nextMidnight = now.Date.AddDays(1);
-
-        // 다음 자정에서 now를 빼 남은 시간을 돌려준다
-        return nextMidnight - now;
-    }
 }

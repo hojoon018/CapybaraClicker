@@ -1,9 +1,8 @@
 using System;
-using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// 보상 테이블, 출석 엔티티, 시계, 저장소를 들고 수령을 받아 저장하고 알리는 매니저.
+// 보상 테이블, 출석 엔티티, 시계, 저장소를 들고 수령을 받아 저장하고 알리는 매니저. 자정은 DayChangeNotifier로 안다.
 public class AttendanceManager : SingletonBehaviour<AttendanceManager>
 {
     // 로그인한 이메일이 없을 때 여는 씬 이름이다.
@@ -16,9 +15,6 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
 
     // 출석을 어디에 저장할지는 저장소가 정한다. 매니저는 약속(IAttendanceRepository)만 안다
     private IAttendanceRepository _repository;
-
-    // 예약 중인 자정 알림이다. 하나만 돈다.
-    private Coroutine _midnightRoutine;
 
     public event Action OnAttendanceChanged;
 
@@ -67,52 +63,39 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
 
     private void Start()
     {
-        // 로그인한 계정이 없어 로그인 씬으로 가는 중이면 예약하지 않는다.
+        // 로그인한 계정이 없어 로그인 씬으로 가는 중이면 구독하지 않는다.
         if (_repository == null)
         {
             return;
         }
 
-        // 다음 자정 알림을 예약한다.
-        ScheduleMidnight();
-    }
-
-    private void OnApplicationFocus(bool hasFocus)
-    {
-        // 앱을 떠날 때나 로그인한 계정이 없을 때는 예약과 알림을 건너뛴다.
-        if (!hasFocus || _repository == null)
+        // 날짜 바뀜 알림이 없으면 경고만 남기고 자정 알림 없이 동작한다.
+        if (DayChangeNotifier.Instance == null)
         {
+            Debug.LogWarning($"{nameof(DayChangeNotifier)}가 씬에 없어 {nameof(AttendanceManager)}가 자정을 알 수 없습니다.");
             return;
         }
 
-        // 떠나 있던 사이에 날짜가 바뀌었을 수 있으니 예약을 다시 하고 한 번 알린다.
-        ScheduleMidnight();
+        // 날짜가 바뀌었을 수 있으면 출석이 바뀐 것으로 알리도록 구독한다.
+        DayChangeNotifier.Instance.OnDayChanged += NotifyChanged;
+    }
+
+    protected override void OnDestroy()
+    {
+        // 싱글톤 해제를 먼저 마친다.
+        base.OnDestroy();
+
+        // 날짜 바뀜 알림이 남아 있으면 구독을 해제한다.
+        if (DayChangeNotifier.Instance != null)
+        {
+            DayChangeNotifier.Instance.OnDayChanged -= NotifyChanged;
+        }
+    }
+
+    private void NotifyChanged()
+    {
+        // 팝업은 열지 않고, 구독한 UI가 오늘 날짜로 스스로 다시 그린다.
         OnAttendanceChanged?.Invoke();
-    }
-
-    private void ScheduleMidnight()
-    {
-        // 이미 도는 예약이 있으면 멈춰 예약이 하나만 돌게 한다.
-        if (_midnightRoutine != null)
-        {
-            StopCoroutine(_midnightRoutine);
-        }
-
-        // 다음 자정을 기다리는 예약을 새로 시작한다.
-        _midnightRoutine = StartCoroutine(NotifyAtMidnight());
-    }
-
-    private IEnumerator NotifyAtMidnight()
-    {
-        while (true)
-        {
-            // 시계의 지금 시각에서 다음 자정까지 Time.timeScale과 상관없이 기다린다.
-            TimeSpan wait = Attendance.GetTimeUntilNextMidnight(_clock.Now);
-            yield return new WaitForSecondsRealtime((float)wait.TotalSeconds);
-
-            // 자정이 지났으니 한 번 알린다. 팝업은 열지 않고, 구독한 UI가 스스로 다시 그린다.
-            OnAttendanceChanged?.Invoke();
-        }
     }
 
     public AttendanceReward GetReward(int day)
