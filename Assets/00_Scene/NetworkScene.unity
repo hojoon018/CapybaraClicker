@@ -1889,6 +1889,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1853254952}
   - component: {fileID: 1853254951}
+  - component: {fileID: 1853254953}
   m_Layer: 0
   m_Name: CalculateTest
   m_TagString: Untagged
@@ -1927,6 +1928,26 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1853254953
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1853254950}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97640f26a0a06b14dbcc650c25174e8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UI_Calculate
+  _url: http://127.0.0.13:8000/calculate
+  _number1InputField: {fileID: 149683053}
+  _number2InputField: {fileID: 500993606}
+  _resultText: {fileID: 2099815703}
+  _addButton: {fileID: 1388705603}
+  _subtractButton: {fileID: 714224702}
+  _multiplyButton: {fileID: 1200200486}
+  _divideButton: {fileID: 2031472489}
 --- !u!1 &1899820454
 GameObject:
   m_ObjectHideFlags: 0
