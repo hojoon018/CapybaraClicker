@@ -1,10 +1,16 @@
-using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using System.Collections;
 using UnityEngine.Networking;
 using System.Threading.Tasks;
+using Newtonsoft.Json.Linq;
+
+// Calculate/Add가 반환해주는 JSON <-> Class 변환 객체
+[System.Serializable]
+public class CalculateResult
+{
+    public float result;
+}
 
 // 입력칸의 두 수와 누른 연산 버튼을 서버 계산 API로 보내고 결과를 화면에 띄운다.
 public class UI_Calculate : MonoBehaviour
@@ -42,9 +48,13 @@ public class UI_Calculate : MonoBehaviour
         int number1 = int.Parse(_number1InputField.text);
         int number2 = int.Parse(_number2InputField.text);
 
+        // 호출과 결과값을 기다릴 수 있고, UI와 분리할 수도 있다
         string result = await GetCalculate(number1, number2, type);
 
-        _resultText.text = result;
+        // 2. 그 결과값을 UI에 적용하고 싶다
+        // result = "{result: 68}"
+        CalculateResult calculateResult = JsonUtility.FromJson<CalculateResult>(result);
+        _resultText.text = calculateResult.result.ToString();
     }
 
     private async Task<string> GetCalculate(int number1, int number2, OperationType type)
