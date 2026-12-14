@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Networking;
 using UnityEngine.SceneManagement;
 
 // 보상 테이블, 출석 엔티티, 시계, 저장소를 들고 수령을 받아 저장하고 알리는 매니저. 자정은 DayChangeNotifier로 안다.
@@ -8,7 +9,13 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
     // 로그인한 이메일이 없을 때 여는 씬 이름이다.
     private const string LoginSceneName = "LoginScene";
 
+    // 출석 보상 테이블을 받아 오는 서버 주소다.
+    private const string RewardTableUrl = "http://localhost:8000/tables/attendance_reward";
+
     [SerializeField] private AttendanceRewardTableSO _rewardTable;
+
+    // 지금 쓰는 보상 테이블. SO로 시작하고 서버에서 받으면 바뀐다.
+    private AttendanceRewardTable _table;
 
     private Attendance _attendance;
     private IClock _clock;
@@ -38,8 +45,8 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
             throw new InvalidOperationException($"{nameof(AttendanceManager)}에 {nameof(AttendanceRewardTableSO)}가 연결되지 않았습니다.");
         }
 
-        // 테이블이 7칸 규칙을 지키는지 검사한다. 틀리면 몇 일차가 틀렸는지 예외로 알린다.
-        _rewardTable.Validate();
+        // SO로 테이블을 만들어 바로 쓴다. 7칸 규칙이 틀리면 몇 일차가 틀렸는지 예외로 알린다.
+        _table = new AttendanceRewardTable(_rewardTable);
 
         // 기기 시계를 쓴다.
         _clock = new SystemClock();
@@ -59,6 +66,46 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
         // 로그인한 계정의 PlayerPrefs 저장소에서 출석을 불러온다.
         _repository = new PlayerPrefsAttendanceRepository(email);
         _attendance = _repository.Load();
+
+        // 서버 테이블을 받아 오면 SO 테이블 대신 쓴다.
+        LoadServerTableAsync();
+    }
+
+    private async void LoadServerTableAsync()
+    {
+        // 서버에 출석 보상 테이블을 요청하고 끝날 때까지 기다린다.
+        using UnityWebRequest request = UnityWebRequest.Get(RewardTableUrl);
+        await request.SendWebRequest();
+
+        // 기다리는 동안 매니저가 파괴됐으면 아무것도 하지 않는다.
+        if (this == null)
+        {
+            return;
+        }
+
+        // 요청이 실패하면 경고만 남기고 SO 테이블을 계속 쓴다.
+        if (request.result != UnityWebRequest.Result.Success)
+        {
+            Debug.LogWarning($"서버 출석 보상 테이블을 받지 못해 SO 테이블을 씁니다: {request.error}");
+            return;
+        }
+
+        // 받은 JSON을 DTO로 읽고 테이블로 바꾼다. 형식이나 규칙이 틀리면 경고만 남기고 SO 테이블을 계속 쓴다.
+        AttendanceRewardTable serverTable;
+        try
+        {
+            AttendanceRewardTableDTO dto = JsonUtility.FromJson<AttendanceRewardTableDTO>(request.downloadHandler.text);
+            serverTable = new AttendanceRewardTable(dto);
+        }
+        catch (Exception exception)
+        {
+            Debug.LogWarning($"서버 출석 보상 테이블이 올바르지 않아 SO 테이블을 씁니다: {exception.Message}");
+            return;
+        }
+
+        // 서버 테이블로 바꾸고, 구독한 UI가 새 보상으로 다시 그리도록 알린다.
+        _table = serverTable;
+        OnAttendanceChanged?.Invoke();
     }
 
     private void Start()
@@ -101,7 +148,7 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
     public AttendanceReward GetReward(int day)
     {
         // 테이블에서 그 일차의 보상을 찾는다. 1~7일차 밖이면 테이블이 막는다.
-        return _rewardTable.GetReward(day);
+        return _table.GetReward(day);
     }
 
     public IReadOnlyAttendance Get()
@@ -123,7 +170,7 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
         }
 
         // 받을 일차의 보상을 테이블에서 찾는다.
-        AttendanceReward nextReward = _rewardTable.GetReward(_attendance.GetNextDay(today));
+        AttendanceReward nextReward = _table.GetReward(_attendance.GetNextDay(today));
 
         // 출석을 기록한다. 실패하면 보상 없이 실패를 알린다.
         if (!_attendance.TryClaim(today))

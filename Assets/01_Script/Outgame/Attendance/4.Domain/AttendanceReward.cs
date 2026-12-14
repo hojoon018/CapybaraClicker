@@ -8,6 +8,18 @@ public class AttendanceReward
     [SerializeField] private CurrencyType _currencyType;
     [SerializeField] private double _amount;
 
+    // 인스펙터와 JsonUtility가 직렬화할 때 쓰는 빈 생성자다.
+    public AttendanceReward()
+    {
+    }
+
+    public AttendanceReward(CurrencyType currencyType, double amount)
+    {
+        // 서버 값처럼 코드에서 만든 보상을 담는다. 검사는 AttendanceRewardTable이 한다.
+        _currencyType = currencyType;
+        _amount = amount;
+    }
+
     public CurrencyType CurrencyType => _currencyType;
 
     public double Amount => _amount;

@@ -127,7 +127,7 @@ public class AttendanceRewardTableTests
         AttendanceRewardTableSO table = CreateTable(FixedRewards);
 
         // 실행과 확인: 검사가 예외 없이 끝나야 한다.
-        Assert.DoesNotThrow(() => table.Validate());
+        Assert.DoesNotThrow(() => new AttendanceRewardTable(table));
     }
 
     [Test]
@@ -150,7 +150,7 @@ public class AttendanceRewardTableTests
         AttendanceRewardTableSO table = CreateTable(FixedRewards);
 
         // 실행: 3일차 보상을 묻는다.
-        AttendanceReward reward = table.GetReward(3);
+        AttendanceReward reward = new AttendanceRewardTable(table).GetReward(3);
 
         // 확인: 골드 1,000,000이어야 한다.
         Assert.That(reward.ToCurrency(), Is.EqualTo(new Currency(CurrencyType.Gold, 1000000)));
@@ -165,7 +165,7 @@ public class AttendanceRewardTableTests
         AttendanceRewardTableSO table = CreateTable(FixedRewards);
 
         // 실행: 첫 칸(1일차) 보상을 묻는다.
-        AttendanceReward reward = table.GetReward(1);
+        AttendanceReward reward = new AttendanceRewardTable(table).GetReward(1);
 
         // 확인: 젬 10이어야 한다.
         Assert.That(reward.ToCurrency(), Is.EqualTo(new Currency(CurrencyType.Gem, 10)));
@@ -178,7 +178,7 @@ public class AttendanceRewardTableTests
         AttendanceRewardTableSO table = CreateTable(FixedRewards);
 
         // 실행: 마지막 칸(7일차) 보상을 묻는다.
-        AttendanceReward reward = table.GetReward(7);
+        AttendanceReward reward = new AttendanceRewardTable(table).GetReward(7);
 
         // 확인: 젬 1000이어야 한다.
         Assert.That(reward.ToCurrency(), Is.EqualTo(new Currency(CurrencyType.Gem, 1000)));
@@ -191,7 +191,7 @@ public class AttendanceRewardTableTests
         AttendanceRewardTableSO table = CreateTable(new List<(CurrencyType Type, double Amount)>(FixedRewards).GetRange(0, 6));
 
         // 실행: 검사한다.
-        var exception = Assert.Throws<InvalidOperationException>(() => table.Validate());
+        var exception = Assert.Throws<InvalidOperationException>(() => new AttendanceRewardTable(table));
 
         // 확인: 메시지에 7칸과 지금 칸 수 6이 담겨야 한다.
         Assert.That(exception.Message, Does.Contain("7칸").And.Contain("6"));
@@ -205,7 +205,7 @@ public class AttendanceRewardTableTests
         AttendanceRewardTableSO table = CreateTable(rewards);
 
         // 실행: 검사한다.
-        var exception = Assert.Throws<InvalidOperationException>(() => table.Validate());
+        var exception = Assert.Throws<InvalidOperationException>(() => new AttendanceRewardTable(table));
 
         // 확인: 메시지에 7칸과 지금 칸 수 8이 담겨야 한다.
         Assert.That(exception.Message, Does.Contain("7칸").And.Contain("8"));
@@ -218,7 +218,7 @@ public class AttendanceRewardTableTests
         AttendanceRewardTableSO table = CreateTable(new List<(CurrencyType Type, double Amount)>());
 
         // 실행과 확인: 검사가 예외를 던져야 한다.
-        Assert.Throws<InvalidOperationException>(() => table.Validate());
+        Assert.Throws<InvalidOperationException>(() => new AttendanceRewardTable(table));
     }
 
     [Test]
@@ -228,7 +228,7 @@ public class AttendanceRewardTableTests
         AttendanceRewardTableSO table = CreateFixedTableWith(1, CurrencyType.Gem, 0);
 
         // 실행: 검사한다.
-        var exception = Assert.Throws<InvalidOperationException>(() => table.Validate());
+        var exception = Assert.Throws<InvalidOperationException>(() => new AttendanceRewardTable(table));
 
         // 확인: 메시지에 1일차가 담겨야 한다.
         Assert.That(exception.Message, Does.Contain("1일차"));
@@ -241,7 +241,7 @@ public class AttendanceRewardTableTests
         AttendanceRewardTableSO table = CreateFixedTableWith(7, CurrencyType.Gem, 0.01);
 
         // 실행과 확인: 검사가 예외 없이 끝나야 한다.
-        Assert.DoesNotThrow(() => table.Validate());
+        Assert.DoesNotThrow(() => new AttendanceRewardTable(table));
     }
 
     [Test]
@@ -251,7 +251,7 @@ public class AttendanceRewardTableTests
         AttendanceRewardTableSO table = CreateFixedTableWith(7, CurrencyType.Gem, 0);
 
         // 실행: 검사한다.
-        var exception = Assert.Throws<InvalidOperationException>(() => table.Validate());
+        var exception = Assert.Throws<InvalidOperationException>(() => new AttendanceRewardTable(table));
 
         // 확인: 메시지에 7일차가 담겨야 한다.
         Assert.That(exception.Message, Does.Contain("7일차"));
@@ -266,7 +266,7 @@ public class AttendanceRewardTableTests
         AttendanceRewardTableSO table = CreateFixedTableWith(2, CurrencyType.Gem, -10);
 
         // 실행: 검사한다.
-        var exception = Assert.Throws<InvalidOperationException>(() => table.Validate());
+        var exception = Assert.Throws<InvalidOperationException>(() => new AttendanceRewardTable(table));
 
         // 확인: 메시지에 2일차가 담겨야 한다.
         Assert.That(exception.Message, Does.Contain("2일차"));
@@ -279,7 +279,7 @@ public class AttendanceRewardTableTests
         AttendanceRewardTableSO table = CreateFixedTableWith(3, CurrencyType.Gold, -10);
 
         // 실행: 검사한다.
-        var exception = Assert.Throws<InvalidOperationException>(() => table.Validate());
+        var exception = Assert.Throws<InvalidOperationException>(() => new AttendanceRewardTable(table));
 
         // 확인: 메시지에 3일차와 그 양 -10이 함께 담겨야 한다.
         Assert.That(exception.Message, Does.Contain("3일차").And.Contain("-10"));
@@ -295,7 +295,7 @@ public class AttendanceRewardTableTests
         AttendanceRewardTableSO table = CreateTable(rewards);
 
         // 실행: 검사한다.
-        var exception = Assert.Throws<InvalidOperationException>(() => table.Validate());
+        var exception = Assert.Throws<InvalidOperationException>(() => new AttendanceRewardTable(table));
 
         // 확인: 메시지에 앞 칸인 2일차가 담겨야 한다.
         Assert.That(exception.Message, Does.Contain("2일차"));
@@ -308,7 +308,7 @@ public class AttendanceRewardTableTests
         AttendanceRewardTableSO table = CreateFixedTableWith(5, CurrencyType.Gem, double.NaN);
 
         // 실행: 검사한다.
-        var exception = Assert.Throws<InvalidOperationException>(() => table.Validate());
+        var exception = Assert.Throws<InvalidOperationException>(() => new AttendanceRewardTable(table));
 
         // 확인: 메시지에 5일차가 담겨야 한다.
         Assert.That(exception.Message, Does.Contain("5일차"));
@@ -321,7 +321,7 @@ public class AttendanceRewardTableTests
         AttendanceRewardTableSO table = CreateFixedTableWith(6, CurrencyType.Gem, double.PositiveInfinity);
 
         // 실행: 검사한다.
-        var exception = Assert.Throws<InvalidOperationException>(() => table.Validate());
+        var exception = Assert.Throws<InvalidOperationException>(() => new AttendanceRewardTable(table));
 
         // 확인: 메시지에 6일차가 담겨야 한다.
         Assert.That(exception.Message, Does.Contain("6일차"));
@@ -334,7 +334,7 @@ public class AttendanceRewardTableTests
         AttendanceRewardTableSO table = CreateFixedTableWith(7, CurrencyType.Count, 1000);
 
         // 실행: 검사한다.
-        var exception = Assert.Throws<InvalidOperationException>(() => table.Validate());
+        var exception = Assert.Throws<InvalidOperationException>(() => new AttendanceRewardTable(table));
 
         // 확인: 메시지에 7일차가 담겨야 한다.
         Assert.That(exception.Message, Does.Contain("7일차"));
@@ -350,7 +350,7 @@ public class AttendanceRewardTableTests
         rewards[3] = null;
 
         // 실행: 검사한다.
-        var exception = Assert.Throws<InvalidOperationException>(() => table.Validate());
+        var exception = Assert.Throws<InvalidOperationException>(() => new AttendanceRewardTable(table));
 
         // 확인: 메시지에 4일차가 담겨야 한다.
         Assert.That(exception.Message, Does.Contain("4일차"));
@@ -363,7 +363,7 @@ public class AttendanceRewardTableTests
         AttendanceRewardTableSO table = CreateTable(FixedRewards);
 
         // 실행과 확인: 0일차를 물으면 예외를 던져야 한다.
-        Assert.Throws<ArgumentOutOfRangeException>(() => table.GetReward(0));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new AttendanceRewardTable(table).GetReward(0));
     }
 
     [Test]
@@ -373,7 +373,7 @@ public class AttendanceRewardTableTests
         AttendanceRewardTableSO table = CreateTable(FixedRewards);
 
         // 실행과 확인: 8일차를 물으면 예외를 던져야 한다.
-        Assert.Throws<ArgumentOutOfRangeException>(() => table.GetReward(8));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new AttendanceRewardTable(table).GetReward(8));
     }
 
     [Test]
@@ -384,5 +384,76 @@ public class AttendanceRewardTableTests
 
         // 실행과 확인: 재화 값으로 바꾸면 예외를 던져야 한다.
         Assert.Throws<ArgumentOutOfRangeException>(() => reward.ToCurrency());
+    }
+
+    // ===== 서버 DTO =====
+
+    // 서버가 주는 것과 같은 7칸: 젬 999, 999, 3000, 4000, 5000, 5000, 9999
+    private const string ServerJson =
+        "{\"rewards\":[" +
+        "{\"day\":1,\"type\":\"Gem\",\"amount\":999}," +
+        "{\"day\":2,\"type\":\"Gem\",\"amount\":999}," +
+        "{\"day\":3,\"type\":\"Gem\",\"amount\":3000}," +
+        "{\"day\":4,\"type\":\"Gem\",\"amount\":4000}," +
+        "{\"day\":5,\"type\":\"Gem\",\"amount\":5000}," +
+        "{\"day\":6,\"type\":\"Gem\",\"amount\":5000}," +
+        "{\"day\":7,\"type\":\"Gem\",\"amount\":9999}]}";
+
+    private static AttendanceRewardTableDTO CreateServerDto()
+    {
+        // 서버 형식의 JSON으로 DTO를 만든다.
+        return JsonUtility.FromJson<AttendanceRewardTableDTO>(ServerJson);
+    }
+
+    [Test]
+    public void 서버_7칸_DTO로_만들면_3일차는_젬_3000이다()
+    {
+        // 준비: 서버 형식의 DTO를 만든다.
+        AttendanceRewardTableDTO dto = CreateServerDto();
+
+        // 실행: DTO로 테이블을 만들고 3일차 보상을 묻는다.
+        AttendanceReward reward = new AttendanceRewardTable(dto).GetReward(3);
+
+        // 확인: 젬 3000이어야 한다.
+        Assert.That(reward.ToCurrency(), Is.EqualTo(new Currency(CurrencyType.Gem, 3000)));
+    }
+
+    [Test]
+    public void DTO_4일차_type이_Diamond이면_InvalidOperationException을_던지고_메시지에_4일차가_담긴다()
+    {
+        // 준비: 4일차 재화 이름만 모르는 이름으로 바꾼다.
+        AttendanceRewardTableDTO dto = CreateServerDto();
+        dto.rewards[3].type = "Diamond";
+
+        // 실행: DTO로 테이블을 만든다.
+        var exception = Assert.Throws<InvalidOperationException>(() => new AttendanceRewardTable(dto));
+
+        // 확인: 메시지에 4일차와 그 이름이 담겨야 한다.
+        Assert.That(exception.Message, Does.Contain("4일차").And.Contain("Diamond"));
+    }
+
+    [Test]
+    public void DTO_2번째_칸의_day가_3이면_InvalidOperationException을_던진다()
+    {
+        // 준비: 2번째 칸의 day를 3으로 바꿔 순서를 어긋나게 한다.
+        AttendanceRewardTableDTO dto = CreateServerDto();
+        dto.rewards[1].day = 3;
+
+        // 실행과 확인: DTO로 테이블을 만들면 예외를 던져야 한다.
+        Assert.Throws<InvalidOperationException>(() => new AttendanceRewardTable(dto));
+    }
+
+    [Test]
+    public void DTO_칸이_6개면_InvalidOperationException을_던지고_메시지에_7칸이_담긴다()
+    {
+        // 준비: 마지막 칸을 뺀 6칸 DTO를 만든다.
+        AttendanceRewardTableDTO dto = CreateServerDto();
+        dto.rewards.RemoveAt(6);
+
+        // 실행: DTO로 테이블을 만든다.
+        var exception = Assert.Throws<InvalidOperationException>(() => new AttendanceRewardTable(dto));
+
+        // 확인: 메시지에 7칸이 담겨야 한다.
+        Assert.That(exception.Message, Does.Contain("7칸"));
     }
 }
