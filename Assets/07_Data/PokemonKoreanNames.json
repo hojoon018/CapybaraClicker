@@ -1,0 +1,5129 @@
+{
+    "entries": [
+        {
+            "id": 1,
+            "ko": "이상해씨",
+            "en": "bulbasaur"
+        },
+        {
+            "id": 2,
+            "ko": "이상해풀",
+            "en": "ivysaur"
+        },
+        {
+            "id": 3,
+            "ko": "이상해꽃",
+            "en": "venusaur"
+        },
+        {
+            "id": 4,
+            "ko": "파이리",
+            "en": "charmander"
+        },
+        {
+            "id": 5,
+            "ko": "리자드",
+            "en": "charmeleon"
+        },
+        {
+            "id": 6,
+            "ko": "리자몽",
+            "en": "charizard"
+        },
+        {
+            "id": 7,
+            "ko": "꼬부기",
+            "en": "squirtle"
+        },
+        {
+            "id": 8,
+            "ko": "어니부기",
+            "en": "wartortle"
+        },
+        {
+            "id": 9,
+            "ko": "거북왕",
+            "en": "blastoise"
+        },
+        {
+            "id": 10,
+            "ko": "캐터피",
+            "en": "caterpie"
+        },
+        {
+            "id": 11,
+            "ko": "단데기",
+            "en": "metapod"
+        },
+        {
+            "id": 12,
+            "ko": "버터플",
+            "en": "butterfree"
+        },
+        {
+            "id": 13,
+            "ko": "뿔충이",
+            "en": "weedle"
+        },
+        {
+            "id": 14,
+            "ko": "딱충이",
+            "en": "kakuna"
+        },
+        {
+            "id": 15,
+            "ko": "독침붕",
+            "en": "beedrill"
+        },
+        {
+            "id": 16,
+            "ko": "구구",
+            "en": "pidgey"
+        },
+        {
+            "id": 17,
+            "ko": "피죤",
+            "en": "pidgeotto"
+        },
+        {
+            "id": 18,
+            "ko": "피죤투",
+            "en": "pidgeot"
+        },
+        {
+            "id": 19,
+            "ko": "꼬렛",
+            "en": "rattata"
+        },
+        {
+            "id": 20,
+            "ko": "레트라",
+            "en": "raticate"
+        },
+        {
+            "id": 21,
+            "ko": "깨비참",
+            "en": "spearow"
+        },
+        {
+            "id": 22,
+            "ko": "깨비드릴조",
+            "en": "fearow"
+        },
+        {
+            "id": 23,
+            "ko": "아보",
+            "en": "ekans"
+        },
+        {
+            "id": 24,
+            "ko": "아보크",
+            "en": "arbok"
+        },
+        {
+            "id": 25,
+            "ko": "피카츄",
+            "en": "pikachu"
+        },
+        {
+            "id": 26,
+            "ko": "라이츄",
+            "en": "raichu"
+        },
+        {
+            "id": 27,
+            "ko": "모래두지",
+            "en": "sandshrew"
+        },
+        {
+            "id": 28,
+            "ko": "고지",
+            "en": "sandslash"
+        },
+        {
+            "id": 29,
+            "ko": "니드런♀",
+            "en": "nidoran-f"
+        },
+        {
+            "id": 30,
+            "ko": "니드리나",
+            "en": "nidorina"
+        },
+        {
+            "id": 31,
+            "ko": "니드퀸",
+            "en": "nidoqueen"
+        },
+        {
+            "id": 32,
+            "ko": "니드런♂",
+            "en": "nidoran-m"
+        },
+        {
+            "id": 33,
+            "ko": "니드리노",
+            "en": "nidorino"
+        },
+        {
+            "id": 34,
+            "ko": "니드킹",
+            "en": "nidoking"
+        },
+        {
+            "id": 35,
+            "ko": "삐삐",
+            "en": "clefairy"
+        },
+        {
+            "id": 36,
+            "ko": "픽시",
+            "en": "clefable"
+        },
+        {
+            "id": 37,
+            "ko": "식스테일",
+            "en": "vulpix"
+        },
+        {
+            "id": 38,
+            "ko": "나인테일",
+            "en": "ninetales"
+        },
+        {
+            "id": 39,
+            "ko": "푸린",
+            "en": "jigglypuff"
+        },
+        {
+            "id": 40,
+            "ko": "푸크린",
+            "en": "wigglytuff"
+        },
+        {
+            "id": 41,
+            "ko": "주뱃",
+            "en": "zubat"
+        },
+        {
+            "id": 42,
+            "ko": "골뱃",
+            "en": "golbat"
+        },
+        {
+            "id": 43,
+            "ko": "뚜벅쵸",
+            "en": "oddish"
+        },
+        {
+            "id": 44,
+            "ko": "냄새꼬",
+            "en": "gloom"
+        },
+        {
+            "id": 45,
+            "ko": "라플레시아",
+            "en": "vileplume"
+        },
+        {
+            "id": 46,
+            "ko": "파라스",
+            "en": "paras"
+        },
+        {
+            "id": 47,
+            "ko": "파라섹트",
+            "en": "parasect"
+        },
+        {
+            "id": 48,
+            "ko": "콘팡",
+            "en": "venonat"
+        },
+        {
+            "id": 49,
+            "ko": "도나리",
+            "en": "venomoth"
+        },
+        {
+            "id": 50,
+            "ko": "디그다",
+            "en": "diglett"
+        },
+        {
+            "id": 51,
+            "ko": "닥트리오",
+            "en": "dugtrio"
+        },
+        {
+            "id": 52,
+            "ko": "나옹",
+            "en": "meowth"
+        },
+        {
+            "id": 53,
+            "ko": "페르시온",
+            "en": "persian"
+        },
+        {
+            "id": 54,
+            "ko": "고라파덕",
+            "en": "psyduck"
+        },
+        {
+            "id": 55,
+            "ko": "골덕",
+            "en": "golduck"
+        },
+        {
+            "id": 56,
+            "ko": "망키",
+            "en": "mankey"
+        },
+        {
+            "id": 57,
+            "ko": "성원숭",
+            "en": "primeape"
+        },
+        {
+            "id": 58,
+            "ko": "가디",
+            "en": "growlithe"
+        },
+        {
+            "id": 59,
+            "ko": "윈디",
+            "en": "arcanine"
+        },
+        {
+            "id": 60,
+            "ko": "발챙이",
+            "en": "poliwag"
+        },
+        {
+            "id": 61,
+            "ko": "슈륙챙이",
+            "en": "poliwhirl"
+        },
+        {
+            "id": 62,
+            "ko": "강챙이",
+            "en": "poliwrath"
+        },
+        {
+            "id": 63,
+            "ko": "캐이시",
+            "en": "abra"
+        },
+        {
+            "id": 64,
+            "ko": "윤겔라",
+            "en": "kadabra"
+        },
+        {
+            "id": 65,
+            "ko": "후딘",
+            "en": "alakazam"
+        },
+        {
+            "id": 66,
+            "ko": "알통몬",
+            "en": "machop"
+        },
+        {
+            "id": 67,
+            "ko": "근육몬",
+            "en": "machoke"
+        },
+        {
+            "id": 68,
+            "ko": "괴력몬",
+            "en": "machamp"
+        },
+        {
+            "id": 69,
+            "ko": "모다피",
+            "en": "bellsprout"
+        },
+        {
+            "id": 70,
+            "ko": "우츠동",
+            "en": "weepinbell"
+        },
+        {
+            "id": 71,
+            "ko": "우츠보트",
+            "en": "victreebel"
+        },
+        {
+            "id": 72,
+            "ko": "왕눈해",
+            "en": "tentacool"
+        },
+        {
+            "id": 73,
+            "ko": "독파리",
+            "en": "tentacruel"
+        },
+        {
+            "id": 74,
+            "ko": "꼬마돌",
+            "en": "geodude"
+        },
+        {
+            "id": 75,
+            "ko": "데구리",
+            "en": "graveler"
+        },
+        {
+            "id": 76,
+            "ko": "딱구리",
+            "en": "golem"
+        },
+        {
+            "id": 77,
+            "ko": "포니타",
+            "en": "ponyta"
+        },
+        {
+            "id": 78,
+            "ko": "날쌩마",
+            "en": "rapidash"
+        },
+        {
+            "id": 79,
+            "ko": "야돈",
+            "en": "slowpoke"
+        },
+        {
+            "id": 80,
+            "ko": "야도란",
+            "en": "slowbro"
+        },
+        {
+            "id": 81,
+            "ko": "코일",
+            "en": "magnemite"
+        },
+        {
+            "id": 82,
+            "ko": "레어코일",
+            "en": "magneton"
+        },
+        {
+            "id": 83,
+            "ko": "파오리",
+            "en": "farfetchd"
+        },
+        {
+            "id": 84,
+            "ko": "두두",
+            "en": "doduo"
+        },
+        {
+            "id": 85,
+            "ko": "두트리오",
+            "en": "dodrio"
+        },
+        {
+            "id": 86,
+            "ko": "쥬쥬",
+            "en": "seel"
+        },
+        {
+            "id": 87,
+            "ko": "쥬레곤",
+            "en": "dewgong"
+        },
+        {
+            "id": 88,
+            "ko": "질퍽이",
+            "en": "grimer"
+        },
+        {
+            "id": 89,
+            "ko": "질뻐기",
+            "en": "muk"
+        },
+        {
+            "id": 90,
+            "ko": "셀러",
+            "en": "shellder"
+        },
+        {
+            "id": 91,
+            "ko": "파르셀",
+            "en": "cloyster"
+        },
+        {
+            "id": 92,
+            "ko": "고오스",
+            "en": "gastly"
+        },
+        {
+            "id": 93,
+            "ko": "고우스트",
+            "en": "haunter"
+        },
+        {
+            "id": 94,
+            "ko": "팬텀",
+            "en": "gengar"
+        },
+        {
+            "id": 95,
+            "ko": "롱스톤",
+            "en": "onix"
+        },
+        {
+            "id": 96,
+            "ko": "슬리프",
+            "en": "drowzee"
+        },
+        {
+            "id": 97,
+            "ko": "슬리퍼",
+            "en": "hypno"
+        },
+        {
+            "id": 98,
+            "ko": "크랩",
+            "en": "krabby"
+        },
+        {
+            "id": 99,
+            "ko": "킹크랩",
+            "en": "kingler"
+        },
+        {
+            "id": 100,
+            "ko": "찌리리공",
+            "en": "voltorb"
+        },
+        {
+            "id": 101,
+            "ko": "붐볼",
+            "en": "electrode"
+        },
+        {
+            "id": 102,
+            "ko": "아라리",
+            "en": "exeggcute"
+        },
+        {
+            "id": 103,
+            "ko": "나시",
+            "en": "exeggutor"
+        },
+        {
+            "id": 104,
+            "ko": "탕구리",
+            "en": "cubone"
+        },
+        {
+            "id": 105,
+            "ko": "텅구리",
+            "en": "marowak"
+        },
+        {
+            "id": 106,
+            "ko": "시라소몬",
+            "en": "hitmonlee"
+        },
+        {
+            "id": 107,
+            "ko": "홍수몬",
+            "en": "hitmonchan"
+        },
+        {
+            "id": 108,
+            "ko": "내루미",
+            "en": "lickitung"
+        },
+        {
+            "id": 109,
+            "ko": "또가스",
+            "en": "koffing"
+        },
+        {
+            "id": 110,
+            "ko": "또도가스",
+            "en": "weezing"
+        },
+        {
+            "id": 111,
+            "ko": "뿔카노",
+            "en": "rhyhorn"
+        },
+        {
+            "id": 112,
+            "ko": "코뿌리",
+            "en": "rhydon"
+        },
+        {
+            "id": 113,
+            "ko": "럭키",
+            "en": "chansey"
+        },
+        {
+            "id": 114,
+            "ko": "덩쿠리",
+            "en": "tangela"
+        },
+        {
+            "id": 115,
+            "ko": "캥카",
+            "en": "kangaskhan"
+        },
+        {
+            "id": 116,
+            "ko": "쏘드라",
+            "en": "horsea"
+        },
+        {
+            "id": 117,
+            "ko": "시드라",
+            "en": "seadra"
+        },
+        {
+            "id": 118,
+            "ko": "콘치",
+            "en": "goldeen"
+        },
+        {
+            "id": 119,
+            "ko": "왕콘치",
+            "en": "seaking"
+        },
+        {
+            "id": 120,
+            "ko": "별가사리",
+            "en": "staryu"
+        },
+        {
+            "id": 121,
+            "ko": "아쿠스타",
+            "en": "starmie"
+        },
+        {
+            "id": 122,
+            "ko": "마임맨",
+            "en": "mr-mime"
+        },
+        {
+            "id": 123,
+            "ko": "스라크",
+            "en": "scyther"
+        },
+        {
+            "id": 124,
+            "ko": "루주라",
+            "en": "jynx"
+        },
+        {
+            "id": 125,
+            "ko": "에레브",
+            "en": "electabuzz"
+        },
+        {
+            "id": 126,
+            "ko": "마그마",
+            "en": "magmar"
+        },
+        {
+            "id": 127,
+            "ko": "쁘사이저",
+            "en": "pinsir"
+        },
+        {
+            "id": 128,
+            "ko": "켄타로스",
+            "en": "tauros"
+        },
+        {
+            "id": 129,
+            "ko": "잉어킹",
+            "en": "magikarp"
+        },
+        {
+            "id": 130,
+            "ko": "갸라도스",
+            "en": "gyarados"
+        },
+        {
+            "id": 131,
+            "ko": "라프라스",
+            "en": "lapras"
+        },
+        {
+            "id": 132,
+            "ko": "메타몽",
+            "en": "ditto"
+        },
+        {
+            "id": 133,
+            "ko": "이브이",
+            "en": "eevee"
+        },
+        {
+            "id": 134,
+            "ko": "샤미드",
+            "en": "vaporeon"
+        },
+        {
+            "id": 135,
+            "ko": "쥬피썬더",
+            "en": "jolteon"
+        },
+        {
+            "id": 136,
+            "ko": "부스터",
+            "en": "flareon"
+        },
+        {
+            "id": 137,
+            "ko": "폴리곤",
+            "en": "porygon"
+        },
+        {
+            "id": 138,
+            "ko": "암나이트",
+            "en": "omanyte"
+        },
+        {
+            "id": 139,
+            "ko": "암스타",
+            "en": "omastar"
+        },
+        {
+            "id": 140,
+            "ko": "투구",
+            "en": "kabuto"
+        },
+        {
+            "id": 141,
+            "ko": "투구푸스",
+            "en": "kabutops"
+        },
+        {
+            "id": 142,
+            "ko": "프테라",
+            "en": "aerodactyl"
+        },
+        {
+            "id": 143,
+            "ko": "잠만보",
+            "en": "snorlax"
+        },
+        {
+            "id": 144,
+            "ko": "프리져",
+            "en": "articuno"
+        },
+        {
+            "id": 145,
+            "ko": "썬더",
+            "en": "zapdos"
+        },
+        {
+            "id": 146,
+            "ko": "파이어",
+            "en": "moltres"
+        },
+        {
+            "id": 147,
+            "ko": "미뇽",
+            "en": "dratini"
+        },
+        {
+            "id": 148,
+            "ko": "신뇽",
+            "en": "dragonair"
+        },
+        {
+            "id": 149,
+            "ko": "망나뇽",
+            "en": "dragonite"
+        },
+        {
+            "id": 150,
+            "ko": "뮤츠",
+            "en": "mewtwo"
+        },
+        {
+            "id": 151,
+            "ko": "뮤",
+            "en": "mew"
+        },
+        {
+            "id": 152,
+            "ko": "치코리타",
+            "en": "chikorita"
+        },
+        {
+            "id": 153,
+            "ko": "베이리프",
+            "en": "bayleef"
+        },
+        {
+            "id": 154,
+            "ko": "메가니움",
+            "en": "meganium"
+        },
+        {
+            "id": 155,
+            "ko": "브케인",
+            "en": "cyndaquil"
+        },
+        {
+            "id": 156,
+            "ko": "마그케인",
+            "en": "quilava"
+        },
+        {
+            "id": 157,
+            "ko": "블레이범",
+            "en": "typhlosion"
+        },
+        {
+            "id": 158,
+            "ko": "리아코",
+            "en": "totodile"
+        },
+        {
+            "id": 159,
+            "ko": "엘리게이",
+            "en": "croconaw"
+        },
+        {
+            "id": 160,
+            "ko": "장크로다일",
+            "en": "feraligatr"
+        },
+        {
+            "id": 161,
+            "ko": "꼬리선",
+            "en": "sentret"
+        },
+        {
+            "id": 162,
+            "ko": "다꼬리",
+            "en": "furret"
+        },
+        {
+            "id": 163,
+            "ko": "부우부",
+            "en": "hoothoot"
+        },
+        {
+            "id": 164,
+            "ko": "야부엉",
+            "en": "noctowl"
+        },
+        {
+            "id": 165,
+            "ko": "레디바",
+            "en": "ledyba"
+        },
+        {
+            "id": 166,
+            "ko": "레디안",
+            "en": "ledian"
+        },
+        {
+            "id": 167,
+            "ko": "페이검",
+            "en": "spinarak"
+        },
+        {
+            "id": 168,
+            "ko": "아리아도스",
+            "en": "ariados"
+        },
+        {
+            "id": 169,
+            "ko": "크로뱃",
+            "en": "crobat"
+        },
+        {
+            "id": 170,
+            "ko": "초라기",
+            "en": "chinchou"
+        },
+        {
+            "id": 171,
+            "ko": "랜턴",
+            "en": "lanturn"
+        },
+        {
+            "id": 172,
+            "ko": "피츄",
+            "en": "pichu"
+        },
+        {
+            "id": 173,
+            "ko": "삐",
+            "en": "cleffa"
+        },
+        {
+            "id": 174,
+            "ko": "푸푸린",
+            "en": "igglybuff"
+        },
+        {
+            "id": 175,
+            "ko": "토게피",
+            "en": "togepi"
+        },
+        {
+            "id": 176,
+            "ko": "토게틱",
+            "en": "togetic"
+        },
+        {
+            "id": 177,
+            "ko": "네이티",
+            "en": "natu"
+        },
+        {
+            "id": 178,
+            "ko": "네이티오",
+            "en": "xatu"
+        },
+        {
+            "id": 179,
+            "ko": "메리프",
+            "en": "mareep"
+        },
+        {
+            "id": 180,
+            "ko": "보송송",
+            "en": "flaaffy"
+        },
+        {
+            "id": 181,
+            "ko": "전룡",
+            "en": "ampharos"
+        },
+        {
+            "id": 182,
+            "ko": "아르코",
+            "en": "bellossom"
+        },
+        {
+            "id": 183,
+            "ko": "마릴",
+            "en": "marill"
+        },
+        {
+            "id": 184,
+            "ko": "마릴리",
+            "en": "azumarill"
+        },
+        {
+            "id": 185,
+            "ko": "꼬지모",
+            "en": "sudowoodo"
+        },
+        {
+            "id": 186,
+            "ko": "왕구리",
+            "en": "politoed"
+        },
+        {
+            "id": 187,
+            "ko": "통통코",
+            "en": "hoppip"
+        },
+        {
+            "id": 188,
+            "ko": "두코",
+            "en": "skiploom"
+        },
+        {
+            "id": 189,
+            "ko": "솜솜코",
+            "en": "jumpluff"
+        },
+        {
+            "id": 190,
+            "ko": "에이팜",
+            "en": "aipom"
+        },
+        {
+            "id": 191,
+            "ko": "해너츠",
+            "en": "sunkern"
+        },
+        {
+            "id": 192,
+            "ko": "해루미",
+            "en": "sunflora"
+        },
+        {
+            "id": 193,
+            "ko": "왕자리",
+            "en": "yanma"
+        },
+        {
+            "id": 194,
+            "ko": "우파",
+            "en": "wooper"
+        },
+        {
+            "id": 195,
+            "ko": "누오",
+            "en": "quagsire"
+        },
+        {
+            "id": 196,
+            "ko": "에브이",
+            "en": "espeon"
+        },
+        {
+            "id": 197,
+            "ko": "블래키",
+            "en": "umbreon"
+        },
+        {
+            "id": 198,
+            "ko": "니로우",
+            "en": "murkrow"
+        },
+        {
+            "id": 199,
+            "ko": "야도킹",
+            "en": "slowking"
+        },
+        {
+            "id": 200,
+            "ko": "무우마",
+            "en": "misdreavus"
+        },
+        {
+            "id": 201,
+            "ko": "안농",
+            "en": "unown"
+        },
+        {
+            "id": 202,
+            "ko": "마자용",
+            "en": "wobbuffet"
+        },
+        {
+            "id": 203,
+            "ko": "키링키",
+            "en": "girafarig"
+        },
+        {
+            "id": 204,
+            "ko": "피콘",
+            "en": "pineco"
+        },
+        {
+            "id": 205,
+            "ko": "쏘콘",
+            "en": "forretress"
+        },
+        {
+            "id": 206,
+            "ko": "노고치",
+            "en": "dunsparce"
+        },
+        {
+            "id": 207,
+            "ko": "글라이거",
+            "en": "gligar"
+        },
+        {
+            "id": 208,
+            "ko": "강철톤",
+            "en": "steelix"
+        },
+        {
+            "id": 209,
+            "ko": "블루",
+            "en": "snubbull"
+        },
+        {
+            "id": 210,
+            "ko": "그랑블루",
+            "en": "granbull"
+        },
+        {
+            "id": 211,
+            "ko": "침바루",
+            "en": "qwilfish"
+        },
+        {
+            "id": 212,
+            "ko": "핫삼",
+            "en": "scizor"
+        },
+        {
+            "id": 213,
+            "ko": "단단지",
+            "en": "shuckle"
+        },
+        {
+            "id": 214,
+            "ko": "헤라크로스",
+            "en": "heracross"
+        },
+        {
+            "id": 215,
+            "ko": "포푸니",
+            "en": "sneasel"
+        },
+        {
+            "id": 216,
+            "ko": "깜지곰",
+            "en": "teddiursa"
+        },
+        {
+            "id": 217,
+            "ko": "링곰",
+            "en": "ursaring"
+        },
+        {
+            "id": 218,
+            "ko": "마그마그",
+            "en": "slugma"
+        },
+        {
+            "id": 219,
+            "ko": "마그카르고",
+            "en": "magcargo"
+        },
+        {
+            "id": 220,
+            "ko": "꾸꾸리",
+            "en": "swinub"
+        },
+        {
+            "id": 221,
+            "ko": "메꾸리",
+            "en": "piloswine"
+        },
+        {
+            "id": 222,
+            "ko": "코산호",
+            "en": "corsola"
+        },
+        {
+            "id": 223,
+            "ko": "총어",
+            "en": "remoraid"
+        },
+        {
+            "id": 224,
+            "ko": "대포무노",
+            "en": "octillery"
+        },
+        {
+            "id": 225,
+            "ko": "딜리버드",
+            "en": "delibird"
+        },
+        {
+            "id": 226,
+            "ko": "만타인",
+            "en": "mantine"
+        },
+        {
+            "id": 227,
+            "ko": "무장조",
+            "en": "skarmory"
+        },
+        {
+            "id": 228,
+            "ko": "델빌",
+            "en": "houndour"
+        },
+        {
+            "id": 229,
+            "ko": "헬가",
+            "en": "houndoom"
+        },
+        {
+            "id": 230,
+            "ko": "킹드라",
+            "en": "kingdra"
+        },
+        {
+            "id": 231,
+            "ko": "코코리",
+            "en": "phanpy"
+        },
+        {
+            "id": 232,
+            "ko": "코리갑",
+            "en": "donphan"
+        },
+        {
+            "id": 233,
+            "ko": "폴리곤2",
+            "en": "porygon2"
+        },
+        {
+            "id": 234,
+            "ko": "노라키",
+            "en": "stantler"
+        },
+        {
+            "id": 235,
+            "ko": "루브도",
+            "en": "smeargle"
+        },
+        {
+            "id": 236,
+            "ko": "배루키",
+            "en": "tyrogue"
+        },
+        {
+            "id": 237,
+            "ko": "카포에라",
+            "en": "hitmontop"
+        },
+        {
+            "id": 238,
+            "ko": "뽀뽀라",
+            "en": "smoochum"
+        },
+        {
+            "id": 239,
+            "ko": "에레키드",
+            "en": "elekid"
+        },
+        {
+            "id": 240,
+            "ko": "마그비",
+            "en": "magby"
+        },
+        {
+            "id": 241,
+            "ko": "밀탱크",
+            "en": "miltank"
+        },
+        {
+            "id": 242,
+            "ko": "해피너스",
+            "en": "blissey"
+        },
+        {
+            "id": 243,
+            "ko": "라이코",
+            "en": "raikou"
+        },
+        {
+            "id": 244,
+            "ko": "앤테이",
+            "en": "entei"
+        },
+        {
+            "id": 245,
+            "ko": "스이쿤",
+            "en": "suicune"
+        },
+        {
+            "id": 246,
+            "ko": "애버라스",
+            "en": "larvitar"
+        },
+        {
+            "id": 247,
+            "ko": "데기라스",
+            "en": "pupitar"
+        },
+        {
+            "id": 248,
+            "ko": "마기라스",
+            "en": "tyranitar"
+        },
+        {
+            "id": 249,
+            "ko": "루기아",
+            "en": "lugia"
+        },
+        {
+            "id": 250,
+            "ko": "칠색조",
+            "en": "ho-oh"
+        },
+        {
+            "id": 251,
+            "ko": "세레비",
+            "en": "celebi"
+        },
+        {
+            "id": 252,
+            "ko": "나무지기",
+            "en": "treecko"
+        },
+        {
+            "id": 253,
+            "ko": "나무돌이",
+            "en": "grovyle"
+        },
+        {
+            "id": 254,
+            "ko": "나무킹",
+            "en": "sceptile"
+        },
+        {
+            "id": 255,
+            "ko": "아차모",
+            "en": "torchic"
+        },
+        {
+            "id": 256,
+            "ko": "영치코",
+            "en": "combusken"
+        },
+        {
+            "id": 257,
+            "ko": "번치코",
+            "en": "blaziken"
+        },
+        {
+            "id": 258,
+            "ko": "물짱이",
+            "en": "mudkip"
+        },
+        {
+            "id": 259,
+            "ko": "늪짱이",
+            "en": "marshtomp"
+        },
+        {
+            "id": 260,
+            "ko": "대짱이",
+            "en": "swampert"
+        },
+        {
+            "id": 261,
+            "ko": "포챠나",
+            "en": "poochyena"
+        },
+        {
+            "id": 262,
+            "ko": "그라에나",
+            "en": "mightyena"
+        },
+        {
+            "id": 263,
+            "ko": "지그제구리",
+            "en": "zigzagoon"
+        },
+        {
+            "id": 264,
+            "ko": "직구리",
+            "en": "linoone"
+        },
+        {
+            "id": 265,
+            "ko": "개무소",
+            "en": "wurmple"
+        },
+        {
+            "id": 266,
+            "ko": "실쿤",
+            "en": "silcoon"
+        },
+        {
+            "id": 267,
+            "ko": "뷰티플라이",
+            "en": "beautifly"
+        },
+        {
+            "id": 268,
+            "ko": "카스쿤",
+            "en": "cascoon"
+        },
+        {
+            "id": 269,
+            "ko": "독케일",
+            "en": "dustox"
+        },
+        {
+            "id": 270,
+            "ko": "연꽃몬",
+            "en": "lotad"
+        },
+        {
+            "id": 271,
+            "ko": "로토스",
+            "en": "lombre"
+        },
+        {
+            "id": 272,
+            "ko": "로파파",
+            "en": "ludicolo"
+        },
+        {
+            "id": 273,
+            "ko": "도토링",
+            "en": "seedot"
+        },
+        {
+            "id": 274,
+            "ko": "잎새코",
+            "en": "nuzleaf"
+        },
+        {
+            "id": 275,
+            "ko": "다탱구",
+            "en": "shiftry"
+        },
+        {
+            "id": 276,
+            "ko": "테일로",
+            "en": "taillow"
+        },
+        {
+            "id": 277,
+            "ko": "스왈로",
+            "en": "swellow"
+        },
+        {
+            "id": 278,
+            "ko": "갈모매",
+            "en": "wingull"
+        },
+        {
+            "id": 279,
+            "ko": "패리퍼",
+            "en": "pelipper"
+        },
+        {
+            "id": 280,
+            "ko": "랄토스",
+            "en": "ralts"
+        },
+        {
+            "id": 281,
+            "ko": "킬리아",
+            "en": "kirlia"
+        },
+        {
+            "id": 282,
+            "ko": "가디안",
+            "en": "gardevoir"
+        },
+        {
+            "id": 283,
+            "ko": "비구술",
+            "en": "surskit"
+        },
+        {
+            "id": 284,
+            "ko": "비나방",
+            "en": "masquerain"
+        },
+        {
+            "id": 285,
+            "ko": "버섯꼬",
+            "en": "shroomish"
+        },
+        {
+            "id": 286,
+            "ko": "버섯모",
+            "en": "breloom"
+        },
+        {
+            "id": 287,
+            "ko": "게을로",
+            "en": "slakoth"
+        },
+        {
+            "id": 288,
+            "ko": "발바로",
+            "en": "vigoroth"
+        },
+        {
+            "id": 289,
+            "ko": "게을킹",
+            "en": "slaking"
+        },
+        {
+            "id": 290,
+            "ko": "토중몬",
+            "en": "nincada"
+        },
+        {
+            "id": 291,
+            "ko": "아이스크",
+            "en": "ninjask"
+        },
+        {
+            "id": 292,
+            "ko": "껍질몬",
+            "en": "shedinja"
+        },
+        {
+            "id": 293,
+            "ko": "소곤룡",
+            "en": "whismur"
+        },
+        {
+            "id": 294,
+            "ko": "노공룡",
+            "en": "loudred"
+        },
+        {
+            "id": 295,
+            "ko": "폭음룡",
+            "en": "exploud"
+        },
+        {
+            "id": 296,
+            "ko": "마크탕",
+            "en": "makuhita"
+        },
+        {
+            "id": 297,
+            "ko": "하리뭉",
+            "en": "hariyama"
+        },
+        {
+            "id": 298,
+            "ko": "루리리",
+            "en": "azurill"
+        },
+        {
+            "id": 299,
+            "ko": "코코파스",
+            "en": "nosepass"
+        },
+        {
+            "id": 300,
+            "ko": "에나비",
+            "en": "skitty"
+        },
+        {
+            "id": 301,
+            "ko": "델케티",
+            "en": "delcatty"
+        },
+        {
+            "id": 302,
+            "ko": "깜까미",
+            "en": "sableye"
+        },
+        {
+            "id": 303,
+            "ko": "입치트",
+            "en": "mawile"
+        },
+        {
+            "id": 304,
+            "ko": "가보리",
+            "en": "aron"
+        },
+        {
+            "id": 305,
+            "ko": "갱도라",
+            "en": "lairon"
+        },
+        {
+            "id": 306,
+            "ko": "보스로라",
+            "en": "aggron"
+        },
+        {
+            "id": 307,
+            "ko": "요가랑",
+            "en": "meditite"
+        },
+        {
+            "id": 308,
+            "ko": "요가램",
+            "en": "medicham"
+        },
+        {
+            "id": 309,
+            "ko": "썬더라이",
+            "en": "electrike"
+        },
+        {
+            "id": 310,
+            "ko": "썬더볼트",
+            "en": "manectric"
+        },
+        {
+            "id": 311,
+            "ko": "플러시",
+            "en": "plusle"
+        },
+        {
+            "id": 312,
+            "ko": "마이농",
+            "en": "minun"
+        },
+        {
+            "id": 313,
+            "ko": "볼비트",
+            "en": "volbeat"
+        },
+        {
+            "id": 314,
+            "ko": "네오비트",
+            "en": "illumise"
+        },
+        {
+            "id": 315,
+            "ko": "로젤리아",
+            "en": "roselia"
+        },
+        {
+            "id": 316,
+            "ko": "꼴깍몬",
+            "en": "gulpin"
+        },
+        {
+            "id": 317,
+            "ko": "꿀꺽몬",
+            "en": "swalot"
+        },
+        {
+            "id": 318,
+            "ko": "샤프니아",
+            "en": "carvanha"
+        },
+        {
+            "id": 319,
+            "ko": "샤크니아",
+            "en": "sharpedo"
+        },
+        {
+            "id": 320,
+            "ko": "고래왕자",
+            "en": "wailmer"
+        },
+        {
+            "id": 321,
+            "ko": "고래왕",
+            "en": "wailord"
+        },
+        {
+            "id": 322,
+            "ko": "둔타",
+            "en": "numel"
+        },
+        {
+            "id": 323,
+            "ko": "폭타",
+            "en": "camerupt"
+        },
+        {
+            "id": 324,
+            "ko": "코터스",
+            "en": "torkoal"
+        },
+        {
+            "id": 325,
+            "ko": "피그점프",
+            "en": "spoink"
+        },
+        {
+            "id": 326,
+            "ko": "피그킹",
+            "en": "grumpig"
+        },
+        {
+            "id": 327,
+            "ko": "얼루기",
+            "en": "spinda"
+        },
+        {
+            "id": 328,
+            "ko": "톱치",
+            "en": "trapinch"
+        },
+        {
+            "id": 329,
+            "ko": "비브라바",
+            "en": "vibrava"
+        },
+        {
+            "id": 330,
+            "ko": "플라이곤",
+            "en": "flygon"
+        },
+        {
+            "id": 331,
+            "ko": "선인왕",
+            "en": "cacnea"
+        },
+        {
+            "id": 332,
+            "ko": "밤선인",
+            "en": "cacturne"
+        },
+        {
+            "id": 333,
+            "ko": "파비코",
+            "en": "swablu"
+        },
+        {
+            "id": 334,
+            "ko": "파비코리",
+            "en": "altaria"
+        },
+        {
+            "id": 335,
+            "ko": "쟝고",
+            "en": "zangoose"
+        },
+        {
+            "id": 336,
+            "ko": "세비퍼",
+            "en": "seviper"
+        },
+        {
+            "id": 337,
+            "ko": "루나톤",
+            "en": "lunatone"
+        },
+        {
+            "id": 338,
+            "ko": "솔록",
+            "en": "solrock"
+        },
+        {
+            "id": 339,
+            "ko": "미꾸리",
+            "en": "barboach"
+        },
+        {
+            "id": 340,
+            "ko": "메깅",
+            "en": "whiscash"
+        },
+        {
+            "id": 341,
+            "ko": "가재군",
+            "en": "corphish"
+        },
+        {
+            "id": 342,
+            "ko": "가재장군",
+            "en": "crawdaunt"
+        },
+        {
+            "id": 343,
+            "ko": "오뚝군",
+            "en": "baltoy"
+        },
+        {
+            "id": 344,
+            "ko": "점토도리",
+            "en": "claydol"
+        },
+        {
+            "id": 345,
+            "ko": "릴링",
+            "en": "lileep"
+        },
+        {
+            "id": 346,
+            "ko": "릴리요",
+            "en": "cradily"
+        },
+        {
+            "id": 347,
+            "ko": "아노딥스",
+            "en": "anorith"
+        },
+        {
+            "id": 348,
+            "ko": "아말도",
+            "en": "armaldo"
+        },
+        {
+            "id": 349,
+            "ko": "빈티나",
+            "en": "feebas"
+        },
+        {
+            "id": 350,
+            "ko": "밀로틱",
+            "en": "milotic"
+        },
+        {
+            "id": 351,
+            "ko": "캐스퐁",
+            "en": "castform"
+        },
+        {
+            "id": 352,
+            "ko": "켈리몬",
+            "en": "kecleon"
+        },
+        {
+            "id": 353,
+            "ko": "어둠대신",
+            "en": "shuppet"
+        },
+        {
+            "id": 354,
+            "ko": "다크펫",
+            "en": "banette"
+        },
+        {
+            "id": 355,
+            "ko": "해골몽",
+            "en": "duskull"
+        },
+        {
+            "id": 356,
+            "ko": "미라몽",
+            "en": "dusclops"
+        },
+        {
+            "id": 357,
+            "ko": "트로피우스",
+            "en": "tropius"
+        },
+        {
+            "id": 358,
+            "ko": "치렁",
+            "en": "chimecho"
+        },
+        {
+            "id": 359,
+            "ko": "앱솔",
+            "en": "absol"
+        },
+        {
+            "id": 360,
+            "ko": "마자",
+            "en": "wynaut"
+        },
+        {
+            "id": 361,
+            "ko": "눈꼬마",
+            "en": "snorunt"
+        },
+        {
+            "id": 362,
+            "ko": "얼음귀신",
+            "en": "glalie"
+        },
+        {
+            "id": 363,
+            "ko": "대굴레오",
+            "en": "spheal"
+        },
+        {
+            "id": 364,
+            "ko": "씨레오",
+            "en": "sealeo"
+        },
+        {
+            "id": 365,
+            "ko": "씨카이저",
+            "en": "walrein"
+        },
+        {
+            "id": 366,
+            "ko": "진주몽",
+            "en": "clamperl"
+        },
+        {
+            "id": 367,
+            "ko": "헌테일",
+            "en": "huntail"
+        },
+        {
+            "id": 368,
+            "ko": "분홍장이",
+            "en": "gorebyss"
+        },
+        {
+            "id": 369,
+            "ko": "시라칸",
+            "en": "relicanth"
+        },
+        {
+            "id": 370,
+            "ko": "사랑동이",
+            "en": "luvdisc"
+        },
+        {
+            "id": 371,
+            "ko": "아공이",
+            "en": "bagon"
+        },
+        {
+            "id": 372,
+            "ko": "쉘곤",
+            "en": "shelgon"
+        },
+        {
+            "id": 373,
+            "ko": "보만다",
+            "en": "salamence"
+        },
+        {
+            "id": 374,
+            "ko": "메탕",
+            "en": "beldum"
+        },
+        {
+            "id": 375,
+            "ko": "메탕구",
+            "en": "metang"
+        },
+        {
+            "id": 376,
+            "ko": "메타그로스",
+            "en": "metagross"
+        },
+        {
+            "id": 377,
+            "ko": "레지락",
+            "en": "regirock"
+        },
+        {
+            "id": 378,
+            "ko": "레지아이스",
+            "en": "regice"
+        },
+        {
+            "id": 379,
+            "ko": "레지스틸",
+            "en": "registeel"
+        },
+        {
+            "id": 380,
+            "ko": "라티아스",
+            "en": "latias"
+        },
+        {
+            "id": 381,
+            "ko": "라티오스",
+            "en": "latios"
+        },
+        {
+            "id": 382,
+            "ko": "가이오가",
+            "en": "kyogre"
+        },
+        {
+            "id": 383,
+            "ko": "그란돈",
+            "en": "groudon"
+        },
+        {
+            "id": 384,
+            "ko": "레쿠쟈",
+            "en": "rayquaza"
+        },
+        {
+            "id": 385,
+            "ko": "지라치",
+            "en": "jirachi"
+        },
+        {
+            "id": 386,
+            "ko": "테오키스",
+            "en": "deoxys"
+        },
+        {
+            "id": 387,
+            "ko": "모부기",
+            "en": "turtwig"
+        },
+        {
+            "id": 388,
+            "ko": "수풀부기",
+            "en": "grotle"
+        },
+        {
+            "id": 389,
+            "ko": "토대부기",
+            "en": "torterra"
+        },
+        {
+            "id": 390,
+            "ko": "불꽃숭이",
+            "en": "chimchar"
+        },
+        {
+            "id": 391,
+            "ko": "파이숭이",
+            "en": "monferno"
+        },
+        {
+            "id": 392,
+            "ko": "초염몽",
+            "en": "infernape"
+        },
+        {
+            "id": 393,
+            "ko": "팽도리",
+            "en": "piplup"
+        },
+        {
+            "id": 394,
+            "ko": "팽태자",
+            "en": "prinplup"
+        },
+        {
+            "id": 395,
+            "ko": "엠페르트",
+            "en": "empoleon"
+        },
+        {
+            "id": 396,
+            "ko": "찌르꼬",
+            "en": "starly"
+        },
+        {
+            "id": 397,
+            "ko": "찌르버드",
+            "en": "staravia"
+        },
+        {
+            "id": 398,
+            "ko": "찌르호크",
+            "en": "staraptor"
+        },
+        {
+            "id": 399,
+            "ko": "비버니",
+            "en": "bidoof"
+        },
+        {
+            "id": 400,
+            "ko": "비버통",
+            "en": "bibarel"
+        },
+        {
+            "id": 401,
+            "ko": "귀뚤뚜기",
+            "en": "kricketot"
+        },
+        {
+            "id": 402,
+            "ko": "귀뚤톡크",
+            "en": "kricketune"
+        },
+        {
+            "id": 403,
+            "ko": "꼬링크",
+            "en": "shinx"
+        },
+        {
+            "id": 404,
+            "ko": "럭시오",
+            "en": "luxio"
+        },
+        {
+            "id": 405,
+            "ko": "렌트라",
+            "en": "luxray"
+        },
+        {
+            "id": 406,
+            "ko": "꼬몽울",
+            "en": "budew"
+        },
+        {
+            "id": 407,
+            "ko": "로즈레이드",
+            "en": "roserade"
+        },
+        {
+            "id": 408,
+            "ko": "두개도스",
+            "en": "cranidos"
+        },
+        {
+            "id": 409,
+            "ko": "램펄드",
+            "en": "rampardos"
+        },
+        {
+            "id": 410,
+            "ko": "방패톱스",
+            "en": "shieldon"
+        },
+        {
+            "id": 411,
+            "ko": "바리톱스",
+            "en": "bastiodon"
+        },
+        {
+            "id": 412,
+            "ko": "도롱충이",
+            "en": "burmy"
+        },
+        {
+            "id": 413,
+            "ko": "도롱마담",
+            "en": "wormadam"
+        },
+        {
+            "id": 414,
+            "ko": "나메일",
+            "en": "mothim"
+        },
+        {
+            "id": 415,
+            "ko": "세꿀버리",
+            "en": "combee"
+        },
+        {
+            "id": 416,
+            "ko": "비퀸",
+            "en": "vespiquen"
+        },
+        {
+            "id": 417,
+            "ko": "파치리스",
+            "en": "pachirisu"
+        },
+        {
+            "id": 418,
+            "ko": "브이젤",
+            "en": "buizel"
+        },
+        {
+            "id": 419,
+            "ko": "플로젤",
+            "en": "floatzel"
+        },
+        {
+            "id": 420,
+            "ko": "체리버",
+            "en": "cherubi"
+        },
+        {
+            "id": 421,
+            "ko": "체리꼬",
+            "en": "cherrim"
+        },
+        {
+            "id": 422,
+            "ko": "깝질무",
+            "en": "shellos"
+        },
+        {
+            "id": 423,
+            "ko": "트리토돈",
+            "en": "gastrodon"
+        },
+        {
+            "id": 424,
+            "ko": "겟핸보숭",
+            "en": "ambipom"
+        },
+        {
+            "id": 425,
+            "ko": "흔들풍손",
+            "en": "drifloon"
+        },
+        {
+            "id": 426,
+            "ko": "둥실라이드",
+            "en": "drifblim"
+        },
+        {
+            "id": 427,
+            "ko": "이어롤",
+            "en": "buneary"
+        },
+        {
+            "id": 428,
+            "ko": "이어롭",
+            "en": "lopunny"
+        },
+        {
+            "id": 429,
+            "ko": "무우마직",
+            "en": "mismagius"
+        },
+        {
+            "id": 430,
+            "ko": "돈크로우",
+            "en": "honchkrow"
+        },
+        {
+            "id": 431,
+            "ko": "나옹마",
+            "en": "glameow"
+        },
+        {
+            "id": 432,
+            "ko": "몬냥이",
+            "en": "purugly"
+        },
+        {
+            "id": 433,
+            "ko": "랑딸랑",
+            "en": "chingling"
+        },
+        {
+            "id": 434,
+            "ko": "스컹뿡",
+            "en": "stunky"
+        },
+        {
+            "id": 435,
+            "ko": "스컹탱크",
+            "en": "skuntank"
+        },
+        {
+            "id": 436,
+            "ko": "동미러",
+            "en": "bronzor"
+        },
+        {
+            "id": 437,
+            "ko": "동탁군",
+            "en": "bronzong"
+        },
+        {
+            "id": 438,
+            "ko": "꼬지지",
+            "en": "bonsly"
+        },
+        {
+            "id": 439,
+            "ko": "흉내내",
+            "en": "mime-jr"
+        },
+        {
+            "id": 440,
+            "ko": "핑복",
+            "en": "happiny"
+        },
+        {
+            "id": 441,
+            "ko": "페라페",
+            "en": "chatot"
+        },
+        {
+            "id": 442,
+            "ko": "화강돌",
+            "en": "spiritomb"
+        },
+        {
+            "id": 443,
+            "ko": "딥상어동",
+            "en": "gible"
+        },
+        {
+            "id": 444,
+            "ko": "한바이트",
+            "en": "gabite"
+        },
+        {
+            "id": 445,
+            "ko": "한카리아스",
+            "en": "garchomp"
+        },
+        {
+            "id": 446,
+            "ko": "먹고자",
+            "en": "munchlax"
+        },
+        {
+            "id": 447,
+            "ko": "리오르",
+            "en": "riolu"
+        },
+        {
+            "id": 448,
+            "ko": "루카리오",
+            "en": "lucario"
+        },
+        {
+            "id": 449,
+            "ko": "히포포타스",
+            "en": "hippopotas"
+        },
+        {
+            "id": 450,
+            "ko": "하마돈",
+            "en": "hippowdon"
+        },
+        {
+            "id": 451,
+            "ko": "스콜피",
+            "en": "skorupi"
+        },
+        {
+            "id": 452,
+            "ko": "드래피온",
+            "en": "drapion"
+        },
+        {
+            "id": 453,
+            "ko": "삐딱구리",
+            "en": "croagunk"
+        },
+        {
+            "id": 454,
+            "ko": "독개굴",
+            "en": "toxicroak"
+        },
+        {
+            "id": 455,
+            "ko": "무스틈니",
+            "en": "carnivine"
+        },
+        {
+            "id": 456,
+            "ko": "형광어",
+            "en": "finneon"
+        },
+        {
+            "id": 457,
+            "ko": "네오라이트",
+            "en": "lumineon"
+        },
+        {
+            "id": 458,
+            "ko": "타만타",
+            "en": "mantyke"
+        },
+        {
+            "id": 459,
+            "ko": "눈쓰개",
+            "en": "snover"
+        },
+        {
+            "id": 460,
+            "ko": "눈설왕",
+            "en": "abomasnow"
+        },
+        {
+            "id": 461,
+            "ko": "포푸니라",
+            "en": "weavile"
+        },
+        {
+            "id": 462,
+            "ko": "자포코일",
+            "en": "magnezone"
+        },
+        {
+            "id": 463,
+            "ko": "내룸벨트",
+            "en": "lickilicky"
+        },
+        {
+            "id": 464,
+            "ko": "거대코뿌리",
+            "en": "rhyperior"
+        },
+        {
+            "id": 465,
+            "ko": "덩쿠림보",
+            "en": "tangrowth"
+        },
+        {
+            "id": 466,
+            "ko": "에레키블",
+            "en": "electivire"
+        },
+        {
+            "id": 467,
+            "ko": "마그마번",
+            "en": "magmortar"
+        },
+        {
+            "id": 468,
+            "ko": "토게키스",
+            "en": "togekiss"
+        },
+        {
+            "id": 469,
+            "ko": "메가자리",
+            "en": "yanmega"
+        },
+        {
+            "id": 470,
+            "ko": "리피아",
+            "en": "leafeon"
+        },
+        {
+            "id": 471,
+            "ko": "글레이시아",
+            "en": "glaceon"
+        },
+        {
+            "id": 472,
+            "ko": "글라이온",
+            "en": "gliscor"
+        },
+        {
+            "id": 473,
+            "ko": "맘모꾸리",
+            "en": "mamoswine"
+        },
+        {
+            "id": 474,
+            "ko": "폴리곤Z",
+            "en": "porygon-z"
+        },
+        {
+            "id": 475,
+            "ko": "엘레이드",
+            "en": "gallade"
+        },
+        {
+            "id": 476,
+            "ko": "대코파스",
+            "en": "probopass"
+        },
+        {
+            "id": 477,
+            "ko": "야느와르몽",
+            "en": "dusknoir"
+        },
+        {
+            "id": 478,
+            "ko": "눈여아",
+            "en": "froslass"
+        },
+        {
+            "id": 479,
+            "ko": "로토무",
+            "en": "rotom"
+        },
+        {
+            "id": 480,
+            "ko": "유크시",
+            "en": "uxie"
+        },
+        {
+            "id": 481,
+            "ko": "엠라이트",
+            "en": "mesprit"
+        },
+        {
+            "id": 482,
+            "ko": "아그놈",
+            "en": "azelf"
+        },
+        {
+            "id": 483,
+            "ko": "디아루가",
+            "en": "dialga"
+        },
+        {
+            "id": 484,
+            "ko": "펄기아",
+            "en": "palkia"
+        },
+        {
+            "id": 485,
+            "ko": "히드런",
+            "en": "heatran"
+        },
+        {
+            "id": 486,
+            "ko": "레지기가스",
+            "en": "regigigas"
+        },
+        {
+            "id": 487,
+            "ko": "기라티나",
+            "en": "giratina"
+        },
+        {
+            "id": 488,
+            "ko": "크레세리아",
+            "en": "cresselia"
+        },
+        {
+            "id": 489,
+            "ko": "피오네",
+            "en": "phione"
+        },
+        {
+            "id": 490,
+            "ko": "마나피",
+            "en": "manaphy"
+        },
+        {
+            "id": 491,
+            "ko": "다크라이",
+            "en": "darkrai"
+        },
+        {
+            "id": 492,
+            "ko": "쉐이미",
+            "en": "shaymin"
+        },
+        {
+            "id": 493,
+            "ko": "아르세우스",
+            "en": "arceus"
+        },
+        {
+            "id": 494,
+            "ko": "비크티니",
+            "en": "victini"
+        },
+        {
+            "id": 495,
+            "ko": "주리비얀",
+            "en": "snivy"
+        },
+        {
+            "id": 496,
+            "ko": "샤비",
+            "en": "servine"
+        },
+        {
+            "id": 497,
+            "ko": "샤로다",
+            "en": "serperior"
+        },
+        {
+            "id": 498,
+            "ko": "뚜꾸리",
+            "en": "tepig"
+        },
+        {
+            "id": 499,
+            "ko": "차오꿀",
+            "en": "pignite"
+        },
+        {
+            "id": 500,
+            "ko": "염무왕",
+            "en": "emboar"
+        },
+        {
+            "id": 501,
+            "ko": "수댕이",
+            "en": "oshawott"
+        },
+        {
+            "id": 502,
+            "ko": "쌍검자비",
+            "en": "dewott"
+        },
+        {
+            "id": 503,
+            "ko": "대검귀",
+            "en": "samurott"
+        },
+        {
+            "id": 504,
+            "ko": "보르쥐",
+            "en": "patrat"
+        },
+        {
+            "id": 505,
+            "ko": "보르그",
+            "en": "watchog"
+        },
+        {
+            "id": 506,
+            "ko": "요테리",
+            "en": "lillipup"
+        },
+        {
+            "id": 507,
+            "ko": "하데리어",
+            "en": "herdier"
+        },
+        {
+            "id": 508,
+            "ko": "바랜드",
+            "en": "stoutland"
+        },
+        {
+            "id": 509,
+            "ko": "쌔비냥",
+            "en": "purrloin"
+        },
+        {
+            "id": 510,
+            "ko": "레파르다스",
+            "en": "liepard"
+        },
+        {
+            "id": 511,
+            "ko": "야나프",
+            "en": "pansage"
+        },
+        {
+            "id": 512,
+            "ko": "야나키",
+            "en": "simisage"
+        },
+        {
+            "id": 513,
+            "ko": "바오프",
+            "en": "pansear"
+        },
+        {
+            "id": 514,
+            "ko": "바오키",
+            "en": "simisear"
+        },
+        {
+            "id": 515,
+            "ko": "앗차프",
+            "en": "panpour"
+        },
+        {
+            "id": 516,
+            "ko": "앗차키",
+            "en": "simipour"
+        },
+        {
+            "id": 517,
+            "ko": "몽나",
+            "en": "munna"
+        },
+        {
+            "id": 518,
+            "ko": "몽얌나",
+            "en": "musharna"
+        },
+        {
+            "id": 519,
+            "ko": "콩둘기",
+            "en": "pidove"
+        },
+        {
+            "id": 520,
+            "ko": "유토브",
+            "en": "tranquill"
+        },
+        {
+            "id": 521,
+            "ko": "켄호로우",
+            "en": "unfezant"
+        },
+        {
+            "id": 522,
+            "ko": "줄뮤마",
+            "en": "blitzle"
+        },
+        {
+            "id": 523,
+            "ko": "제브라이카",
+            "en": "zebstrika"
+        },
+        {
+            "id": 524,
+            "ko": "단굴",
+            "en": "roggenrola"
+        },
+        {
+            "id": 525,
+            "ko": "암트르",
+            "en": "boldore"
+        },
+        {
+            "id": 526,
+            "ko": "기가이어스",
+            "en": "gigalith"
+        },
+        {
+            "id": 527,
+            "ko": "또르박쥐",
+            "en": "woobat"
+        },
+        {
+            "id": 528,
+            "ko": "맘박쥐",
+            "en": "swoobat"
+        },
+        {
+            "id": 529,
+            "ko": "두더류",
+            "en": "drilbur"
+        },
+        {
+            "id": 530,
+            "ko": "몰드류",
+            "en": "excadrill"
+        },
+        {
+            "id": 531,
+            "ko": "다부니",
+            "en": "audino"
+        },
+        {
+            "id": 532,
+            "ko": "으랏차",
+            "en": "timburr"
+        },
+        {
+            "id": 533,
+            "ko": "토쇠골",
+            "en": "gurdurr"
+        },
+        {
+            "id": 534,
+            "ko": "노보청",
+            "en": "conkeldurr"
+        },
+        {
+            "id": 535,
+            "ko": "동챙이",
+            "en": "tympole"
+        },
+        {
+            "id": 536,
+            "ko": "두까비",
+            "en": "palpitoad"
+        },
+        {
+            "id": 537,
+            "ko": "두빅굴",
+            "en": "seismitoad"
+        },
+        {
+            "id": 538,
+            "ko": "던지미",
+            "en": "throh"
+        },
+        {
+            "id": 539,
+            "ko": "타격귀",
+            "en": "sawk"
+        },
+        {
+            "id": 540,
+            "ko": "두르보",
+            "en": "sewaddle"
+        },
+        {
+            "id": 541,
+            "ko": "두르쿤",
+            "en": "swadloon"
+        },
+        {
+            "id": 542,
+            "ko": "모아머",
+            "en": "leavanny"
+        },
+        {
+            "id": 543,
+            "ko": "마디네",
+            "en": "venipede"
+        },
+        {
+            "id": 544,
+            "ko": "휠구",
+            "en": "whirlipede"
+        },
+        {
+            "id": 545,
+            "ko": "펜드라",
+            "en": "scolipede"
+        },
+        {
+            "id": 546,
+            "ko": "소미안",
+            "en": "cottonee"
+        },
+        {
+            "id": 547,
+            "ko": "엘풍",
+            "en": "whimsicott"
+        },
+        {
+            "id": 548,
+            "ko": "치릴리",
+            "en": "petilil"
+        },
+        {
+            "id": 549,
+            "ko": "드레디어",
+            "en": "lilligant"
+        },
+        {
+            "id": 550,
+            "ko": "배쓰나이",
+            "en": "basculin"
+        },
+        {
+            "id": 551,
+            "ko": "깜눈크",
+            "en": "sandile"
+        },
+        {
+            "id": 552,
+            "ko": "악비르",
+            "en": "krokorok"
+        },
+        {
+            "id": 553,
+            "ko": "악비아르",
+            "en": "krookodile"
+        },
+        {
+            "id": 554,
+            "ko": "달막화",
+            "en": "darumaka"
+        },
+        {
+            "id": 555,
+            "ko": "불비달마",
+            "en": "darmanitan"
+        },
+        {
+            "id": 556,
+            "ko": "마라카치",
+            "en": "maractus"
+        },
+        {
+            "id": 557,
+            "ko": "돌살이",
+            "en": "dwebble"
+        },
+        {
+            "id": 558,
+            "ko": "암팰리스",
+            "en": "crustle"
+        },
+        {
+            "id": 559,
+            "ko": "곤율랭",
+            "en": "scraggy"
+        },
+        {
+            "id": 560,
+            "ko": "곤율거니",
+            "en": "scrafty"
+        },
+        {
+            "id": 561,
+            "ko": "심보러",
+            "en": "sigilyph"
+        },
+        {
+            "id": 562,
+            "ko": "데스마스",
+            "en": "yamask"
+        },
+        {
+            "id": 563,
+            "ko": "데스니칸",
+            "en": "cofagrigus"
+        },
+        {
+            "id": 564,
+            "ko": "프로토가",
+            "en": "tirtouga"
+        },
+        {
+            "id": 565,
+            "ko": "늑골라",
+            "en": "carracosta"
+        },
+        {
+            "id": 566,
+            "ko": "아켄",
+            "en": "archen"
+        },
+        {
+            "id": 567,
+            "ko": "아케오스",
+            "en": "archeops"
+        },
+        {
+            "id": 568,
+            "ko": "깨봉이",
+            "en": "trubbish"
+        },
+        {
+            "id": 569,
+            "ko": "더스트나",
+            "en": "garbodor"
+        },
+        {
+            "id": 570,
+            "ko": "조로아",
+            "en": "zorua"
+        },
+        {
+            "id": 571,
+            "ko": "조로아크",
+            "en": "zoroark"
+        },
+        {
+            "id": 572,
+            "ko": "치라미",
+            "en": "minccino"
+        },
+        {
+            "id": 573,
+            "ko": "치라치노",
+            "en": "cinccino"
+        },
+        {
+            "id": 574,
+            "ko": "고디탱",
+            "en": "gothita"
+        },
+        {
+            "id": 575,
+            "ko": "고디보미",
+            "en": "gothorita"
+        },
+        {
+            "id": 576,
+            "ko": "고디모아젤",
+            "en": "gothitelle"
+        },
+        {
+            "id": 577,
+            "ko": "유니란",
+            "en": "solosis"
+        },
+        {
+            "id": 578,
+            "ko": "듀란",
+            "en": "duosion"
+        },
+        {
+            "id": 579,
+            "ko": "란쿨루스",
+            "en": "reuniclus"
+        },
+        {
+            "id": 580,
+            "ko": "꼬지보리",
+            "en": "ducklett"
+        },
+        {
+            "id": 581,
+            "ko": "스완나",
+            "en": "swanna"
+        },
+        {
+            "id": 582,
+            "ko": "바닐프티",
+            "en": "vanillite"
+        },
+        {
+            "id": 583,
+            "ko": "바닐리치",
+            "en": "vanillish"
+        },
+        {
+            "id": 584,
+            "ko": "배바닐라",
+            "en": "vanilluxe"
+        },
+        {
+            "id": 585,
+            "ko": "사철록",
+            "en": "deerling"
+        },
+        {
+            "id": 586,
+            "ko": "바라철록",
+            "en": "sawsbuck"
+        },
+        {
+            "id": 587,
+            "ko": "에몽가",
+            "en": "emolga"
+        },
+        {
+            "id": 588,
+            "ko": "딱정곤",
+            "en": "karrablast"
+        },
+        {
+            "id": 589,
+            "ko": "슈바르고",
+            "en": "escavalier"
+        },
+        {
+            "id": 590,
+            "ko": "깜놀버슬",
+            "en": "foongus"
+        },
+        {
+            "id": 591,
+            "ko": "뽀록나",
+            "en": "amoonguss"
+        },
+        {
+            "id": 592,
+            "ko": "탱그릴",
+            "en": "frillish"
+        },
+        {
+            "id": 593,
+            "ko": "탱탱겔",
+            "en": "jellicent"
+        },
+        {
+            "id": 594,
+            "ko": "맘복치",
+            "en": "alomomola"
+        },
+        {
+            "id": 595,
+            "ko": "파쪼옥",
+            "en": "joltik"
+        },
+        {
+            "id": 596,
+            "ko": "전툴라",
+            "en": "galvantula"
+        },
+        {
+            "id": 597,
+            "ko": "철시드",
+            "en": "ferroseed"
+        },
+        {
+            "id": 598,
+            "ko": "너트령",
+            "en": "ferrothorn"
+        },
+        {
+            "id": 599,
+            "ko": "기어르",
+            "en": "klink"
+        },
+        {
+            "id": 600,
+            "ko": "기기어르",
+            "en": "klang"
+        },
+        {
+            "id": 601,
+            "ko": "기기기어르",
+            "en": "klinklang"
+        },
+        {
+            "id": 602,
+            "ko": "저리어",
+            "en": "tynamo"
+        },
+        {
+            "id": 603,
+            "ko": "저리릴",
+            "en": "eelektrik"
+        },
+        {
+            "id": 604,
+            "ko": "저리더프",
+            "en": "eelektross"
+        },
+        {
+            "id": 605,
+            "ko": "리그레",
+            "en": "elgyem"
+        },
+        {
+            "id": 606,
+            "ko": "벰크",
+            "en": "beheeyem"
+        },
+        {
+            "id": 607,
+            "ko": "불켜미",
+            "en": "litwick"
+        },
+        {
+            "id": 608,
+            "ko": "램프라",
+            "en": "lampent"
+        },
+        {
+            "id": 609,
+            "ko": "샹델라",
+            "en": "chandelure"
+        },
+        {
+            "id": 610,
+            "ko": "터검니",
+            "en": "axew"
+        },
+        {
+            "id": 611,
+            "ko": "액슨도",
+            "en": "fraxure"
+        },
+        {
+            "id": 612,
+            "ko": "액스라이즈",
+            "en": "haxorus"
+        },
+        {
+            "id": 613,
+            "ko": "코고미",
+            "en": "cubchoo"
+        },
+        {
+            "id": 614,
+            "ko": "툰베어",
+            "en": "beartic"
+        },
+        {
+            "id": 615,
+            "ko": "프리지오",
+            "en": "cryogonal"
+        },
+        {
+            "id": 616,
+            "ko": "쪼마리",
+            "en": "shelmet"
+        },
+        {
+            "id": 617,
+            "ko": "어지리더",
+            "en": "accelgor"
+        },
+        {
+            "id": 618,
+            "ko": "메더",
+            "en": "stunfisk"
+        },
+        {
+            "id": 619,
+            "ko": "비조푸",
+            "en": "mienfoo"
+        },
+        {
+            "id": 620,
+            "ko": "비조도",
+            "en": "mienshao"
+        },
+        {
+            "id": 621,
+            "ko": "크리만",
+            "en": "druddigon"
+        },
+        {
+            "id": 622,
+            "ko": "골비람",
+            "en": "golett"
+        },
+        {
+            "id": 623,
+            "ko": "골루그",
+            "en": "golurk"
+        },
+        {
+            "id": 624,
+            "ko": "자망칼",
+            "en": "pawniard"
+        },
+        {
+            "id": 625,
+            "ko": "절각참",
+            "en": "bisharp"
+        },
+        {
+            "id": 626,
+            "ko": "버프론",
+            "en": "bouffalant"
+        },
+        {
+            "id": 627,
+            "ko": "수리둥보",
+            "en": "rufflet"
+        },
+        {
+            "id": 628,
+            "ko": "워글",
+            "en": "braviary"
+        },
+        {
+            "id": 629,
+            "ko": "벌차이",
+            "en": "vullaby"
+        },
+        {
+            "id": 630,
+            "ko": "버랜지나",
+            "en": "mandibuzz"
+        },
+        {
+            "id": 631,
+            "ko": "앤티골",
+            "en": "heatmor"
+        },
+        {
+            "id": 632,
+            "ko": "아이앤트",
+            "en": "durant"
+        },
+        {
+            "id": 633,
+            "ko": "모노두",
+            "en": "deino"
+        },
+        {
+            "id": 634,
+            "ko": "디헤드",
+            "en": "zweilous"
+        },
+        {
+            "id": 635,
+            "ko": "삼삼드래",
+            "en": "hydreigon"
+        },
+        {
+            "id": 636,
+            "ko": "활화르바",
+            "en": "larvesta"
+        },
+        {
+            "id": 637,
+            "ko": "불카모스",
+            "en": "volcarona"
+        },
+        {
+            "id": 638,
+            "ko": "코바르온",
+            "en": "cobalion"
+        },
+        {
+            "id": 639,
+            "ko": "테라키온",
+            "en": "terrakion"
+        },
+        {
+            "id": 640,
+            "ko": "비리디온",
+            "en": "virizion"
+        },
+        {
+            "id": 641,
+            "ko": "토네로스",
+            "en": "tornadus"
+        },
+        {
+            "id": 642,
+            "ko": "볼트로스",
+            "en": "thundurus"
+        },
+        {
+            "id": 643,
+            "ko": "레시라무",
+            "en": "reshiram"
+        },
+        {
+            "id": 644,
+            "ko": "제크로무",
+            "en": "zekrom"
+        },
+        {
+            "id": 645,
+            "ko": "랜드로스",
+            "en": "landorus"
+        },
+        {
+            "id": 646,
+            "ko": "큐레무",
+            "en": "kyurem"
+        },
+        {
+            "id": 647,
+            "ko": "케르디오",
+            "en": "keldeo"
+        },
+        {
+            "id": 648,
+            "ko": "메로엣타",
+            "en": "meloetta"
+        },
+        {
+            "id": 649,
+            "ko": "게노세크트",
+            "en": "genesect"
+        },
+        {
+            "id": 650,
+            "ko": "도치마론",
+            "en": "chespin"
+        },
+        {
+            "id": 651,
+            "ko": "도치보구",
+            "en": "quilladin"
+        },
+        {
+            "id": 652,
+            "ko": "브리가론",
+            "en": "chesnaught"
+        },
+        {
+            "id": 653,
+            "ko": "푸호꼬",
+            "en": "fennekin"
+        },
+        {
+            "id": 654,
+            "ko": "테르나",
+            "en": "braixen"
+        },
+        {
+            "id": 655,
+            "ko": "마폭시",
+            "en": "delphox"
+        },
+        {
+            "id": 656,
+            "ko": "개구마르",
+            "en": "froakie"
+        },
+        {
+            "id": 657,
+            "ko": "개굴반장",
+            "en": "frogadier"
+        },
+        {
+            "id": 658,
+            "ko": "개굴닌자",
+            "en": "greninja"
+        },
+        {
+            "id": 659,
+            "ko": "파르빗",
+            "en": "bunnelby"
+        },
+        {
+            "id": 660,
+            "ko": "파르토",
+            "en": "diggersby"
+        },
+        {
+            "id": 661,
+            "ko": "화살꼬빈",
+            "en": "fletchling"
+        },
+        {
+            "id": 662,
+            "ko": "불화살빈",
+            "en": "fletchinder"
+        },
+        {
+            "id": 663,
+            "ko": "파이어로",
+            "en": "talonflame"
+        },
+        {
+            "id": 664,
+            "ko": "분이벌레",
+            "en": "scatterbug"
+        },
+        {
+            "id": 665,
+            "ko": "분떠도리",
+            "en": "spewpa"
+        },
+        {
+            "id": 666,
+            "ko": "비비용",
+            "en": "vivillon"
+        },
+        {
+            "id": 667,
+            "ko": "레오꼬",
+            "en": "litleo"
+        },
+        {
+            "id": 668,
+            "ko": "화염레오",
+            "en": "pyroar"
+        },
+        {
+            "id": 669,
+            "ko": "플라베베",
+            "en": "flabebe"
+        },
+        {
+            "id": 670,
+            "ko": "플라엣테",
+            "en": "floette"
+        },
+        {
+            "id": 671,
+            "ko": "플라제스",
+            "en": "florges"
+        },
+        {
+            "id": 672,
+            "ko": "메이클",
+            "en": "skiddo"
+        },
+        {
+            "id": 673,
+            "ko": "고고트",
+            "en": "gogoat"
+        },
+        {
+            "id": 674,
+            "ko": "판짱",
+            "en": "pancham"
+        },
+        {
+            "id": 675,
+            "ko": "부란다",
+            "en": "pangoro"
+        },
+        {
+            "id": 676,
+            "ko": "트리미앙",
+            "en": "furfrou"
+        },
+        {
+            "id": 677,
+            "ko": "냐스퍼",
+            "en": "espurr"
+        },
+        {
+            "id": 678,
+            "ko": "냐오닉스",
+            "en": "meowstic"
+        },
+        {
+            "id": 679,
+            "ko": "단칼빙",
+            "en": "honedge"
+        },
+        {
+            "id": 680,
+            "ko": "쌍검킬",
+            "en": "doublade"
+        },
+        {
+            "id": 681,
+            "ko": "킬가르도",
+            "en": "aegislash"
+        },
+        {
+            "id": 682,
+            "ko": "슈쁘",
+            "en": "spritzee"
+        },
+        {
+            "id": 683,
+            "ko": "프레프티르",
+            "en": "aromatisse"
+        },
+        {
+            "id": 684,
+            "ko": "나룸퍼프",
+            "en": "swirlix"
+        },
+        {
+            "id": 685,
+            "ko": "나루림",
+            "en": "slurpuff"
+        },
+        {
+            "id": 686,
+            "ko": "오케이징",
+            "en": "inkay"
+        },
+        {
+            "id": 687,
+            "ko": "칼라마네로",
+            "en": "malamar"
+        },
+        {
+            "id": 688,
+            "ko": "거북손손",
+            "en": "binacle"
+        },
+        {
+            "id": 689,
+            "ko": "거북손데스",
+            "en": "barbaracle"
+        },
+        {
+            "id": 690,
+            "ko": "수레기",
+            "en": "skrelp"
+        },
+        {
+            "id": 691,
+            "ko": "드래캄",
+            "en": "dragalge"
+        },
+        {
+            "id": 692,
+            "ko": "완철포",
+            "en": "clauncher"
+        },
+        {
+            "id": 693,
+            "ko": "블로스터",
+            "en": "clawitzer"
+        },
+        {
+            "id": 694,
+            "ko": "목도리키텔",
+            "en": "helioptile"
+        },
+        {
+            "id": 695,
+            "ko": "일레도리자드",
+            "en": "heliolisk"
+        },
+        {
+            "id": 696,
+            "ko": "티고라스",
+            "en": "tyrunt"
+        },
+        {
+            "id": 697,
+            "ko": "견고라스",
+            "en": "tyrantrum"
+        },
+        {
+            "id": 698,
+            "ko": "아마루스",
+            "en": "amaura"
+        },
+        {
+            "id": 699,
+            "ko": "아마루르가",
+            "en": "aurorus"
+        },
+        {
+            "id": 700,
+            "ko": "님피아",
+            "en": "sylveon"
+        },
+        {
+            "id": 701,
+            "ko": "루차불",
+            "en": "hawlucha"
+        },
+        {
+            "id": 702,
+            "ko": "데덴네",
+            "en": "dedenne"
+        },
+        {
+            "id": 703,
+            "ko": "멜리시",
+            "en": "carbink"
+        },
+        {
+            "id": 704,
+            "ko": "미끄메라",
+            "en": "goomy"
+        },
+        {
+            "id": 705,
+            "ko": "미끄네일",
+            "en": "sliggoo"
+        },
+        {
+            "id": 706,
+            "ko": "미끄래곤",
+            "en": "goodra"
+        },
+        {
+            "id": 707,
+            "ko": "클레피",
+            "en": "klefki"
+        },
+        {
+            "id": 708,
+            "ko": "나목령",
+            "en": "phantump"
+        },
+        {
+            "id": 709,
+            "ko": "대로트",
+            "en": "trevenant"
+        },
+        {
+            "id": 710,
+            "ko": "호바귀",
+            "en": "pumpkaboo"
+        },
+        {
+            "id": 711,
+            "ko": "펌킨인",
+            "en": "gourgeist"
+        },
+        {
+            "id": 712,
+            "ko": "꽁어름",
+            "en": "bergmite"
+        },
+        {
+            "id": 713,
+            "ko": "크레베이스",
+            "en": "avalugg"
+        },
+        {
+            "id": 714,
+            "ko": "음뱃",
+            "en": "noibat"
+        },
+        {
+            "id": 715,
+            "ko": "음번",
+            "en": "noivern"
+        },
+        {
+            "id": 716,
+            "ko": "제르네아스",
+            "en": "xerneas"
+        },
+        {
+            "id": 717,
+            "ko": "이벨타르",
+            "en": "yveltal"
+        },
+        {
+            "id": 718,
+            "ko": "지가르데",
+            "en": "zygarde"
+        },
+        {
+            "id": 719,
+            "ko": "디안시",
+            "en": "diancie"
+        },
+        {
+            "id": 720,
+            "ko": "후파",
+            "en": "hoopa"
+        },
+        {
+            "id": 721,
+            "ko": "볼케니온",
+            "en": "volcanion"
+        },
+        {
+            "id": 722,
+            "ko": "나몰빼미",
+            "en": "rowlet"
+        },
+        {
+            "id": 723,
+            "ko": "빼미스로우",
+            "en": "dartrix"
+        },
+        {
+            "id": 724,
+            "ko": "모크나이퍼",
+            "en": "decidueye"
+        },
+        {
+            "id": 725,
+            "ko": "냐오불",
+            "en": "litten"
+        },
+        {
+            "id": 726,
+            "ko": "냐오히트",
+            "en": "torracat"
+        },
+        {
+            "id": 727,
+            "ko": "어흥염",
+            "en": "incineroar"
+        },
+        {
+            "id": 728,
+            "ko": "누리공",
+            "en": "popplio"
+        },
+        {
+            "id": 729,
+            "ko": "키요공",
+            "en": "brionne"
+        },
+        {
+            "id": 730,
+            "ko": "누리레느",
+            "en": "primarina"
+        },
+        {
+            "id": 731,
+            "ko": "콕코구리",
+            "en": "pikipek"
+        },
+        {
+            "id": 732,
+            "ko": "크라파",
+            "en": "trumbeak"
+        },
+        {
+            "id": 733,
+            "ko": "왕큰부리",
+            "en": "toucannon"
+        },
+        {
+            "id": 734,
+            "ko": "영구스",
+            "en": "yungoos"
+        },
+        {
+            "id": 735,
+            "ko": "형사구스",
+            "en": "gumshoos"
+        },
+        {
+            "id": 736,
+            "ko": "턱지충이",
+            "en": "grubbin"
+        },
+        {
+            "id": 737,
+            "ko": "전지충이",
+            "en": "charjabug"
+        },
+        {
+            "id": 738,
+            "ko": "투구뿌논",
+            "en": "vikavolt"
+        },
+        {
+            "id": 739,
+            "ko": "오기지게",
+            "en": "crabrawler"
+        },
+        {
+            "id": 740,
+            "ko": "모단단게",
+            "en": "crabominable"
+        },
+        {
+            "id": 741,
+            "ko": "춤추새",
+            "en": "oricorio"
+        },
+        {
+            "id": 742,
+            "ko": "에블리",
+            "en": "cutiefly"
+        },
+        {
+            "id": 743,
+            "ko": "에리본",
+            "en": "ribombee"
+        },
+        {
+            "id": 744,
+            "ko": "암멍이",
+            "en": "rockruff"
+        },
+        {
+            "id": 745,
+            "ko": "루가루암",
+            "en": "lycanroc"
+        },
+        {
+            "id": 746,
+            "ko": "약어리",
+            "en": "wishiwashi"
+        },
+        {
+            "id": 747,
+            "ko": "시마사리",
+            "en": "mareanie"
+        },
+        {
+            "id": 748,
+            "ko": "더시마사리",
+            "en": "toxapex"
+        },
+        {
+            "id": 749,
+            "ko": "머드나기",
+            "en": "mudbray"
+        },
+        {
+            "id": 750,
+            "ko": "만마드",
+            "en": "mudsdale"
+        },
+        {
+            "id": 751,
+            "ko": "물거미",
+            "en": "dewpider"
+        },
+        {
+            "id": 752,
+            "ko": "깨비물거미",
+            "en": "araquanid"
+        },
+        {
+            "id": 753,
+            "ko": "짜랑랑",
+            "en": "fomantis"
+        },
+        {
+            "id": 754,
+            "ko": "라란티스",
+            "en": "lurantis"
+        },
+        {
+            "id": 755,
+            "ko": "자마슈",
+            "en": "morelull"
+        },
+        {
+            "id": 756,
+            "ko": "마셰이드",
+            "en": "shiinotic"
+        },
+        {
+            "id": 757,
+            "ko": "야도뇽",
+            "en": "salandit"
+        },
+        {
+            "id": 758,
+            "ko": "염뉴트",
+            "en": "salazzle"
+        },
+        {
+            "id": 759,
+            "ko": "포곰곰",
+            "en": "stufful"
+        },
+        {
+            "id": 760,
+            "ko": "이븐곰",
+            "en": "bewear"
+        },
+        {
+            "id": 761,
+            "ko": "달콤아",
+            "en": "bounsweet"
+        },
+        {
+            "id": 762,
+            "ko": "달무리나",
+            "en": "steenee"
+        },
+        {
+            "id": 763,
+            "ko": "달코퀸",
+            "en": "tsareena"
+        },
+        {
+            "id": 764,
+            "ko": "큐아링",
+            "en": "comfey"
+        },
+        {
+            "id": 765,
+            "ko": "하랑우탄",
+            "en": "oranguru"
+        },
+        {
+            "id": 766,
+            "ko": "내던숭이",
+            "en": "passimian"
+        },
+        {
+            "id": 767,
+            "ko": "꼬시레",
+            "en": "wimpod"
+        },
+        {
+            "id": 768,
+            "ko": "갑주무사",
+            "en": "golisopod"
+        },
+        {
+            "id": 769,
+            "ko": "모래꿍",
+            "en": "sandygast"
+        },
+        {
+            "id": 770,
+            "ko": "모래성이당",
+            "en": "palossand"
+        },
+        {
+            "id": 771,
+            "ko": "해무기",
+            "en": "pyukumuku"
+        },
+        {
+            "id": 772,
+            "ko": "타입:널",
+            "en": "type-null"
+        },
+        {
+            "id": 773,
+            "ko": "실버디",
+            "en": "silvally"
+        },
+        {
+            "id": 774,
+            "ko": "메테노",
+            "en": "minior"
+        },
+        {
+            "id": 775,
+            "ko": "자말라",
+            "en": "komala"
+        },
+        {
+            "id": 776,
+            "ko": "폭거북스",
+            "en": "turtonator"
+        },
+        {
+            "id": 777,
+            "ko": "토게데마루",
+            "en": "togedemaru"
+        },
+        {
+            "id": 778,
+            "ko": "따라큐",
+            "en": "mimikyu"
+        },
+        {
+            "id": 779,
+            "ko": "치갈기",
+            "en": "bruxish"
+        },
+        {
+            "id": 780,
+            "ko": "할비롱",
+            "en": "drampa"
+        },
+        {
+            "id": 781,
+            "ko": "타타륜",
+            "en": "dhelmise"
+        },
+        {
+            "id": 782,
+            "ko": "짜랑꼬",
+            "en": "jangmo-o"
+        },
+        {
+            "id": 783,
+            "ko": "짜랑고우",
+            "en": "hakamo-o"
+        },
+        {
+            "id": 784,
+            "ko": "짜랑고우거",
+            "en": "kommo-o"
+        },
+        {
+            "id": 785,
+            "ko": "카푸꼬꼬꼭",
+            "en": "tapu-koko"
+        },
+        {
+            "id": 786,
+            "ko": "카푸나비나",
+            "en": "tapu-lele"
+        },
+        {
+            "id": 787,
+            "ko": "카푸브루루",
+            "en": "tapu-bulu"
+        },
+        {
+            "id": 788,
+            "ko": "카푸느지느",
+            "en": "tapu-fini"
+        },
+        {
+            "id": 789,
+            "ko": "코스모그",
+            "en": "cosmog"
+        },
+        {
+            "id": 790,
+            "ko": "코스모움",
+            "en": "cosmoem"
+        },
+        {
+            "id": 791,
+            "ko": "솔가레오",
+            "en": "solgaleo"
+        },
+        {
+            "id": 792,
+            "ko": "루나아라",
+            "en": "lunala"
+        },
+        {
+            "id": 793,
+            "ko": "텅비드",
+            "en": "nihilego"
+        },
+        {
+            "id": 794,
+            "ko": "매시붕",
+            "en": "buzzwole"
+        },
+        {
+            "id": 795,
+            "ko": "페로코체",
+            "en": "pheromosa"
+        },
+        {
+            "id": 796,
+            "ko": "전수목",
+            "en": "xurkitree"
+        },
+        {
+            "id": 797,
+            "ko": "철화구야",
+            "en": "celesteela"
+        },
+        {
+            "id": 798,
+            "ko": "종이신도",
+            "en": "kartana"
+        },
+        {
+            "id": 799,
+            "ko": "악식킹",
+            "en": "guzzlord"
+        },
+        {
+            "id": 800,
+            "ko": "네크로즈마",
+            "en": "necrozma"
+        },
+        {
+            "id": 801,
+            "ko": "마기아나",
+            "en": "magearna"
+        },
+        {
+            "id": 802,
+            "ko": "마샤도",
+            "en": "marshadow"
+        },
+        {
+            "id": 803,
+            "ko": "베베놈",
+            "en": "poipole"
+        },
+        {
+            "id": 804,
+            "ko": "아고용",
+            "en": "naganadel"
+        },
+        {
+            "id": 805,
+            "ko": "차곡차곡",
+            "en": "stakataka"
+        },
+        {
+            "id": 806,
+            "ko": "두파팡",
+            "en": "blacephalon"
+        },
+        {
+            "id": 807,
+            "ko": "제라오라",
+            "en": "zeraora"
+        },
+        {
+            "id": 808,
+            "ko": "멜탄",
+            "en": "meltan"
+        },
+        {
+            "id": 809,
+            "ko": "멜메탈",
+            "en": "melmetal"
+        },
+        {
+            "id": 810,
+            "ko": "흥나숭",
+            "en": "grookey"
+        },
+        {
+            "id": 811,
+            "ko": "채키몽",
+            "en": "thwackey"
+        },
+        {
+            "id": 812,
+            "ko": "고릴타",
+            "en": "rillaboom"
+        },
+        {
+            "id": 813,
+            "ko": "염버니",
+            "en": "scorbunny"
+        },
+        {
+            "id": 814,
+            "ko": "래비풋",
+            "en": "raboot"
+        },
+        {
+            "id": 815,
+            "ko": "에이스번",
+            "en": "cinderace"
+        },
+        {
+            "id": 816,
+            "ko": "울머기",
+            "en": "sobble"
+        },
+        {
+            "id": 817,
+            "ko": "누겔레온",
+            "en": "drizzile"
+        },
+        {
+            "id": 818,
+            "ko": "인텔리레온",
+            "en": "inteleon"
+        },
+        {
+            "id": 819,
+            "ko": "탐리스",
+            "en": "skwovet"
+        },
+        {
+            "id": 820,
+            "ko": "요씽리스",
+            "en": "greedent"
+        },
+        {
+            "id": 821,
+            "ko": "파라꼬",
+            "en": "rookidee"
+        },
+        {
+            "id": 822,
+            "ko": "파크로우",
+            "en": "corvisquire"
+        },
+        {
+            "id": 823,
+            "ko": "아머까오",
+            "en": "corviknight"
+        },
+        {
+            "id": 824,
+            "ko": "두루지벌레",
+            "en": "blipbug"
+        },
+        {
+            "id": 825,
+            "ko": "레돔벌레",
+            "en": "dottler"
+        },
+        {
+            "id": 826,
+            "ko": "이올브",
+            "en": "orbeetle"
+        },
+        {
+            "id": 827,
+            "ko": "훔처우",
+            "en": "nickit"
+        },
+        {
+            "id": 828,
+            "ko": "폭슬라이",
+            "en": "thievul"
+        },
+        {
+            "id": 829,
+            "ko": "꼬모카",
+            "en": "gossifleur"
+        },
+        {
+            "id": 830,
+            "ko": "백솜모카",
+            "en": "eldegoss"
+        },
+        {
+            "id": 831,
+            "ko": "우르",
+            "en": "wooloo"
+        },
+        {
+            "id": 832,
+            "ko": "배우르",
+            "en": "dubwool"
+        },
+        {
+            "id": 833,
+            "ko": "깨물부기",
+            "en": "chewtle"
+        },
+        {
+            "id": 834,
+            "ko": "갈가부기",
+            "en": "drednaw"
+        },
+        {
+            "id": 835,
+            "ko": "멍파치",
+            "en": "yamper"
+        },
+        {
+            "id": 836,
+            "ko": "펄스멍",
+            "en": "boltund"
+        },
+        {
+            "id": 837,
+            "ko": "탄동",
+            "en": "rolycoly"
+        },
+        {
+            "id": 838,
+            "ko": "탄차곤",
+            "en": "carkol"
+        },
+        {
+            "id": 839,
+            "ko": "석탄산",
+            "en": "coalossal"
+        },
+        {
+            "id": 840,
+            "ko": "과사삭벌레",
+            "en": "applin"
+        },
+        {
+            "id": 841,
+            "ko": "애프룡",
+            "en": "flapple"
+        },
+        {
+            "id": 842,
+            "ko": "단지래플",
+            "en": "appletun"
+        },
+        {
+            "id": 843,
+            "ko": "모래뱀",
+            "en": "silicobra"
+        },
+        {
+            "id": 844,
+            "ko": "사다이사",
+            "en": "sandaconda"
+        },
+        {
+            "id": 845,
+            "ko": "윽우지",
+            "en": "cramorant"
+        },
+        {
+            "id": 846,
+            "ko": "찌로꼬치",
+            "en": "arrokuda"
+        },
+        {
+            "id": 847,
+            "ko": "꼬치조",
+            "en": "barraskewda"
+        },
+        {
+            "id": 848,
+            "ko": "일레즌",
+            "en": "toxel"
+        },
+        {
+            "id": 849,
+            "ko": "스트린더",
+            "en": "toxtricity"
+        },
+        {
+            "id": 850,
+            "ko": "태우지네",
+            "en": "sizzlipede"
+        },
+        {
+            "id": 851,
+            "ko": "다태우지네",
+            "en": "centiskorch"
+        },
+        {
+            "id": 852,
+            "ko": "때때무노",
+            "en": "clobbopus"
+        },
+        {
+            "id": 853,
+            "ko": "케오퍼스",
+            "en": "grapploct"
+        },
+        {
+            "id": 854,
+            "ko": "데인차",
+            "en": "sinistea"
+        },
+        {
+            "id": 855,
+            "ko": "포트데스",
+            "en": "polteageist"
+        },
+        {
+            "id": 856,
+            "ko": "몸지브림",
+            "en": "hatenna"
+        },
+        {
+            "id": 857,
+            "ko": "손지브림",
+            "en": "hattrem"
+        },
+        {
+            "id": 858,
+            "ko": "브리무음",
+            "en": "hatterene"
+        },
+        {
+            "id": 859,
+            "ko": "메롱꿍",
+            "en": "impidimp"
+        },
+        {
+            "id": 860,
+            "ko": "쏘겨모",
+            "en": "morgrem"
+        },
+        {
+            "id": 861,
+            "ko": "오롱털",
+            "en": "grimmsnarl"
+        },
+        {
+            "id": 862,
+            "ko": "가로막구리",
+            "en": "obstagoon"
+        },
+        {
+            "id": 863,
+            "ko": "나이킹",
+            "en": "perrserker"
+        },
+        {
+            "id": 864,
+            "ko": "산호르곤",
+            "en": "cursola"
+        },
+        {
+            "id": 865,
+            "ko": "창파나이트",
+            "en": "sirfetchd"
+        },
+        {
+            "id": 866,
+            "ko": "마임꽁꽁",
+            "en": "mr-rime"
+        },
+        {
+            "id": 867,
+            "ko": "데스판",
+            "en": "runerigus"
+        },
+        {
+            "id": 868,
+            "ko": "마빌크",
+            "en": "milcery"
+        },
+        {
+            "id": 869,
+            "ko": "마휘핑",
+            "en": "alcremie"
+        },
+        {
+            "id": 870,
+            "ko": "대여르",
+            "en": "falinks"
+        },
+        {
+            "id": 871,
+            "ko": "찌르성게",
+            "en": "pincurchin"
+        },
+        {
+            "id": 872,
+            "ko": "누니머기",
+            "en": "snom"
+        },
+        {
+            "id": 873,
+            "ko": "모스노우",
+            "en": "frosmoth"
+        },
+        {
+            "id": 874,
+            "ko": "돌헨진",
+            "en": "stonjourner"
+        },
+        {
+            "id": 875,
+            "ko": "빙큐보",
+            "en": "eiscue"
+        },
+        {
+            "id": 876,
+            "ko": "에써르",
+            "en": "indeedee"
+        },
+        {
+            "id": 877,
+            "ko": "모르페코",
+            "en": "morpeko"
+        },
+        {
+            "id": 878,
+            "ko": "끼리동",
+            "en": "cufant"
+        },
+        {
+            "id": 879,
+            "ko": "대왕끼리동",
+            "en": "copperajah"
+        },
+        {
+            "id": 880,
+            "ko": "파치래곤",
+            "en": "dracozolt"
+        },
+        {
+            "id": 881,
+            "ko": "파치르돈",
+            "en": "arctozolt"
+        },
+        {
+            "id": 882,
+            "ko": "어래곤",
+            "en": "dracovish"
+        },
+        {
+            "id": 883,
+            "ko": "어치르돈",
+            "en": "arctovish"
+        },
+        {
+            "id": 884,
+            "ko": "두랄루돈",
+            "en": "duraludon"
+        },
+        {
+            "id": 885,
+            "ko": "드라꼰",
+            "en": "dreepy"
+        },
+        {
+            "id": 886,
+            "ko": "드래런치",
+            "en": "drakloak"
+        },
+        {
+            "id": 887,
+            "ko": "드래펄트",
+            "en": "dragapult"
+        },
+        {
+            "id": 888,
+            "ko": "자시안",
+            "en": "zacian"
+        },
+        {
+            "id": 889,
+            "ko": "자마젠타",
+            "en": "zamazenta"
+        },
+        {
+            "id": 890,
+            "ko": "무한다이노",
+            "en": "eternatus"
+        },
+        {
+            "id": 891,
+            "ko": "치고마",
+            "en": "kubfu"
+        },
+        {
+            "id": 892,
+            "ko": "우라오스",
+            "en": "urshifu"
+        },
+        {
+            "id": 893,
+            "ko": "자루도",
+            "en": "zarude"
+        },
+        {
+            "id": 894,
+            "ko": "레지에레키",
+            "en": "regieleki"
+        },
+        {
+            "id": 895,
+            "ko": "레지드래고",
+            "en": "regidrago"
+        },
+        {
+            "id": 896,
+            "ko": "블리자포스",
+            "en": "glastrier"
+        },
+        {
+            "id": 897,
+            "ko": "레이스포스",
+            "en": "spectrier"
+        },
+        {
+            "id": 898,
+            "ko": "버드렉스",
+            "en": "calyrex"
+        },
+        {
+            "id": 899,
+            "ko": "신비록",
+            "en": "wyrdeer"
+        },
+        {
+            "id": 900,
+            "ko": "사마자르",
+            "en": "kleavor"
+        },
+        {
+            "id": 901,
+            "ko": "다투곰",
+            "en": "ursaluna"
+        },
+        {
+            "id": 902,
+            "ko": "대쓰여너",
+            "en": "basculegion"
+        },
+        {
+            "id": 903,
+            "ko": "포푸니크",
+            "en": "sneasler"
+        },
+        {
+            "id": 904,
+            "ko": "장침바루",
+            "en": "overqwil"
+        },
+        {
+            "id": 905,
+            "ko": "러브로스",
+            "en": "enamorus"
+        },
+        {
+            "id": 906,
+            "ko": "나오하",
+            "en": "sprigatito"
+        },
+        {
+            "id": 907,
+            "ko": "나로테",
+            "en": "floragato"
+        },
+        {
+            "id": 908,
+            "ko": "마스카나",
+            "en": "meowscarada"
+        },
+        {
+            "id": 909,
+            "ko": "뜨아거",
+            "en": "fuecoco"
+        },
+        {
+            "id": 910,
+            "ko": "악뜨거",
+            "en": "crocalor"
+        },
+        {
+            "id": 911,
+            "ko": "라우드본",
+            "en": "skeledirge"
+        },
+        {
+            "id": 912,
+            "ko": "꾸왁스",
+            "en": "quaxly"
+        },
+        {
+            "id": 913,
+            "ko": "아꾸왁",
+            "en": "quaxwell"
+        },
+        {
+            "id": 914,
+            "ko": "웨이니발",
+            "en": "quaquaval"
+        },
+        {
+            "id": 915,
+            "ko": "맛보돈",
+            "en": "lechonk"
+        },
+        {
+            "id": 916,
+            "ko": "퍼퓨돈",
+            "en": "oinkologne"
+        },
+        {
+            "id": 917,
+            "ko": "타랜툴라",
+            "en": "tarountula"
+        },
+        {
+            "id": 918,
+            "ko": "트래피더",
+            "en": "spidops"
+        },
+        {
+            "id": 919,
+            "ko": "콩알뚜기",
+            "en": "nymble"
+        },
+        {
+            "id": 920,
+            "ko": "엑스레그",
+            "en": "lokix"
+        },
+        {
+            "id": 921,
+            "ko": "빠모",
+            "en": "pawmi"
+        },
+        {
+            "id": 922,
+            "ko": "빠모트",
+            "en": "pawmo"
+        },
+        {
+            "id": 923,
+            "ko": "빠르모트",
+            "en": "pawmot"
+        },
+        {
+            "id": 924,
+            "ko": "두리쥐",
+            "en": "tandemaus"
+        },
+        {
+            "id": 925,
+            "ko": "파밀리쥐",
+            "en": "maushold"
+        },
+        {
+            "id": 926,
+            "ko": "쫀도기",
+            "en": "fidough"
+        },
+        {
+            "id": 927,
+            "ko": "바우첼",
+            "en": "dachsbun"
+        },
+        {
+            "id": 928,
+            "ko": "미니브",
+            "en": "smoliv"
+        },
+        {
+            "id": 929,
+            "ko": "올리뇨",
+            "en": "dolliv"
+        },
+        {
+            "id": 930,
+            "ko": "올리르바",
+            "en": "arboliva"
+        },
+        {
+            "id": 931,
+            "ko": "시비꼬",
+            "en": "squawkabilly"
+        },
+        {
+            "id": 932,
+            "ko": "베베솔트",
+            "en": "nacli"
+        },
+        {
+            "id": 933,
+            "ko": "스태솔트",
+            "en": "naclstack"
+        },
+        {
+            "id": 934,
+            "ko": "콜로솔트",
+            "en": "garganacl"
+        },
+        {
+            "id": 935,
+            "ko": "카르본",
+            "en": "charcadet"
+        },
+        {
+            "id": 936,
+            "ko": "카디나르마",
+            "en": "armarouge"
+        },
+        {
+            "id": 937,
+            "ko": "파라블레이즈",
+            "en": "ceruledge"
+        },
+        {
+            "id": 938,
+            "ko": "빈나두",
+            "en": "tadbulb"
+        },
+        {
+            "id": 939,
+            "ko": "찌리배리",
+            "en": "bellibolt"
+        },
+        {
+            "id": 940,
+            "ko": "찌리비",
+            "en": "wattrel"
+        },
+        {
+            "id": 941,
+            "ko": "찌리비크",
+            "en": "kilowattrel"
+        },
+        {
+            "id": 942,
+            "ko": "오라티프",
+            "en": "maschiff"
+        },
+        {
+            "id": 943,
+            "ko": "마피티프",
+            "en": "mabosstiff"
+        },
+        {
+            "id": 944,
+            "ko": "땃쭈르",
+            "en": "shroodle"
+        },
+        {
+            "id": 945,
+            "ko": "태깅구르",
+            "en": "grafaiai"
+        },
+        {
+            "id": 946,
+            "ko": "그푸리",
+            "en": "bramblin"
+        },
+        {
+            "id": 947,
+            "ko": "공푸리",
+            "en": "brambleghast"
+        },
+        {
+            "id": 948,
+            "ko": "들눈해",
+            "en": "toedscool"
+        },
+        {
+            "id": 949,
+            "ko": "육파리",
+            "en": "toedscruel"
+        },
+        {
+            "id": 950,
+            "ko": "절벼게",
+            "en": "klawf"
+        },
+        {
+            "id": 951,
+            "ko": "캡싸이",
+            "en": "capsakid"
+        },
+        {
+            "id": 952,
+            "ko": "스코빌런",
+            "en": "scovillain"
+        },
+        {
+            "id": 953,
+            "ko": "구르데",
+            "en": "rellor"
+        },
+        {
+            "id": 954,
+            "ko": "베라카스",
+            "en": "rabsca"
+        },
+        {
+            "id": 955,
+            "ko": "하느라기",
+            "en": "flittle"
+        },
+        {
+            "id": 956,
+            "ko": "클레스퍼트라",
+            "en": "espathra"
+        },
+        {
+            "id": 957,
+            "ko": "어리짱",
+            "en": "tinkatink"
+        },
+        {
+            "id": 958,
+            "ko": "벼리짱",
+            "en": "tinkatuff"
+        },
+        {
+            "id": 959,
+            "ko": "두드리짱",
+            "en": "tinkaton"
+        },
+        {
+            "id": 960,
+            "ko": "바다그다",
+            "en": "wiglett"
+        },
+        {
+            "id": 961,
+            "ko": "바닥트리오",
+            "en": "wugtrio"
+        },
+        {
+            "id": 962,
+            "ko": "떨구새",
+            "en": "bombirdier"
+        },
+        {
+            "id": 963,
+            "ko": "맨돌핀",
+            "en": "finizen"
+        },
+        {
+            "id": 964,
+            "ko": "돌핀맨",
+            "en": "palafin"
+        },
+        {
+            "id": 965,
+            "ko": "부르롱",
+            "en": "varoom"
+        },
+        {
+            "id": 966,
+            "ko": "부르르룸",
+            "en": "revavroom"
+        },
+        {
+            "id": 967,
+            "ko": "모토마",
+            "en": "cyclizar"
+        },
+        {
+            "id": 968,
+            "ko": "꿈트렁",
+            "en": "orthworm"
+        },
+        {
+            "id": 969,
+            "ko": "초롱순",
+            "en": "glimmet"
+        },
+        {
+            "id": 970,
+            "ko": "킬라플로르",
+            "en": "glimmora"
+        },
+        {
+            "id": 971,
+            "ko": "망망이",
+            "en": "greavard"
+        },
+        {
+            "id": 972,
+            "ko": "묘두기",
+            "en": "houndstone"
+        },
+        {
+            "id": 973,
+            "ko": "꼬이밍고",
+            "en": "flamigo"
+        },
+        {
+            "id": 974,
+            "ko": "터벅고래",
+            "en": "cetoddle"
+        },
+        {
+            "id": 975,
+            "ko": "우락고래",
+            "en": "cetitan"
+        },
+        {
+            "id": 976,
+            "ko": "가비루사",
+            "en": "veluza"
+        },
+        {
+            "id": 977,
+            "ko": "어써러셔",
+            "en": "dondozo"
+        },
+        {
+            "id": 978,
+            "ko": "싸리용",
+            "en": "tatsugiri"
+        },
+        {
+            "id": 979,
+            "ko": "저승갓숭",
+            "en": "annihilape"
+        },
+        {
+            "id": 980,
+            "ko": "토오",
+            "en": "clodsire"
+        },
+        {
+            "id": 981,
+            "ko": "키키링",
+            "en": "farigiraf"
+        },
+        {
+            "id": 982,
+            "ko": "노고고치",
+            "en": "dudunsparce"
+        },
+        {
+            "id": 983,
+            "ko": "대도각참",
+            "en": "kingambit"
+        },
+        {
+            "id": 984,
+            "ko": "위대한엄니",
+            "en": "great-tusk"
+        },
+        {
+            "id": 985,
+            "ko": "우렁찬꼬리",
+            "en": "scream-tail"
+        },
+        {
+            "id": 986,
+            "ko": "사나운버섯",
+            "en": "brute-bonnet"
+        },
+        {
+            "id": 987,
+            "ko": "날개치는머리",
+            "en": "flutter-mane"
+        },
+        {
+            "id": 988,
+            "ko": "땅을기는날개",
+            "en": "slither-wing"
+        },
+        {
+            "id": 989,
+            "ko": "모래털가죽",
+            "en": "sandy-shocks"
+        },
+        {
+            "id": 990,
+            "ko": "무쇠바퀴",
+            "en": "iron-treads"
+        },
+        {
+            "id": 991,
+            "ko": "무쇠보따리",
+            "en": "iron-bundle"
+        },
+        {
+            "id": 992,
+            "ko": "무쇠손",
+            "en": "iron-hands"
+        },
+        {
+            "id": 993,
+            "ko": "무쇠머리",
+            "en": "iron-jugulis"
+        },
+        {
+            "id": 994,
+            "ko": "무쇠독나방",
+            "en": "iron-moth"
+        },
+        {
+            "id": 995,
+            "ko": "무쇠가시",
+            "en": "iron-thorns"
+        },
+        {
+            "id": 996,
+            "ko": "드니차",
+            "en": "frigibax"
+        },
+        {
+            "id": 997,
+            "ko": "드니꽁",
+            "en": "arctibax"
+        },
+        {
+            "id": 998,
+            "ko": "드닐레이브",
+            "en": "baxcalibur"
+        },
+        {
+            "id": 999,
+            "ko": "모으령",
+            "en": "gimmighoul"
+        },
+        {
+            "id": 1000,
+            "ko": "타부자고",
+            "en": "gholdengo"
+        },
+        {
+            "id": 1001,
+            "ko": "총지엔",
+            "en": "wo-chien"
+        },
+        {
+            "id": 1002,
+            "ko": "파오젠",
+            "en": "chien-pao"
+        },
+        {
+            "id": 1003,
+            "ko": "딩루",
+            "en": "ting-lu"
+        },
+        {
+            "id": 1004,
+            "ko": "위유이",
+            "en": "chi-yu"
+        },
+        {
+            "id": 1005,
+            "ko": "고동치는달",
+            "en": "roaring-moon"
+        },
+        {
+            "id": 1006,
+            "ko": "무쇠무인",
+            "en": "iron-valiant"
+        },
+        {
+            "id": 1007,
+            "ko": "코라이돈",
+            "en": "koraidon"
+        },
+        {
+            "id": 1008,
+            "ko": "미라이돈",
+            "en": "miraidon"
+        },
+        {
+            "id": 1009,
+            "ko": "굽이치는물결",
+            "en": "walking-wake"
+        },
+        {
+            "id": 1010,
+            "ko": "무쇠잎새",
+            "en": "iron-leaves"
+        },
+        {
+            "id": 1011,
+            "ko": "과미르",
+            "en": "dipplin"
+        },
+        {
+            "id": 1012,
+            "ko": "차데스",
+            "en": "poltchageist"
+        },
+        {
+            "id": 1013,
+            "ko": "그우린차",
+            "en": "sinistcha"
+        },
+        {
+            "id": 1014,
+            "ko": "조타구",
+            "en": "okidogi"
+        },
+        {
+            "id": 1015,
+            "ko": "이야후",
+            "en": "munkidori"
+        },
+        {
+            "id": 1016,
+            "ko": "기로치",
+            "en": "fezandipiti"
+        },
+        {
+            "id": 1017,
+            "ko": "오거폰",
+            "en": "ogerpon"
+        },
+        {
+            "id": 1018,
+            "ko": "브리두라스",
+            "en": "archaludon"
+        },
+        {
+            "id": 1019,
+            "ko": "과미드라",
+            "en": "hydrapple"
+        },
+        {
+            "id": 1020,
+            "ko": "꿰뚫는화염",
+            "en": "gouging-fire"
+        },
+        {
+            "id": 1021,
+            "ko": "날뛰는우레",
+            "en": "raging-bolt"
+        },
+        {
+            "id": 1022,
+            "ko": "무쇠암석",
+            "en": "iron-boulder"
+        },
+        {
+            "id": 1023,
+            "ko": "무쇠감투",
+            "en": "iron-crown"
+        },
+        {
+            "id": 1024,
+            "ko": "테라파고스",
+            "en": "terapagos"
+        },
+        {
+            "id": 1025,
+            "ko": "복숭악동",
+            "en": "pecharunt"
+        }
+    ]
+}
