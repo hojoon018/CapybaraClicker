@@ -96,7 +96,7 @@ public class UI_Login : MonoBehaviour
         }
     }
 
-    private void OnLoginButtonClicked()
+    private async void OnLoginButtonClicked()
     {
         // 게임 씬을 불러오는 중이면 다시 누르지 못하게 한다.
         if (_isLoading)
@@ -105,7 +105,7 @@ public class UI_Login : MonoBehaviour
         }
 
         // 두 칸의 글자를 유스케이스에 넘겨 가입 또는 로그인을 한다.
-        AuthResult result = _logInOrRegisterUseCase.Execute(_emailInputField.text, _passwordInputField.text);
+        AuthResult result = await _logInOrRegisterUseCase.Execute(_emailInputField.text, _passwordInputField.text);
 
         // 실패하면 이유를 한국어로 보여 준다.
         if (!result.IsSuccess)
