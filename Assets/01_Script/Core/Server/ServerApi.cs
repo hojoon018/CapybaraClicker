@@ -1,5 +1,6 @@
 // 게임 API 서버에 요청을 보내고 응답(ServerResponse)를 반환하는 정적 클래스
 
+using System;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Networking;
@@ -19,11 +20,13 @@ public static class ServerApi
         using (UnityWebRequest request = UnityWebRequest.Get(finalUrl))
         {
             // 3. 요청을 보낸다 (비동기 함수이기때문에 기다려야 한다)
-            await request.SendWebRequest().ToUniTask();
-
-            if (request.result != UnityWebRequest.Result.Success)
+            try
             {
-                Debug.LogError($"서버 요청에 실패했습니다.: {path}, {request.error}");
+                await request.SendWebRequest().ToUniTask();
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"서버 요청에 실패했습니다.: {path}, {e.Message}");
             }
 
             return new ServerResponse(request.responseCode, request.downloadHandler.text);
@@ -39,11 +42,13 @@ public static class ServerApi
         using (UnityWebRequest request = UnityWebRequest.Post(finalUrl, json, "application/json"))
         {
             // 3. 요청을 보낸다 (비동기 함수이기때문에 기다려야 한다)
-            await request.SendWebRequest().ToUniTask();
-
-            if (request.result != UnityWebRequest.Result.Success)
+            try
             {
-                Debug.LogError($"서버 요청에 실패했습니다.: {path}, {request.error}");
+                await request.SendWebRequest().ToUniTask();
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"서버 요청에 실패했습니다.: {path}, {e.Message}");
             }
 
             return new ServerResponse(request.responseCode, request.downloadHandler.text);
