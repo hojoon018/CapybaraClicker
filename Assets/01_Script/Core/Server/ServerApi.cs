@@ -9,7 +9,7 @@ public static class ServerApi
     // 서버 주소
     private const string BaseUrl = "http://127.0.0.13:8000";
 
-    public async static Task<ServerResponse> Get(string path)
+    public async static Task<ServerResponse> GetAsync(string path)
     {
         // 1. 주소와 경로를 합쳐서 최종 주소를 만든다
         string finalUrl = BaseUrl + path;
