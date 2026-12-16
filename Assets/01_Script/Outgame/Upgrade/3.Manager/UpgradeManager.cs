@@ -96,8 +96,8 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
             return;
         }
 
-        // 로그인한 계정의 PlayerPrefs 저장소를 쓴다
-        _repository = new PlayerPrefsUpgradeRepository(email);
+        // 통합 저장소를 쓴다
+        _repository = PlayerDataManager.Instance.upgradeRepository;
 
         // 줄마다 저장된 레벨을 불러와 업그레이드를 만든다
         foreach (UpgradeSpec spec in _specTable.Specs)
