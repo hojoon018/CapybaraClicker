@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -117,10 +118,18 @@ public class UI_Login : MonoBehaviour
         // 성공하면 로그인한 이메일과 함께 안내 글과 Console에 남긴다.
         string message = $"로그인 성공! {AccountManager.Instance.Email}";
         _messageText.text = message;
-        Debug.Log(message);
-
-        // 로딩 화면을 보이며 게임 씬을 불러온다.
-        StartCoroutine(LoadGameScene());
+        try
+        {
+            await PlayerDataManager.Instance.LoadAsync();
+            // 로딩 화면을 보이며 게임 씬을 불러온다.
+            StartCoroutine(LoadGameScene());
+        }
+        catch (Exception e)
+        {
+            // Todo. 여러 문제로 데이터 불러오기에 실패한다면?
+            // 1. 3번 정도 재시도를 한다.
+            // 2. 그래도 실패하면 안내 팝업과 함께 게임 재시작을 유도한다.
+        }
     }
 
     private IEnumerator LoadGameScene()

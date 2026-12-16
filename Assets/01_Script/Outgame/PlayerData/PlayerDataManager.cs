@@ -1,4 +1,4 @@
-using UnityEngine;
+using Cysharp.Threading.Tasks;
 
 public class PlayerDataManager : SingletonBehaviour<PlayerDataManager>
 {
@@ -15,4 +15,9 @@ public class PlayerDataManager : SingletonBehaviour<PlayerDataManager>
         DontDestroyOnLoad(gameObject);
     }
 
+    public async UniTask LoadAsync()
+    {
+        _repository = new PlayerDataRepository();
+        await _repository.LoadAsync();
+    }
 }

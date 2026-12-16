@@ -1,17 +1,51 @@
+using System;
 using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
+using Newtonsoft.Json;
+using UnityEngine;
 
-// 플레이어 데이터들(재화, 업그레이드) 통합으로 저장하는
+// 플레이어 데이터들(재화, 업그레이드)을 통합 저장/로드하는 클래스
 public class PlayerDataRepository : ICurrencyRepository, IUpgradeRepository
 {
     // 캐싱하고 있는 플레이어 데이터
     private PlayerData _data = new PlayerData();
 
-    // 재화 저장/불러오기
-    // 업그레이드 레벨 저장/불러오기
+    // 서버 로드/저장
+    public async UniTask LoadAsync()
+    {
+        ServerResponse response = await ServerApi.GetAsync("/player");
+
+        if (response.IsSuccess)
+        {
+            _data = JsonConvert.DeserializeObject<PlayerData>(response.Body);
+        }
+
+        else
+        {
+            // 실패 한다면
+            throw new Exception("서버 데이터 로드에 실패했습니다.");
+        }
+    }
+
+    public async UniTask SaveAsync()
+    {
+        string json = JsonConvert.SerializeObject(_data);
+        ServerResponse response = await ServerApi.PostAsync("/player", json);
+        if (response.IsSuccess)
+        {
+            Debug.Log("서버 저장 완료");
+        }
+        else
+        {
+            Debug.LogError("서버 저장 실패");
+        }
+    }
 
     public void Save(Currency balance)
     {
         _data.currencies[balance.Type] = balance.Amount;
+
+        SaveAsync().Forget();
     }
 
     public Currency Load(CurrencyType type)
@@ -22,11 +56,12 @@ public class PlayerDataRepository : ICurrencyRepository, IUpgradeRepository
     public void Save(Upgrade upgrade)
     {
         _data.upgrades[upgrade.Type] = upgrade.Level;
+
+        SaveAsync().Forget();
     }
 
     public int Load(UpgradeType type)
     {
         return _data.upgrades.GetValueOrDefault(type);
     }
-
 }
