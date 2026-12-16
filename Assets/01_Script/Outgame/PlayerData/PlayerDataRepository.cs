@@ -10,6 +10,9 @@ public class PlayerDataRepository : ICurrencyRepository, IUpgradeRepository
     // 캐싱하고 있는 플레이어 데이터
     private PlayerData _data = new PlayerData();
 
+    // 데이터가 바뀌었음을 알린다. 인자는 기다리지 않고 바로 저장해야 하는지(true)다
+    public event Action<bool> OnDataChanged;
+
     // 서버 로드/저장
     public async UniTask LoadAsync()
     {
@@ -43,9 +46,9 @@ public class PlayerDataRepository : ICurrencyRepository, IUpgradeRepository
 
     public void Save(Currency balance)
     {
+        // 값을 기록하고, 하드 커런시면 바로 저장하라고 알린다
         _data.currencies[balance.Type] = balance.Amount;
-
-        SaveAsync().Forget();
+        OnDataChanged?.Invoke(balance.Type.IsHard());
     }
 
     public Currency Load(CurrencyType type)
@@ -55,9 +58,9 @@ public class PlayerDataRepository : ICurrencyRepository, IUpgradeRepository
 
     public void Save(Upgrade upgrade)
     {
+        // 값을 기록하고, 업그레이드는 기다렸다 저장해도 되니 false로 알린다
         _data.upgrades[upgrade.Type] = upgrade.Level;
-
-        SaveAsync().Forget();
+        OnDataChanged?.Invoke(false);
     }
 
     public int Load(UpgradeType type)
