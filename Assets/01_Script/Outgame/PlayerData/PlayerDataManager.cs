@@ -62,15 +62,19 @@ public class PlayerDataManager : SingletonBehaviour<PlayerDataManager>
         _isSaving = true;
         _isDirty = false;
 
-        // 서버에 저장하고 끝나면 저장 중 표시를 끈다     
-        await _repository.SaveAsync();
-        _isSaving = false;
+        // 서버에 저장한다. 예외가 나도 저장 중 표시는 반드시 끈다
+        try
+        {
+            await _repository.SaveAsync();
+        }
+        finally
+        {
+            _isSaving = false;
+        }
     }
 
     private void OnDataChanged(bool immediate)
     {
-        // Todo. 즉시 저장이면 바로 저장하고, 아니면 변경 표시 후 3초 타이머를 시작한다
-
         if (immediate)
         {
             _isDirty = true;
@@ -85,18 +89,6 @@ public class PlayerDataManager : SingletonBehaviour<PlayerDataManager>
 
         _isDirty = true;
         _timer = SaveDelaySeconds;
-
-        Debug.Log($"데이터 바뀜, 즉시 저장: {immediate}");
-
-    }
-
-    private void OnApplicationPause(bool pauseStatus)
-    {
-        // 앱이 멈출 때 저장할 변경이 있으면 바로 저장한다
-        if (pauseStatus && _isDirty && !_isSaving)
-        {
-            SaveToServerAsync().Forget();
-        }
     }
 
     private void OnApplicationQuit()
