@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Cysharp.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -16,8 +17,10 @@ public class UI_Login : MonoBehaviour
     [SerializeField] private GameObject _loadingPanel;
     [SerializeField] private Slider _progressSlider;
     [SerializeField] private TextMeshProUGUI _progressText;
+    [SerializeField] private UI_NoticePopup _noticePopup;
 
     private const string GameSceneName = "GameScene";
+    private const int MaxRetry = 3;
 
     private LogInOrRegisterUseCase _logInOrRegisterUseCase;
 
@@ -118,17 +121,19 @@ public class UI_Login : MonoBehaviour
         // 성공하면 로그인한 이메일과 함께 안내 글과 Console에 남긴다.
         string message = $"로그인 성공! {AccountManager.Instance.Email}";
         _messageText.text = message;
-        try
+
+        _isLoading = true;
+
+        bool isLoaded = await TryLoadPlayerData();
+
+        if (isLoaded)
         {
-            await PlayerDataManager.Instance.LoadAsync();
-            // 로딩 화면을 보이며 게임 씬을 불러온다.
             StartCoroutine(LoadGameScene());
         }
-        catch (Exception e)
+        else
         {
-            // Todo. 여러 문제로 데이터 불러오기에 실패한다면?
-            // 1. 3번 정도 재시도를 한다.
-            // 2. 그래도 실패하면 안내 팝업과 함께 게임 재시작을 유도한다.
+            _isLoading = false;
+            _noticePopup.Open("서버에서 데이터를 불러오지 못했습니다.\n다시 시도하거나 게임을 종료해주세요.", OnLoginButtonClicked);
         }
     }
 
@@ -175,5 +180,28 @@ public class UI_Login : MonoBehaviour
             default:
                 return "로그인할 수 없습니다. 잠시 후 다시 시도해 주세요.";
         }
+    }
+
+    private async UniTask<bool> TryLoadPlayerData()
+    {
+        for (int attempt = 1; attempt <= MaxRetry; attempt++)
+        {
+            try
+            {
+                await PlayerDataManager.Instance.LoadAsync();
+                return true;
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e); // 실패
+
+                if (attempt < MaxRetry)
+                {
+                    await UniTask.Delay(TimeSpan.FromSeconds(attempt));
+                }
+            }
+        }
+
+        return false;
     }
 }
