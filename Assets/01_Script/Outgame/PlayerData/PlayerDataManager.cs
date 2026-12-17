@@ -17,7 +17,8 @@ public class PlayerDataManager : SingletonBehaviour<PlayerDataManager>
     protected override void Awake()
     {
         base.Awake();
-        SetRepository(new PlayerDataRepository());
+        // 로그인 전에는 토큰이 없으므로 null로 만든다
+        SetRepository(new PlayerDataRepository(null));
 
         DontDestroyOnLoad(gameObject);
     }
@@ -40,7 +41,13 @@ public class PlayerDataManager : SingletonBehaviour<PlayerDataManager>
 
     public async UniTask LoadAsync()
     {
-        SetRepository(new PlayerDataRepository());
+        // 이전 저장소에서 남은 저장 예약을 지운다
+        _isDirty = false;
+        _timer = 0f;
+
+        // 로그인한 계정의 토큰으로 새 저장소를 만들어 불러온다
+        string token = AccountManager.Instance.AccessToken;
+        SetRepository(new PlayerDataRepository(token));
         await _repository.LoadAsync();
     }
 

@@ -10,13 +10,20 @@ public class PlayerDataRepository : ICurrencyRepository, IUpgradeRepository
     // 캐싱하고 있는 플레이어 데이터
     private PlayerData _data = new PlayerData();
 
+    private string _token;
+
+    public PlayerDataRepository(string token)
+    {
+        _token = token;
+    }
+
     // 데이터가 바뀌었음을 알린다. 인자는 기다리지 않고 바로 저장해야 하는지(true)다
     public event Action<bool> OnDataChanged;
 
     // 서버 로드/저장
     public async UniTask LoadAsync()
     {
-        ServerResponse response = await ServerApi.GetAsync("/player");
+        ServerResponse response = await ServerApi.GetAsync("/player", _token);
 
         if (response.IsSuccess)
         {
@@ -33,7 +40,7 @@ public class PlayerDataRepository : ICurrencyRepository, IUpgradeRepository
     public async UniTask SaveAsync()
     {
         string json = JsonConvert.SerializeObject(_data);
-        ServerResponse response = await ServerApi.PostAsync("/player", json);
+        ServerResponse response = await ServerApi.PostAsync("/player", json, _token);
         if (response.IsSuccess)
         {
             Debug.Log("서버 저장 완료");
