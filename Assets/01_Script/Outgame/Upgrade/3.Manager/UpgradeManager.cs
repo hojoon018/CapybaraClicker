@@ -8,6 +8,12 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
 {
     [SerializeField] private UpgradeSpecTableSO _specTable;
 
+    // 서버에서 업그레이드 표를 받아 오는 경로다
+    private const string SpecTablePath = "/tables/upgrade_spec";
+
+    // 지금 쓰는 기획 표. SO로 시작하고 서버에서 받으면 바뀐다
+    private UpgradeSpecTable _table;
+
     private readonly Dictionary<UpgradeType, Upgrade> _upgrades = new Dictionary<UpgradeType, Upgrade>();
 
     // 레벨을 어디에 저장할지는 저장소가 정한다. 매니저는 약속(IUpgradeRepository)만 안다
@@ -44,41 +50,8 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
             throw new InvalidOperationException($"{nameof(UpgradeManager)}에 {nameof(UpgradeSpecTableSO)}가 연결되지 않았습니다.");
         }
 
-        // 종류마다 몇 줄 있는지 센다
-        var counts = new Dictionary<UpgradeType, int>();
-        foreach (UpgradeSpec spec in _specTable.Specs)
-        {
-            if (spec == null)
-            {
-                throw new InvalidOperationException("업그레이드 테이블에 비어 있는 줄이 있습니다.");
-            }
-
-            counts.TryGetValue(spec.Type, out int count);
-            counts[spec.Type] = count + 1;
-        }
-
-        // 빠진 종류와 겹친 종류를 모은다
-        var missing = new List<UpgradeType>();
-        var duplicated = new List<string>();
-        foreach (UpgradeType type in Enum.GetValues(typeof(UpgradeType)))
-        {
-            counts.TryGetValue(type, out int count);
-            if (count == 0)
-            {
-                missing.Add(type);
-            }
-            else if (count > 1)
-            {
-                duplicated.Add($"{type}({count}개)");
-            }
-        }
-
-        // 다섯 종류가 한 번씩 있지 않으면 무엇이 문제인지 적어 예외를 던진다
-        if (missing.Count > 0 || duplicated.Count > 0)
-        {
-            throw new InvalidOperationException(
-                $"업그레이드 테이블에는 다섯 종류가 한 번씩 있어야 합니다. 빠진 종류: [{string.Join(", ", missing)}], 겹친 종류: [{string.Join(", ", duplicated)}]");
-        }
+        // SO로 표를 만든다. 다섯 종류가 한 번씩 있지 않으면 표가 무엇이 문제인지 예외로 알린다
+        _table = new UpgradeSpecTable(_specTable);
 
         // 로그인한 이메일이 없으면 경고를 남기고 로그인 씬을 연다
         string email = AccountManager.Instance != null ? AccountManager.Instance.Email : null;
@@ -88,7 +61,7 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
             SceneManager.LoadScene("LoginScene");
 
             // 씬이 바뀌기 전까지 다른 곳에서 읽어도 괜찮게 모든 업그레이드를 레벨 0으로 만든다
-            foreach (UpgradeSpec spec in _specTable.Specs)
+            foreach (UpgradeSpec spec in _table.Specs)
             {
                 _upgrades[spec.Type] = new Upgrade(spec, 0);
             }
@@ -100,11 +73,67 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
         _repository = PlayerDataManager.Instance.upgradeRepository;
 
         // 줄마다 저장된 레벨을 불러와 업그레이드를 만든다
-        foreach (UpgradeSpec spec in _specTable.Specs)
+        foreach (UpgradeSpec spec in _table.Specs)
         {
             // 기획에서 최대 레벨이 줄었을 수 있으니 저장된 레벨을 최대 레벨까지로 자른다
             int level = Mathf.Min(_repository.Load(spec.Type), spec.MaxLevel);
             _upgrades[spec.Type] = new Upgrade(spec, level);
+        }
+
+        // 서버 표를 받아 오면 SO 표 대신 쓴다
+        LoadServerTableAsync();
+    }
+
+    private async void LoadServerTableAsync()
+    {
+        // 서버에 업그레이드 표를 요청하고 끝날 때까지 기다린다
+        ServerResponse response = await ServerApi.GetAsync(SpecTablePath);
+
+        // 기다리는 동안 매니저가 파괴됐으면 아무것도 하지 않는다
+        if (this == null)
+        {
+            return;
+        }
+
+        // 요청이 실패하면 경고만 남기고 SO 표를 계속 쓴다
+        if (!response.IsSuccess)
+        {
+            Debug.LogWarning($"서버 업그레이드 표를 받지 못해 SO 표를 씁니다: {response.StatusCode} {response.Body}");
+            return;
+        }
+
+        // 받은 JSON을 표로 바꾸고, 지금 레벨을 유지한 채 새 스펙으로 업그레이드를 다시 만든다. 하나라도 틀리면 경고만 남기고 SO 표를 계속 쓴다
+        UpgradeSpecTable serverTable;
+        var serverUpgrades = new Dictionary<UpgradeType, Upgrade>();
+        try
+        {
+            UpgradeSpecTableDTO dto = JsonUtility.FromJson<UpgradeSpecTableDTO>(response.Body);
+            serverTable = new UpgradeSpecTable(dto);
+
+            foreach (UpgradeSpec spec in serverTable.Specs)
+            {
+                // 기다리는 동안 레벨이 올랐을 수 있으니 저장소가 아니라 지금 레벨을 쓰고, 새 최대 레벨까지로 자른다
+                int level = Mathf.Min(_upgrades[spec.Type].Level, spec.MaxLevel);
+                serverUpgrades[spec.Type] = new Upgrade(spec, level);
+            }
+        }
+        catch (Exception exception)
+        {
+            Debug.LogWarning($"서버 업그레이드 표가 올바르지 않아 SO 표를 씁니다: {exception.Message}");
+            return;
+        }
+
+        // 모두 만들어졌을 때만 한꺼번에 바꿔 끼운다
+        _table = serverTable;
+        foreach (KeyValuePair<UpgradeType, Upgrade> pair in serverUpgrades)
+        {
+            _upgrades[pair.Key] = pair.Value;
+        }
+
+        // 구독한 UI가 새 이름·비용·효과로 다시 그리도록 업그레이드마다 알린다
+        foreach (Upgrade upgrade in serverUpgrades.Values)
+        {
+            OnUpgradeChanged?.Invoke(upgrade);
         }
     }
 
