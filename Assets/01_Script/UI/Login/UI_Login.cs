@@ -4,6 +4,7 @@ using Cysharp.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 // 로그인 화면에서 이메일·비밀번호를 입력받고 로그인 버튼 누름을 받는 UI
@@ -17,7 +18,7 @@ public class UI_Login : MonoBehaviour
     [SerializeField] private GameObject _loadingPanel;
     [SerializeField] private Slider _progressSlider;
     [SerializeField] private TextMeshProUGUI _progressText;
-    [SerializeField] private UI_NoticePopup _noticePopup;
+    [SerializeField, FormerlySerializedAs("_noticePopup")] private UI_ErrorPopup _errorPopup;
 
     private const string GameSceneName = "GameScene";
     private const int MaxRetry = 3;
@@ -133,7 +134,7 @@ public class UI_Login : MonoBehaviour
         else
         {
             _isLoading = false;
-            _noticePopup.Open("서버에서 데이터를 불러오지 못했습니다.\n다시 시도하거나 게임을 종료해주세요.", OnLoginButtonClicked);
+            _errorPopup.Open("서버에서 데이터를 불러오지 못했습니다.\n다시 시도하거나 게임을 종료해주세요.", OnLoginButtonClicked);
         }
     }
 

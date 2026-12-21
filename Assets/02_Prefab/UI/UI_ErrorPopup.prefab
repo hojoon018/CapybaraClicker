@@ -882,7 +882,7 @@ GameObject:
   - component: {fileID: 2321704265849984538}
   - component: {fileID: 2086345957821339665}
   m_Layer: 0
-  m_Name: UI_NoticePopup
+  m_Name: UI_ErrorPopup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

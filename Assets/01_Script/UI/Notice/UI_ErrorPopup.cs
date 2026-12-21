@@ -3,8 +3,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// 안내 팝업. 안내 글을 보여 주고 "다시 시도"와 "종료" 버튼 누름을 받는다.
-public class UI_NoticePopup : MonoBehaviour
+// 오류 안내 팝업. 안내 글을 보여 주고 "다시 시도"와 "종료" 버튼 누름을 받는다.
+public class UI_ErrorPopup : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI _messageText;
     [SerializeField] private Button _retryButton;
